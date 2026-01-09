@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">KotlinEcommerceMVVM</string>
+    <string name="str_app_name">ECOMMERCE APP</string>
+    <string name="str_login">Login</string>
+    <string name="str_email">Correo electronico</string>
+    <string name="str_password">Contraseña</string>
+    <string name="str_register">Registrate</string>
+    <string name="str_without_account">No tienes cuenta?</string>
 </resources>
