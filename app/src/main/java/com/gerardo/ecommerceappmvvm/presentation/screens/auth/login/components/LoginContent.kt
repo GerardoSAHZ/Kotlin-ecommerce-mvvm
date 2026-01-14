@@ -39,9 +39,13 @@ import com.gerardo.ecommerceappmvvm.presentation.components.DefaultButton
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTextField
 import com.gerardo.ecommerceappmvvm.ui.theme.Blue700
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
+import androidx.compose.foundation.clickable
+import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.AuthScreen
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
 
 @Composable
-fun LoginContent(paddingValues: PaddingValues){
+fun LoginContent(navController: NavHostController, paddingValues: PaddingValues){
 
     Box(
         modifier = Modifier.fillMaxSize()) {
@@ -70,7 +74,7 @@ fun LoginContent(paddingValues: PaddingValues){
                     .width(100.dp)
             )
             Text(
-                text = stringResource(id = R.string.str_app_name),
+                text = stringResource(id = R.string.app_name),
                 modifier = Modifier.padding(top = 8.dp),
                 color = Color.White,
                 fontSize = 20.sp,
@@ -149,8 +153,10 @@ fun LoginContent(paddingValues: PaddingValues){
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun LoginContentPreview() {
+    val navController = rememberNavController()
     KotlinEcommerceMVVMTheme {
         LoginContent(
+            navController = navController,
             paddingValues = PaddingValues(16.dp)
         )
     }

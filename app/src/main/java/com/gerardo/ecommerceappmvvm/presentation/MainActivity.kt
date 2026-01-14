@@ -7,17 +7,23 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginScreen
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
+import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.RootNavGraph
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 class MainActivity : ComponentActivity() {
+
+    private lateinit var navController: NavHostController
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             KotlinEcommerceMVVMTheme {
                 Scaffold( modifier = Modifier.fillMaxSize() ) { innerPadding ->
-                    LoginScreen()
+                    navController = rememberNavController()//crear el controller
+                    RootNavGraph(navController = navController)
                 }
             }
         }
