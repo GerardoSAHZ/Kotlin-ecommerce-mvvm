@@ -21,7 +21,7 @@ fun NavGraphBuilder.authNavGraph( navController: NavHostController){
         }
 
         composable(route = AuthScreen.Register.route){
-            RegisterScreen()
+            RegisterScreen(navController)
         }
     }
 }

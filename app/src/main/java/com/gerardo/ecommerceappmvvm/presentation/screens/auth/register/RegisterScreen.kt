@@ -1,18 +1,25 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.auth.register
 
-import androidx.compose.foundation.layout.padding
+import com.gerardo.ecommerceappmvvm.R
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavHostController
+import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
+import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.components.RegisterContent
 
 @Composable
-fun RegisterScreen(){
+fun RegisterScreen(navController: NavHostController){
 
-    Scaffold() { paddingValues ->
-        Text(
-            text = "REGISTER SCREEN",
-            modifier = Modifier.padding(paddingValues = paddingValues)
-        )
+    Scaffold(
+        topBar = {
+            DefaultTopBar(
+                title = stringResource(R.string.str_register_topbar),
+                upAvailable = true,
+                onBackClick = { navController.popBackStack() }
+            )
+        }
+    ) { paddingValues ->
+        RegisterContent(paddingValues)
     }
 }
