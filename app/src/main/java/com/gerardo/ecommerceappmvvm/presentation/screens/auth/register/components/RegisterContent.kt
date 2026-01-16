@@ -1,9 +1,11 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,7 +36,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.navigation.compose.rememberNavController
 import com.gerardo.ecommerceappmvvm.Dimens
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultButton
@@ -49,7 +50,7 @@ fun RegisterContent(paddingValues: PaddingValues){
         .fillMaxSize()
     ) {
         Image(
-            painter = painterResource(id = R.drawable.banner),
+            painter = painterResource(id = R.drawable.banner_form),
             contentDescription = "",
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop,
@@ -64,21 +65,27 @@ fun RegisterContent(paddingValues: PaddingValues){
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.user_image),
-                contentDescription = "",
-                modifier = Modifier
-                    .height(100.dp)
-                    .width(100.dp)
-                    .padding(top = Dimens.spacingLg)
-            )
-            Text(
-                text = stringResource(R.string.str_enter_inf),
-                modifier = Modifier.padding(top = Dimens.spacingSm),
-                color = Color.White,
-                fontSize = Dimens.textXl,
-                fontWeight = FontWeight.Bold,
-            )
+            Row(
+                Modifier.fillMaxWidth().padding(top = Dimens.spacingXl),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.user_image),
+                    contentDescription = "",
+                    modifier = Modifier
+                        .height(80.dp)
+                        .width(80.dp)
+                )
+                Text(
+                    text = stringResource(R.string.str_enter_inf),
+                    modifier = Modifier.padding(top = Dimens.spacingSm, start = Dimens.spacingMd),
+                    color = Color.White,
+                    fontSize = Dimens.textLg,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+
             Spacer(modifier = Modifier.weight(1f))
             Card(
                 modifier = Modifier.fillMaxWidth(),
