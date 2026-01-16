@@ -48,7 +48,10 @@ import androidx.navigation.compose.rememberNavController
 fun LoginContent(navController: NavHostController, paddingValues: PaddingValues){
 
     Box(
-        modifier = Modifier.fillMaxSize()) {
+        modifier = Modifier
+            .padding(paddingValues = paddingValues)
+            .fillMaxSize()
+    ) {
         Image(
             painter = painterResource(id = R.drawable.banner),
             contentDescription = "Imagen de fondo",
@@ -124,7 +127,7 @@ fun LoginContent(navController: NavHostController, paddingValues: PaddingValues)
                         onClick = {println("Botón presionado") }, //Si no usas { }, el código se ejecutaría en ese mismo instante, lo cual sería incorrecto. y tambien porque es un bloque de codigo a ejecutar
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(Dimens.spacingXXl),
+                            .height(Dimens.buttonHeight),
                         text = stringResource(R.string.str_login),
                         color = Blue700
                     )
@@ -138,6 +141,7 @@ fun LoginContent(navController: NavHostController, paddingValues: PaddingValues)
                         Spacer(modifier = Modifier.width(Dimens.spacingSm))
                         Text(
                             text = stringResource(R.string.str_register),
+                            modifier = Modifier.clickable { navController.navigate(route = AuthScreen.Register.route)},
                             color = Blue700
                         )
                     }
