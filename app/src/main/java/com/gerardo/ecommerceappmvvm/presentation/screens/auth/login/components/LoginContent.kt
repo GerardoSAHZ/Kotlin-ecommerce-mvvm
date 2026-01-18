@@ -40,12 +40,17 @@ import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTextField
 import com.gerardo.ecommerceappmvvm.ui.theme.Blue700
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.AuthScreen
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginViewModel
 
+//vm: LoginViewModel = hiltViewModel(), solicita un vm y hilt es el encargado de intancialo
 @Composable
-fun LoginContent(navController: NavHostController, paddingValues: PaddingValues){
+fun LoginContent(navController: NavHostController, paddingValues: PaddingValues, vm: LoginViewModel = hiltViewModel()){
 
     Box(
         modifier = Modifier
@@ -97,7 +102,9 @@ fun LoginContent(navController: NavHostController, paddingValues: PaddingValues)
                 )
             ) {
                 Column(
-                    modifier = Modifier.padding(Dimens.spacingXl)
+                    modifier = Modifier
+                        .padding(Dimens.spacingXl)
+                        .verticalScroll(rememberScrollState())
                 ) {
                     Text(
                         text = stringResource(R.string.str_login),
@@ -107,16 +114,20 @@ fun LoginContent(navController: NavHostController, paddingValues: PaddingValues)
                         color = Color.Black
                     )
                     DefaultTextField(
-                        value = "",
-                        onValueChange = {},
+                        value = vm.email,
+                        onValueChange = { text ->
+                            vm.email = text
+                        },
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_email),
                         icon = Icons.Default.Email,
                         keyboardType = KeyboardType.Email
                     )
                     DefaultTextField(
-                        value = "",
-                        onValueChange = {},
+                        value = vm.password,
+                        onValueChange = { text ->
+                            vm.password = text
+                        },
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_password),
                         icon = Icons.Default.Lock,
