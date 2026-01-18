@@ -11,7 +11,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.RootNavGraph
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint //para poder hacer inyeccion de clases android
 class MainActivity : ComponentActivity() {
 
     private lateinit var navController: NavHostController
