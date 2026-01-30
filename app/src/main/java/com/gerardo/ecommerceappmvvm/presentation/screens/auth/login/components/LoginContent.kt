@@ -1,5 +1,6 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.components
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,6 +43,8 @@ import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.AuthScreen
 import androidx.navigation.NavHostController
@@ -52,6 +55,14 @@ import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginViewMod
 @Composable
 fun LoginContent(navController: NavHostController, paddingValues: PaddingValues, vm: LoginViewModel = hiltViewModel()){
 
+    val state = vm.state
+    val context = LocalContext.current
+
+    LaunchedEffect(key1 = vm.errorMessage) {
+        if (vm.errorMessage != ""){
+            Toast.makeText(context, vm.errorMessage, Toast.LENGTH_LONG).show()
+        }
+    }
     Box(
         modifier = Modifier
             .padding(paddingValues = paddingValues)
@@ -114,9 +125,9 @@ fun LoginContent(navController: NavHostController, paddingValues: PaddingValues,
                         color = Color.Black
                     )
                     DefaultTextField(
-                        value = vm.email,
+                        value = state.email,
                         onValueChange = { text ->
-                            vm.email = text
+                            vm.onEmailInput(text)
                         },
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_email),
@@ -124,18 +135,19 @@ fun LoginContent(navController: NavHostController, paddingValues: PaddingValues,
                         keyboardType = KeyboardType.Email
                     )
                     DefaultTextField(
-                        value = vm.password,
+                        value = state.password,
                         onValueChange = { text ->
-                            vm.password = text
+                            vm.onPasswordInput(text)
                         },
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_password),
                         icon = Icons.Default.Lock,
-                        keyboardType = KeyboardType.Password
+                        keyboardType = KeyboardType.Password,
+                        hideText = true
                     )
                     Spacer(modifier = Modifier.height(Dimens.spacingMd))
                     DefaultButton(
-                        onClick = {println("Botón presionado") }, //Si no usas { }, el código se ejecutaría en ese mismo instante, lo cual sería incorrecto. y tambien porque es un bloque de codigo a ejecutar
+                        onClick = { vm.validateForm() }, //Si no usas { }, el código se ejecutaría en ese mismo instante, lo cual sería incorrecto. y tambien porque es un bloque de codigo a ejecutar
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(Dimens.buttonHeight),
