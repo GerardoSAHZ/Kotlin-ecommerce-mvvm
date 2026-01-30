@@ -1,5 +1,6 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.components
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,26 +25,39 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.gerardo.ecommerceappmvvm.Dimens
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultButton
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTextField
+import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.RegisterViewModel
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
-fun RegisterContent(paddingValues: PaddingValues){
+fun RegisterContent(paddingValues: PaddingValues, vm: RegisterViewModel = hiltViewModel()){
+
+    val state = vm.state
+    val context = LocalContext.current
+
+    LaunchedEffect(key1 = vm.errorMessage) {
+        if (vm.errorMessage != ""){
+            Toast.makeText(context, vm.errorMessage, Toast.LENGTH_LONG).show()
+        }
+    }
 
     Box(modifier = Modifier
         .padding(paddingValues = paddingValues)
@@ -106,54 +120,56 @@ fun RegisterContent(paddingValues: PaddingValues){
                         color = Color.Black
                     )
                     DefaultTextField(
-                        value = "",
-                        onValueChange = {},
+                        value = state.name,
+                        onValueChange = {text -> vm.onNameInput(text)},
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_names),
                         icon = Icons.Default.Person
                     )
                     DefaultTextField(
-                        value = "",
-                        onValueChange = {},
+                        value = state.lastname,
+                        onValueChange = {text -> vm.onLastnameInput(text)},
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_last_names),
                         icon = Icons.Outlined.Person
                     )
                     DefaultTextField(
-                        value = "",
-                        onValueChange = {},
+                        value = state.email,
+                        onValueChange = {text -> vm.onEmailInput(text)},
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_email),
                         icon = Icons.Default.Email,
                         keyboardType = KeyboardType.Email
                     )
                     DefaultTextField(
-                        value = "",
-                        onValueChange = {},
+                        value = state.phone,
+                        onValueChange = {text -> vm.onPhoneInput(text)},
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_phone),
                         icon = Icons.Default.Phone,
                         keyboardType = KeyboardType.Phone
                     )
                     DefaultTextField(
-                        value = "",
-                        onValueChange = {},
+                        value = state.password,
+                        onValueChange = {text -> vm.onPasswordInput(text)},
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_password),
                         icon = Icons.Default.Lock,
-                        keyboardType = KeyboardType.Password
+                        keyboardType = KeyboardType.Password,
+                        hideText = true
                     )
                     DefaultTextField(
-                        value = "",
-                        onValueChange = {},
+                        value = state.confirmPassword,
+                        onValueChange = {text -> vm.onConfirmpasswordInput(text)},
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_confirm_password),
                         icon = Icons.Outlined.Lock,
-                        keyboardType = KeyboardType.Password
+                        keyboardType = KeyboardType.Password,
+                        hideText = true
                     )
                     Spacer(modifier = Modifier.height(Dimens.spacingMd))
                     DefaultButton(
-                        onClick = {},
+                        onClick = {vm.validateForm()},
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(Dimens.buttonHeight),
