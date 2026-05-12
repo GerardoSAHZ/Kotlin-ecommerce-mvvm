@@ -6,19 +6,20 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.gerardo.ecommerceappmvvm.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel  //habilita la inyeccion en el vm “Hilt, este es un ViewModel, tú debes crearlo y gestionarlo.”
-class LoginViewModel @Inject constructor(): ViewModel() {    //@Inject constructor() “Hilt, así es como se construye esta clase.”
+class LoginViewModel @Inject constructor(): ViewModel() {    //@Inject constructor() “Hilt, así es como se construye esta clase y como resolver sus dependencias.”
 
     //region var
     var state by mutableStateOf(LoginState())  //encapsular y exponer de forma segura el estado de la UI, haciendo que Compose se recomonga automáticamente
         private set
 
-    var errorMessage by mutableStateOf("")
+    var errorMessage by mutableStateOf<Int?>(null)
         private set
 
     //endregion
@@ -34,15 +35,22 @@ class LoginViewModel @Inject constructor(): ViewModel() {    //@Inject construct
 
 
     fun validateForm()  = viewModelScope.launch {
-        if (!Patterns.EMAIL_ADDRESS.matcher(state.email).matches()){
-            errorMessage = "El email no es valido"
-        }
-        else if (state.password.length < 6){
-            errorMessage = "La contraseña debe tener al menos 6 caracteres"
-        }
 
+        errorMessage = when {
+            !Patterns.EMAIL_ADDRESS.matcher(state.email).matches() -> {
+                R.string.str_email_error
+            }
+
+            state.password.length < 6 -> {
+                R.string.str_password_error
+            }
+
+            else -> {
+                null
+            }
+        }
         delay(3000)
-        errorMessage = ""
+        errorMessage = null
     }
 
     //endregion

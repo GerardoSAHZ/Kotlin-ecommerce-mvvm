@@ -1,6 +1,5 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.components
 
-import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,26 +42,19 @@ import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.platform.LocalContext
-import androidx.hilt.navigation.compose.hiltViewModel
-import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.AuthScreen
-import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginViewModel
+import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginState
 
 //vm: LoginViewModel = hiltViewModel(), solicita un vm y hilt es el encargado de intancialo
 @Composable
-fun LoginContent(navController: NavHostController, paddingValues: PaddingValues, vm: LoginViewModel = hiltViewModel()){
-
-    val state = vm.state
-    val context = LocalContext.current
-
-    LaunchedEffect(key1 = vm.errorMessage) {
-        if (vm.errorMessage != ""){
-            Toast.makeText(context, vm.errorMessage, Toast.LENGTH_LONG).show()
-        }
-    }
+fun LoginContent(
+    paddingValues: PaddingValues,
+    state: LoginState,                   // Recibe el estado puro
+    onEmailChange: (String) -> Unit,     // Evento: cambio de email
+    onPasswordChange: (String) -> Unit,  // Evento: cambio de password
+    onLoginClick: () -> Unit,            // Evento: clic en login
+    onNavigateToRegister: () -> Unit     // Evento: clic en registrarse
+){
     Box(
         modifier = Modifier
             .padding(paddingValues = paddingValues)
@@ -126,9 +118,7 @@ fun LoginContent(navController: NavHostController, paddingValues: PaddingValues,
                     )
                     DefaultTextField(
                         value = state.email,
-                        onValueChange = { text ->
-                            vm.onEmailInput(text)
-                        },
+                        onValueChange = onEmailChange,
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_email),
                         icon = Icons.Default.Email,
@@ -136,9 +126,7 @@ fun LoginContent(navController: NavHostController, paddingValues: PaddingValues,
                     )
                     DefaultTextField(
                         value = state.password,
-                        onValueChange = { text ->
-                            vm.onPasswordInput(text)
-                        },
+                        onValueChange = onPasswordChange,
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_password),
                         icon = Icons.Default.Lock,
@@ -147,7 +135,7 @@ fun LoginContent(navController: NavHostController, paddingValues: PaddingValues,
                     )
                     Spacer(modifier = Modifier.height(Dimens.spacingMd))
                     DefaultButton(
-                        onClick = { vm.validateForm() }, //Si no usas { }, el código se ejecutaría en ese mismo instante, lo cual sería incorrecto. y tambien porque es un bloque de codigo a ejecutar
+                        onClick =  onLoginClick, //Si no usas { }, el código se ejecutaría en ese mismo instante, lo cual sería incorrecto. y tambien porque es un bloque de codigo a ejecutar
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(Dimens.buttonHeight),
@@ -164,7 +152,7 @@ fun LoginContent(navController: NavHostController, paddingValues: PaddingValues,
                         Spacer(modifier = Modifier.width(Dimens.spacingSm))
                         Text(
                             text = stringResource(R.string.str_register),
-                            modifier = Modifier.clickable { navController.navigate(route = AuthScreen.Register.route)},
+                            modifier = Modifier.clickable { onNavigateToRegister()},
                             color = Blue700
                         )
                     }
@@ -183,8 +171,12 @@ fun LoginContentPreview() {
     val navController = rememberNavController()
     KotlinEcommerceMVVMTheme {
         LoginContent(
-            navController = navController,
-            paddingValues = PaddingValues(16.dp)
+            paddingValues = PaddingValues(16.dp),
+            state = LoginState(),
+            onEmailChange = {},
+            onPasswordChange = {},
+            onLoginClick = {},
+            onNavigateToRegister = {},
         )
     }
 }
