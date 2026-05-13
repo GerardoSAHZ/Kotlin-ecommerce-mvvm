@@ -40,9 +40,15 @@ import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTextField
 import com.gerardo.ecommerceappmvvm.ui.theme.Blue700
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
 import androidx.navigation.compose.rememberNavController
+import com.gerardo.ecommerceappmvvm.presentation.components.doneFocusActions
+import com.gerardo.ecommerceappmvvm.presentation.components.nextFocusActions
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginState
 
 //vm: LoginViewModel = hiltViewModel(), solicita un vm y hilt es el encargado de intancialo
@@ -55,6 +61,8 @@ fun LoginContent(
     onLoginClick: () -> Unit,            // Evento: clic en login
     onNavigateToRegister: () -> Unit     // Evento: clic en registrarse
 ){
+    val focusManager = LocalFocusManager.current
+
     Box(
         modifier = Modifier
             .padding(paddingValues = paddingValues)
@@ -106,6 +114,8 @@ fun LoginContent(
             ) {
                 Column(
                     modifier = Modifier
+                        .systemBarsPadding()
+                        .imePadding()
                         .padding(Dimens.spacingXl)
                         .verticalScroll(rememberScrollState())
                 ) {
@@ -122,7 +132,9 @@ fun LoginContent(
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_email),
                         icon = Icons.Default.Email,
-                        keyboardType = KeyboardType.Email
+                        keyboardType = KeyboardType.Email,
+                        imeAction = ImeAction.Next,
+                        keyboardActions = nextFocusActions(focusManager)
                     )
                     DefaultTextField(
                         value = state.password,
@@ -131,7 +143,10 @@ fun LoginContent(
                         label = stringResource(R.string.str_password),
                         icon = Icons.Default.Lock,
                         keyboardType = KeyboardType.Password,
-                        hideText = true
+                        hideText = true,
+                        imeAction = ImeAction.Done,
+                        keyboardActions = doneFocusActions(focusManager) { onLoginClick() }
+
                     )
                     Spacer(modifier = Modifier.height(Dimens.spacingMd))
                     DefaultButton(
