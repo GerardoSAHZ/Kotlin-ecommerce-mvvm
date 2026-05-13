@@ -11,9 +11,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
@@ -33,9 +38,11 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -44,6 +51,8 @@ import com.gerardo.ecommerceappmvvm.Dimens
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultButton
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTextField
+import com.gerardo.ecommerceappmvvm.presentation.components.doneFocusActions
+import com.gerardo.ecommerceappmvvm.presentation.components.nextFocusActions
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.RegisterViewModel
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
@@ -52,6 +61,7 @@ fun RegisterContent(paddingValues: PaddingValues, vm: RegisterViewModel = hiltVi
 
     val state = vm.state
     val context = LocalContext.current
+    val focusManager = LocalFocusManager.current
 
     LaunchedEffect(key1 = vm.errorMessage) {
         if (vm.errorMessage != ""){
@@ -111,7 +121,13 @@ fun RegisterContent(paddingValues: PaddingValues, vm: RegisterViewModel = hiltVi
                     containerColor = Color.White.copy(alpha = 0.8f)
                 )
             ) {
-                Column(modifier = Modifier.padding(Dimens.spacingXl)) {
+                Column(
+                    modifier = Modifier
+                        .padding(Dimens.spacingXl)
+                        .systemBarsPadding()
+                        .imePadding()
+                        .verticalScroll(rememberScrollState())
+                ) {
                     Text(
                         text = stringResource(R.string.str_register),
                         modifier = Modifier.padding(bottom = Dimens.spacingLg),
@@ -124,14 +140,18 @@ fun RegisterContent(paddingValues: PaddingValues, vm: RegisterViewModel = hiltVi
                         onValueChange = {text -> vm.onNameInput(text)},
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_names),
-                        icon = Icons.Default.Person
+                        icon = Icons.Default.Person,
+                        imeAction = ImeAction.Next,
+                        keyboardActions = nextFocusActions(focusManager)
                     )
                     DefaultTextField(
                         value = state.lastname,
                         onValueChange = {text -> vm.onLastnameInput(text)},
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_last_names),
-                        icon = Icons.Outlined.Person
+                        icon = Icons.Outlined.Person,
+                        imeAction = ImeAction.Next,
+                        keyboardActions = nextFocusActions(focusManager)
                     )
                     DefaultTextField(
                         value = state.email,
@@ -139,7 +159,9 @@ fun RegisterContent(paddingValues: PaddingValues, vm: RegisterViewModel = hiltVi
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_email),
                         icon = Icons.Default.Email,
-                        keyboardType = KeyboardType.Email
+                        keyboardType = KeyboardType.Email,
+                        imeAction = ImeAction.Next,
+                        keyboardActions = nextFocusActions(focusManager)
                     )
                     DefaultTextField(
                         value = state.phone,
@@ -147,7 +169,9 @@ fun RegisterContent(paddingValues: PaddingValues, vm: RegisterViewModel = hiltVi
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_phone),
                         icon = Icons.Default.Phone,
-                        keyboardType = KeyboardType.Phone
+                        keyboardType = KeyboardType.Phone,
+                        imeAction = ImeAction.Next,
+                        keyboardActions = nextFocusActions(focusManager)
                     )
                     DefaultTextField(
                         value = state.password,
@@ -156,7 +180,9 @@ fun RegisterContent(paddingValues: PaddingValues, vm: RegisterViewModel = hiltVi
                         label = stringResource(R.string.str_password),
                         icon = Icons.Default.Lock,
                         keyboardType = KeyboardType.Password,
-                        hideText = true
+                        hideText = true,
+                        imeAction = ImeAction.Next,
+                        keyboardActions = nextFocusActions(focusManager)
                     )
                     DefaultTextField(
                         value = state.confirmPassword,
@@ -165,7 +191,9 @@ fun RegisterContent(paddingValues: PaddingValues, vm: RegisterViewModel = hiltVi
                         label = stringResource(R.string.str_confirm_password),
                         icon = Icons.Outlined.Lock,
                         keyboardType = KeyboardType.Password,
-                        hideText = true
+                        hideText = true,
+                        imeAction = ImeAction.Done,
+                        keyboardActions = doneFocusActions(focusManager){vm.validateForm()}
                     )
                     Spacer(modifier = Modifier.height(Dimens.spacingMd))
                     DefaultButton(
