@@ -31,7 +31,7 @@ fun LoginScreen(navController: NavHostController){
             state = state,
             onEmailChange = { vm.onEmailInput(it) },
             onPasswordChange = { vm.onPasswordInput(it) },
-            onLoginClick = { vm.validateForm() },
+            onLoginClick = { vm.login() },
             onNavigateToRegister = { navController.navigate(AuthScreen.Register.route)}
         )
     }
