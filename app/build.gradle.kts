@@ -68,5 +68,10 @@ dependencies {
     implementation(libs.hilt.navigation.compose)
     ksp(libs.hilt.compiler)
 
+    //Gson
+    implementation( libs.gson)
+    //retrofit
+    implementation(libs.converter.gson)
+    implementation(libs.retrofit)
 
 }
