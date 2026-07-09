@@ -1,6 +1,6 @@
 package com.gerardo.ecommerceappmvvm.data.service
 
-import com.gerardo.ecommerceappmvvm.domain.model.User
+import com.gerardo.ecommerceappmvvm.domain.model.AuthResponse
 import retrofit2.Response
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
@@ -13,7 +13,7 @@ interface AuthService {
     suspend fun login(
         @Field("email") email: String,
         @Field("password") password: String,
-    ): Response<User>
+    ): Response<AuthResponse>
 }
 
 

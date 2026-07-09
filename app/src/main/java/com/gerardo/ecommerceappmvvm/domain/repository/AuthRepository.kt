@@ -1,11 +1,11 @@
 package com.gerardo.ecommerceappmvvm.domain.repository
 
-import com.gerardo.ecommerceappmvvm.domain.model.User
-import com.gerardo.ecommerceappmvvm.domain.util.Response
+import com.gerardo.ecommerceappmvvm.domain.model.AuthResponse
+import com.gerardo.ecommerceappmvvm.domain.util.Resource
 
 
 interface AuthRepository {
 
-    suspend fun login(email: String, password: String): Response<User>
+    suspend fun login(email: String, password: String): Resource<AuthResponse>
 
 }
