@@ -7,6 +7,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
+import com.gerardo.ecommerceappmvvm.presentation.components.Login
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.AuthScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.components.LoginContent
 
@@ -20,8 +21,11 @@ fun LoginScreen(navController: NavHostController){
 
     // Los efectos secundarios (Toasts) se quedan en el nivel superior
     LaunchedEffect(key1 = vm.errorMessage) {
-        vm.errorMessage?.let{ resId ->
-            Toast.makeText(context, context.getString(resId), Toast.LENGTH_LONG).show()
+        vm.errorMessage.let{ resId ->
+            if (vm.errorMessage.isNotEmpty()){
+                Toast.makeText(context, resId, Toast.LENGTH_LONG).show()
+                vm.errorMessage = ""
+            }
         }
     }
     Scaffold() { paddingValues ->
@@ -35,4 +39,6 @@ fun LoginScreen(navController: NavHostController){
             onNavigateToRegister = { navController.navigate(AuthScreen.Register.route)}
         )
     }
+
+    Login(navController = navController)
 }
