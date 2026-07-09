@@ -73,5 +73,7 @@ dependencies {
     //retrofit
     implementation(libs.converter.gson)
     implementation(libs.retrofit)
+    //Moshi
+    implementation(libs.moshi)
 
 }
