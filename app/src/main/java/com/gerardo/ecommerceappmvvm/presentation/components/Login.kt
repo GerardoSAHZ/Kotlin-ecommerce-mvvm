@@ -18,7 +18,7 @@ import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.AuthScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginViewModel
 
 @Composable
-fun Login(navController: NavHostController, vm: LoginViewModel = hiltViewModel()) {
+fun Login(navController: NavHostController, vm: LoginViewModel) {
 
     when (val response = vm.loginResponse) {
 

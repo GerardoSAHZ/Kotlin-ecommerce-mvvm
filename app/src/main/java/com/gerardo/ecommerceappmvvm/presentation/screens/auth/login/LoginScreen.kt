@@ -40,5 +40,5 @@ fun LoginScreen(navController: NavHostController){
         )
     }
 
-    Login(navController = navController)
+    Login(navController = navController, vm= vm)
 }

@@ -15,9 +15,9 @@ class AuthRepositoryImpl(private val authRemoteDataSource: AuthRemoteDataSource)
     override suspend fun login(email: String,password: String ): Resource<AuthResponse> {
         return try {
             val result = authRemoteDataSource.login(email, password)
-
-            if (result.isSuccessful){ //201
-                Resource.Success(result.body()!!)
+            val body = result.body()
+            if (result.isSuccessful && body != null){ //201
+                Resource.Success(body)
             }else{
                 val errorResponse: ErrorResponse? = ConvertErrorBody.convertErrorBody(result.errorBody())
                 Resource.Failure(errorResponse?.message ?: "Error desconocido")
