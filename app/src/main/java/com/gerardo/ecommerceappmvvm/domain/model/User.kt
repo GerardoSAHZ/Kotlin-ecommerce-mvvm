@@ -8,6 +8,7 @@ data class User(
     @SerializedName("name")val name: String,
     @SerializedName("lastname")val lastname: String,
     @SerializedName("email")val email: String,
+    @SerializedName("phone")val phone: String,
     @SerializedName("password")val password: String,
     @SerializedName("image")val image: String? = null,
     @SerializedName("notification_token")val notificationToken: String? = null,
