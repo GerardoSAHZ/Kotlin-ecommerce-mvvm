@@ -1,7 +1,9 @@
 package com.gerardo.ecommerceappmvvm.data.service
 
 import com.gerardo.ecommerceappmvvm.domain.model.AuthResponse
+import com.gerardo.ecommerceappmvvm.domain.model.User
 import retrofit2.Response
+import retrofit2.http.Body
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
 import retrofit2.http.POST
@@ -13,6 +15,11 @@ interface AuthService {
     suspend fun login(
         @Field("email") email: String,
         @Field("password") password: String,
+    ): Response<AuthResponse>
+
+    @POST("auth/register") // http:// 192.168.137.1:3000/auth/register  -> POST
+    suspend fun register(
+        @Body user: User
     ): Response<AuthResponse>
 }
 

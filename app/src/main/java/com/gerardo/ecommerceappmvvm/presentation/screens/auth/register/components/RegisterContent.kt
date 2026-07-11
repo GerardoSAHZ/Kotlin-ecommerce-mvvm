@@ -1,6 +1,5 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.components
 
-import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,7 +16,6 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
@@ -30,14 +28,12 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -46,28 +42,31 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import com.gerardo.ecommerceappmvvm.Dimens
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultButton
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTextField
 import com.gerardo.ecommerceappmvvm.presentation.components.doneFocusActions
 import com.gerardo.ecommerceappmvvm.presentation.components.nextFocusActions
-import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.RegisterViewModel
+import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.RegisterState
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
-fun RegisterContent(paddingValues: PaddingValues, vm: RegisterViewModel = hiltViewModel()){
+fun RegisterContent(
+    paddingValues: PaddingValues,
+    state: RegisterState,
+    onNameInput: (String) -> Unit,
+    onLastnameInput: (String) -> Unit,
+    onEmailInput: (String) -> Unit,
+    onPhoneInput: (String) -> Unit,
+    onPasswordInput: (String) -> Unit,
+    onConfirmpasswordInput: (String) -> Unit,
+    isvalidateForm: () -> Unit,
+    onRegisterClick: () -> Unit,
+){
 
-    val state = vm.state
-    val context = LocalContext.current
+
     val focusManager = LocalFocusManager.current
-
-    LaunchedEffect(key1 = vm.errorMessage) {
-        if (vm.errorMessage != ""){
-            Toast.makeText(context, vm.errorMessage, Toast.LENGTH_LONG).show()
-        }
-    }
 
     Box(modifier = Modifier
         .padding(paddingValues = paddingValues)
@@ -137,7 +136,7 @@ fun RegisterContent(paddingValues: PaddingValues, vm: RegisterViewModel = hiltVi
                     )
                     DefaultTextField(
                         value = state.name,
-                        onValueChange = {text -> vm.onNameInput(text)},
+                        onValueChange = onNameInput,
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_names),
                         icon = Icons.Default.Person,
@@ -146,7 +145,7 @@ fun RegisterContent(paddingValues: PaddingValues, vm: RegisterViewModel = hiltVi
                     )
                     DefaultTextField(
                         value = state.lastname,
-                        onValueChange = {text -> vm.onLastnameInput(text)},
+                        onValueChange = onLastnameInput,
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_last_names),
                         icon = Icons.Outlined.Person,
@@ -155,7 +154,7 @@ fun RegisterContent(paddingValues: PaddingValues, vm: RegisterViewModel = hiltVi
                     )
                     DefaultTextField(
                         value = state.email,
-                        onValueChange = {text -> vm.onEmailInput(text)},
+                        onValueChange = onEmailInput,
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_email),
                         icon = Icons.Default.Email,
@@ -165,7 +164,7 @@ fun RegisterContent(paddingValues: PaddingValues, vm: RegisterViewModel = hiltVi
                     )
                     DefaultTextField(
                         value = state.phone,
-                        onValueChange = {text -> vm.onPhoneInput(text)},
+                        onValueChange = onPhoneInput,
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_phone),
                         icon = Icons.Default.Phone,
@@ -175,7 +174,7 @@ fun RegisterContent(paddingValues: PaddingValues, vm: RegisterViewModel = hiltVi
                     )
                     DefaultTextField(
                         value = state.password,
-                        onValueChange = {text -> vm.onPasswordInput(text)},
+                        onValueChange = onPasswordInput,
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_password),
                         icon = Icons.Default.Lock,
@@ -186,18 +185,18 @@ fun RegisterContent(paddingValues: PaddingValues, vm: RegisterViewModel = hiltVi
                     )
                     DefaultTextField(
                         value = state.confirmPassword,
-                        onValueChange = {text -> vm.onConfirmpasswordInput(text)},
+                        onValueChange = onConfirmpasswordInput,
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_confirm_password),
                         icon = Icons.Outlined.Lock,
                         keyboardType = KeyboardType.Password,
                         hideText = true,
                         imeAction = ImeAction.Done,
-                        keyboardActions = doneFocusActions(focusManager){vm.validateForm()}
+                        keyboardActions = doneFocusActions(focusManager){ isvalidateForm()}
                     )
                     Spacer(modifier = Modifier.height(Dimens.spacingMd))
                     DefaultButton(
-                        onClick = {vm.validateForm()},
+                        onClick = onRegisterClick,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(Dimens.buttonHeight),
@@ -216,7 +215,16 @@ fun RegisterContent(paddingValues: PaddingValues, vm: RegisterViewModel = hiltVi
 fun RegisterContentPreview() {
     KotlinEcommerceMVVMTheme {
         RegisterContent(
-            paddingValues = PaddingValues(16.dp)
+            paddingValues = PaddingValues(16.dp),
+            state = RegisterState(),
+            onNameInput = {},
+            onLastnameInput = {},
+            onEmailInput = {},
+            onPhoneInput = {},
+            onPasswordInput = {},
+            onConfirmpasswordInput = {},
+            isvalidateForm = {},
+            onRegisterClick = {}
         )
     }
 }
