@@ -75,5 +75,7 @@ dependencies {
     implementation(libs.retrofit)
     //Moshi
     implementation(libs.moshi)
+    //DataStore
+    implementation(libs.datastorePreferences)
 
 }
