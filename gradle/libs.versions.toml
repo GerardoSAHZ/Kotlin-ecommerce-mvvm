@@ -15,6 +15,7 @@ activityCompose = "1.12.2"
 composeBom = "2024.09.00"
 navigationCompose = "2.8.9"
 moshi="1.14.0"
+dataStore = "1.0.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -39,7 +40,7 @@ androidx-compose-material3 = { group = "androidx.compose.material3", name = "mat
 navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose"}
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "converterGson" }
 moshi = { module = "com.squareup.moshi:moshi-kotlin", version.ref = "moshi" }
-
+datastorePreferences = { module = "androidx.datastore:datastore-preferences", version.ref = "dataStore"}
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
