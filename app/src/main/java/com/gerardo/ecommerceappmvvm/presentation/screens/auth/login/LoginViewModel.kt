@@ -32,7 +32,20 @@ class LoginViewModel @Inject constructor(private val authUseCase: AuthUseCase, @
         private set
     //endregion
 
+    init {
+        getSessionData()
+    }
     //region fun
+
+    fun saveSession(authResponse: AuthResponse) = viewModelScope.launch {
+            authUseCase.saveSession(authResponse)
+    }
+
+    fun getSessionData() = viewModelScope.launch {
+        authUseCase.getSessionData().collect { data ->
+            Log.d("LoginViewModel", "SessionData: ${data.toJson()}")
+        }
+    }
 
     fun login() = viewModelScope.launch {
         if (isValidateForm()){

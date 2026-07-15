@@ -20,6 +20,7 @@ fun Login(navController: NavHostController, vm: LoginViewModel) {
 
         is Resource.Success -> {
             LaunchedEffect(Unit) {
+                vm.saveSession(response.data)
                 navController.navigate(route = AuthScreen.Home.route)
             }
         }
