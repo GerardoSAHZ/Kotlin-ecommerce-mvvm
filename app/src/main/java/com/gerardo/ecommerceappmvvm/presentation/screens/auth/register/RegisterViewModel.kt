@@ -29,6 +29,10 @@ class RegisterViewModel @Inject constructor(private val authUseCase: AuthUseCase
 
     //region fun
 
+    fun saveSession(authResponse: AuthResponse) = viewModelScope.launch {
+        authUseCase.saveSession(authResponse)
+    }
+
     fun register() = viewModelScope.launch {
 
         if (isvalidateForm()){

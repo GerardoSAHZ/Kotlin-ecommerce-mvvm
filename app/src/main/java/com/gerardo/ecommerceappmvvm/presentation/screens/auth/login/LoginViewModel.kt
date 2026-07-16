@@ -43,7 +43,10 @@ class LoginViewModel @Inject constructor(private val authUseCase: AuthUseCase, @
 
     fun getSessionData() = viewModelScope.launch {
         authUseCase.getSessionData().collect { data ->
-            Log.d("LoginViewModel", "SessionData: ${data.toJson()}")
+            if (!data.token.isNullOrBlank()){
+                Log.d("LoginViewModel", "SessionData: ${data.toJson()}")
+                loginResponse = Resource.Success(data)
+            }
         }
     }
 
