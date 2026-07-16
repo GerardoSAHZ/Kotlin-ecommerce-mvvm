@@ -12,6 +12,7 @@ data class User(
     @SerializedName("password")val password: String,
     @SerializedName("image")val image: String? = null,
     @SerializedName("notification_token")val notificationToken: String? = null,
+    @SerializedName("roless")val roles: ArrayList<Rol>? = null
 ){
     fun toJson(): String = Gson().toJson(this) // regresara un string de la clase User en formato json
 

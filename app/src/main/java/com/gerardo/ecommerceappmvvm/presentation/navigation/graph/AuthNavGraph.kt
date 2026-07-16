@@ -9,6 +9,7 @@ import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.AuthScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.RegisterScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.home.HomeScreen
+import com.gerardo.ecommerceappmvvm.presentation.screens.roles.RolesScreen
 
 //definicion del subgrafo de navegacion(no dibuja ui solo registra rutas y destinos) permite agregar destinos al grafo
 fun NavGraphBuilder.authNavGraph( navController: NavHostController){
@@ -27,6 +28,10 @@ fun NavGraphBuilder.authNavGraph( navController: NavHostController){
 
         composable(route = AuthScreen.Home.route){
             HomeScreen(navController)
+        }
+
+        composable(route = AuthScreen.Roles.route){
+            RolesScreen(navController)
         }
     }
 }
