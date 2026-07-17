@@ -16,6 +16,7 @@ composeBom = "2024.09.00"
 navigationCompose = "2.8.9"
 moshi="1.14.0"
 dataStore = "1.0.0"
+coil-async-image = "2.2.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -41,6 +42,8 @@ navigation-compose = { group = "androidx.navigation", name = "navigation-compose
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "converterGson" }
 moshi = { module = "com.squareup.moshi:moshi-kotlin", version.ref = "moshi" }
 datastorePreferences = { module = "androidx.datastore:datastore-preferences", version.ref = "dataStore"}
+coil-async-image = { module = "io.coil-kt:coil-compose", version.ref = "coil-async-image"}
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
