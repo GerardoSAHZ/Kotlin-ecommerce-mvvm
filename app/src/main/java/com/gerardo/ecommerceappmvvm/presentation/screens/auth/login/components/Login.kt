@@ -21,7 +21,22 @@ fun Login(navController: NavHostController, vm: LoginViewModel) {
         is Resource.Success -> {
             LaunchedEffect(Unit) {
                 vm.saveSession(response.data)
-                navController.navigate(route = AuthScreen.Home.route)
+                if (response.data.user?.roles!!.size > 1){ //tiene mas de un rol
+                    navController.navigate(route = AuthScreen.Roles.route){
+                        popUpTo(AuthScreen.Login.route){ //elimina la pantalla de login
+                            inclusive = true//elimina la pantalla de login
+                        }
+                        launchSingleTop = true
+                    }
+                }else{ //tiene solo un rol
+                    navController.navigate(route = AuthScreen.Home.route){
+                        popUpTo(AuthScreen.Login.route){
+                            inclusive = true
+                        }
+                        launchSingleTop = true
+                    }
+                }
+
             }
         }
 
