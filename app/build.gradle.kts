@@ -77,5 +77,7 @@ dependencies {
     implementation(libs.moshi)
     //DataStore
     implementation(libs.datastorePreferences)
+    //AsyncImage Coil
+    implementation(libs.coil.async.image)
 
 }
