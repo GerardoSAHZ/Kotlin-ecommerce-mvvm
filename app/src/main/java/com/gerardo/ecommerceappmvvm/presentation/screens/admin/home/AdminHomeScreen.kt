@@ -1,4 +1,4 @@
-package com.gerardo.ecommerceappmvvm.presentation.screens.home
+package com.gerardo.ecommerceappmvvm.presentation.screens.admin.home
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -8,11 +8,11 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 
 @Composable
-fun HomeScreen(navController: NavHostController) {
+fun AdminHomeScreen(navController: NavHostController) {
 
     Scaffold(){ paddingValues ->
         Text(
             modifier = Modifier.padding(paddingValues = paddingValues),
-            text = "HomeScreenn")
+            text = "AdminHomeScreen")
     }
 }
