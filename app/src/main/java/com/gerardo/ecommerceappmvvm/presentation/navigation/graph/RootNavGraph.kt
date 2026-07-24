@@ -18,5 +18,6 @@ fun RootNavGraph(navController: NavHostController){
         //inyeccion del subgrafo (solo se declara la navegacion)
         //Registra un subgrafo dentro del grafo raíz para agrupar views relacionadas con auth
         authNavGraph(navController = navController)
+        RolesNavGraph(navController = navController)
     }
 }

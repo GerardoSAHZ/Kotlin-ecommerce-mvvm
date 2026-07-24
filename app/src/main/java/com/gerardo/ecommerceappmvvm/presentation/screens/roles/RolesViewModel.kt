@@ -6,8 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.gerardo.ecommerceappmvvm.domain.model.AuthResponse
 import com.gerardo.ecommerceappmvvm.domain.useCase.auth.AuthUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
-import jakarta.inject.Inject
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @HiltViewModel
 class RolesViewModel @Inject constructor(private val authUseCase: AuthUseCase): ViewModel() {
