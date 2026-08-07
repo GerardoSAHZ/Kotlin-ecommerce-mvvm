@@ -7,20 +7,20 @@ import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.gerardo.ecommerceappmvvm.Dimens
-import com.gerardo.ecommerceappmvvm.ui.theme.Blue500
+import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 
 @Composable
 fun DefaultButton(
     onClick: () -> Unit,
     modifier: Modifier,
     text: String,
-    color: Color = Blue500,
+    color: Color = MaterialTheme.colorScheme.primary,
     icon: ImageVector = Icons.Default.ArrowForward
 ){
     Button(

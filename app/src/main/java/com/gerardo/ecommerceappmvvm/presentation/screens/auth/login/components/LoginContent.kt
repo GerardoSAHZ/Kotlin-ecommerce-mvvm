@@ -32,18 +32,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.gerardo.ecommerceappmvvm.R
-import com.gerardo.ecommerceappmvvm.Dimens
+import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultButton
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTextField
-import com.gerardo.ecommerceappmvvm.ui.theme.Blue700
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
 import androidx.navigation.compose.rememberNavController
@@ -94,9 +93,9 @@ fun LoginContent(
             )
             Text(
                 text = stringResource(id = R.string.app_name),
-                modifier = Modifier.padding(top = 8.dp),
+                modifier = Modifier.padding(top = Dimens.spacingSm),
                 color = Color.White,
-                fontSize = 20.sp,
+                style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.weight(1f))
@@ -109,7 +108,7 @@ fun LoginContent(
                     topStart = Dimens.spacingXXl
                 ),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color.White.copy(alpha = 0.7f)
+                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f)
                 )
             ) {
                 Column(
@@ -123,8 +122,8 @@ fun LoginContent(
                         text = stringResource(R.string.str_login),
                         modifier = Modifier.padding(bottom = Dimens.spacingLg),
                         fontWeight = FontWeight.Bold,
-                        fontSize = 20.sp,
-                        color = Color.Black
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = MaterialTheme.colorScheme.background
                     )
                     DefaultTextField(
                         value = state.email,
@@ -155,7 +154,7 @@ fun LoginContent(
                             .fillMaxWidth()
                             .height(Dimens.buttonHeight),
                         text = stringResource(R.string.str_login),
-                        color = Blue700
+                        color = MaterialTheme.colorScheme.secondary
                     )
                     Spacer(modifier = Modifier.height(Dimens.spacingMd))
                     Row(
@@ -168,7 +167,7 @@ fun LoginContent(
                         Text(
                             text = stringResource(R.string.str_register),
                             modifier = Modifier.clickable { onNavigateToRegister()},
-                            color = Blue700
+                            color = MaterialTheme.colorScheme.secondary
                         )
                     }
 
@@ -186,7 +185,7 @@ fun LoginContentPreview() {
     val navController = rememberNavController()
     KotlinEcommerceMVVMTheme {
         LoginContent(
-            paddingValues = PaddingValues(16.dp),
+            paddingValues = PaddingValues(Dimens.spacingMd),
             state = LoginState(),
             onEmailChange = {},
             onPasswordChange = {},

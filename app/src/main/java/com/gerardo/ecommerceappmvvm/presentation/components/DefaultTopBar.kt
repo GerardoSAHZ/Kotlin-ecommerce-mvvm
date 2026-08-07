@@ -10,7 +10,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults.topAppBarColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import com.gerardo.ecommerceappmvvm.Dimens
+import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

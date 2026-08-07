@@ -10,9 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.gerardo.ecommerceappmvvm.domain.model.Rol
 import com.gerardo.ecommerceappmvvm.domain.model.User
+import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
@@ -43,7 +43,7 @@ fun RolesContent(paddingValues: PaddingValues, data: User?,  onRoleClick: (Rol) 
 fun RolesContentPreview() {
     KotlinEcommerceMVVMTheme {
         RolesContent(
-            paddingValues = PaddingValues(16.dp),
+            paddingValues = PaddingValues(Dimens.spacingMd),
             data = User(),
             onRoleClick = {}
         ) 

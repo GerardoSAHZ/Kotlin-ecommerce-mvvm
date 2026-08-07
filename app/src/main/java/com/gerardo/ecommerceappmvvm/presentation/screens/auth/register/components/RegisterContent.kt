@@ -42,7 +42,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.gerardo.ecommerceappmvvm.Dimens
+import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultButton
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTextField
@@ -215,7 +215,7 @@ fun RegisterContent(
 fun RegisterContentPreview() {
     KotlinEcommerceMVVMTheme {
         RegisterContent(
-            paddingValues = PaddingValues(16.dp),
+            paddingValues = PaddingValues(Dimens.spacingMd),
             state = RegisterState(),
             onNameInput = {},
             onLastnameInput = {},
