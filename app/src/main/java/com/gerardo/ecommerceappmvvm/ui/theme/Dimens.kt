@@ -1,4 +1,4 @@
-package com.gerardo.ecommerceappmvvm
+package com.gerardo.ecommerceappmvvm.ui.theme
 
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -24,7 +24,7 @@ object Dimens {
     val textTitle = 24.sp
     val textHeadline = 28.sp
 
-    val buttonHeight = 50.dp
+    val buttonHeight = 56.dp
 
     /* ---------------- Corner SIZES (dp) ---------------- */
 
@@ -34,4 +34,19 @@ object Dimens {
     val cornerXl = 40.dp
     val cornerXxl = 48.dp
 
+
+    val ContainerMargin = 20.dp  // mobile side margin
+    val Gutter = 16.dp
+    val CardGap = 24.dp
+
+    // Elevation
+    val ElevationCard = 1.dp
+    val ElevationOverlay = 8.dp
+
+    val AppBarHeight = 64.dp
+
+    // Icon sizes (DESIGN.md: 24dp bounding box; 20dp for inline con texto)
+    val IconSizeMd = 24.dp
+    val IconSizeSm = 20.dp
+    val IconSizeXs = 16.dp
 }
