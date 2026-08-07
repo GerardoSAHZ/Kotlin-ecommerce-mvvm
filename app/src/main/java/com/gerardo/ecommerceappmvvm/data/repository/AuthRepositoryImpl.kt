@@ -8,9 +8,10 @@ import com.gerardo.ecommerceappmvvm.domain.repository.AuthRepository
 import com.gerardo.ecommerceappmvvm.domain.util.Resource
 import com.gerardo.ecommerceappmvvm.domain.util.ResponseToRequest
 import kotlinx.coroutines.flow.Flow
+import javax.inject.Inject
 
 
-class AuthRepositoryImpl(
+class AuthRepositoryImpl @Inject constructor(
     private val authRemoteDataSource: AuthRemoteDataSource,
     private val authLocalDataSource: AuthLocalDataSource
 ): AuthRepository {
