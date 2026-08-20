@@ -1,18 +1,22 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.admin.home
 
-import androidx.compose.foundation.layout.padding
+import android.annotation.SuppressLint
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
+import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.AdminNavGraph
+import com.gerardo.ecommerceappmvvm.presentation.screens.admin.home.components.AdminBottomBar
 
+@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
-fun AdminHomeScreen(navController: NavHostController) {
+fun AdminHomeScreen(navController: NavHostController = rememberNavController()) {
 
-    Scaffold(){ paddingValues ->
-        Text(
-            modifier = Modifier.padding(paddingValues = paddingValues),
-            text = "AdminHomeScreen")
+    Scaffold(
+        bottomBar = {
+            AdminBottomBar(navController = navController)
+        }
+    ){
+        AdminNavGraph(navController = navController)
     }
 }
