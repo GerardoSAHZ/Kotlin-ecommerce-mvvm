@@ -29,7 +29,7 @@ fun Login(navController: NavHostController, vm: LoginViewModel) {
                         launchSingleTop = true
                     }
                 }else{ //tiene solo un rol
-                    navController.navigate(route = Graph.ROLES){
+                    navController.navigate(route = Graph.CLIENT){
                         popUpTo(Graph.AUTH){
                             inclusive = true
                         }
