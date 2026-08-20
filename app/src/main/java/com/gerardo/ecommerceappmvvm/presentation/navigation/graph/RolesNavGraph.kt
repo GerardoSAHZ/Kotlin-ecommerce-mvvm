@@ -6,6 +6,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import com.gerardo.ecommerceappmvvm.presentation.navigation.Graph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.RolesScreen
+import com.gerardo.ecommerceappmvvm.presentation.screens.admin.home.AdminHomeScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.client.home.ClientHomeScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.roles.RolesScreen
 
@@ -25,7 +26,7 @@ fun NavGraphBuilder.RolesNavGraph( navController: NavHostController){
         }
 
         composable(route = Graph.ADMIN){
-            ClientHomeScreen()
+            AdminHomeScreen()
         }
     }
 
