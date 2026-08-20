@@ -1,18 +1,22 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.client.home
 
-import androidx.compose.foundation.layout.padding
+import android.annotation.SuppressLint
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
+import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.ClientNavGraph
+import com.gerardo.ecommerceappmvvm.presentation.screens.client.home.components.ClientBottomBar
 
+@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
-fun ClientHomeScreen(navController: NavHostController) {
+fun ClientHomeScreen(navController: NavHostController = rememberNavController()) {  //rememberNavController crea el controlador. La palabra remember garantiza que este controlador sobreviva a las recomposiciones
 
-    Scaffold(){ paddingValues ->
-        Text(
-            modifier = Modifier.padding(paddingValues = paddingValues),
-            text = "ClientHomeScreen")
+    Scaffold(
+        bottomBar = {
+            ClientBottomBar(navController = navController)
+        }
+    ){
+        ClientNavGraph(navController = navController)
     }
 }
