@@ -2,14 +2,19 @@ package com.gerardo.ecommerceappmvvm.presentation.screens.profile.components
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.gerardo.ecommerceappmvvm.presentation.components.DefaultButton
 
 @Composable
-fun ProfileContent(paddingValues: PaddingValues) {
+fun ProfileContent(
+    paddingValues: PaddingValues,
+    onLogoutClick: () -> Unit,
+    ) {
 
-    Text(
+    DefaultButton(
         modifier = Modifier.padding(paddingValues = paddingValues),
-        text = "Profile Screen")
+        text = "Logout",
+        onClick = {onLogoutClick()}
+    )
 }
