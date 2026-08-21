@@ -4,5 +4,6 @@ data class AuthUseCase(
     val login: LoginUseCase,
     val register: RegisterUseCase,
     val saveSession: SaveSessionUseCase,
+    val logout: LogoutUseCase,
     val getSessionData: GetSessionDataUseCase
 )

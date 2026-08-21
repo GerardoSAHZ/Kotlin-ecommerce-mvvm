@@ -20,6 +20,12 @@ class AuthDataStore constructor(private  val dataStore: DataStore<Preferences>) 
         }
     }
 
+    suspend fun delete(){
+        dataStore.edit { pref ->
+            pref.remove(dataStoreKey)
+        }
+    }
+
     fun getData(): Flow<AuthResponse> {
         return dataStore.data.map { pref ->
             if(pref[dataStoreKey] != null) {
