@@ -9,7 +9,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.RootNavGraph
+import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.root.RootNavGraph
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 import dagger.hilt.android.AndroidEntryPoint
 

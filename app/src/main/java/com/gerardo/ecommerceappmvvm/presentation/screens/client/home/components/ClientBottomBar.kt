@@ -4,7 +4,7 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
-import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.ClientScreen
+import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.client.ClientScreen
 
 @Composable
 fun ClientBottomBar(navController: NavHostController) {

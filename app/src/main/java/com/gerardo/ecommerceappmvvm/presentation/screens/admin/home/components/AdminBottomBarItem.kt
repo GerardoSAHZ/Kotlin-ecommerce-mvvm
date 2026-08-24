@@ -8,7 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
-import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.AdminScreen
+import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.admin.AdminScreen
 
 @Composable
 fun RowScope.AdminBottomBarItem( //No permitas que se use en una columna (Column) o suelta por ahí". (RowScope)
