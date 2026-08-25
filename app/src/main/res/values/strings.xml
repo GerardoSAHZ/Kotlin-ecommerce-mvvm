@@ -16,4 +16,7 @@
     <string name="str_confirm">Confirmar</string>
     <string name="str_enter_inf">"Ingresa esta informacion"</string>
     <string name="str_error_response">Hubo un error desconocido</string>
+    <string name="str_user_name">Nombre de usuario</string>">
+    <string name="str_update_profile">Actualizar información</string>">
+
 </resources>

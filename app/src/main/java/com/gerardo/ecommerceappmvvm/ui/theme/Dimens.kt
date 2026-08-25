@@ -46,6 +46,7 @@ object Dimens {
     val AppBarHeight = 64.dp
 
     // Icon sizes (DESIGN.md: 24dp bounding box; 20dp for inline con texto)
+    val IconSizeLg = 35.dp
     val IconSizeMd = 24.dp
     val IconSizeSm = 20.dp
     val IconSizeXs = 16.dp
