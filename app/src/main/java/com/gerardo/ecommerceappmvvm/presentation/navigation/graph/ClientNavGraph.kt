@@ -8,7 +8,7 @@ import com.gerardo.ecommerceappmvvm.presentation.navigation.Graph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.ClientScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.client.categoriy.list.ClientCategoryListScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.client.product.list.ClientProductListScreen
-import com.gerardo.ecommerceappmvvm.presentation.screens.profile.ProfileScreen
+import com.gerardo.ecommerceappmvvm.presentation.screens.profile.info.ProfileScreen
 @Composable
 fun ClientNavGraph(navController: NavHostController){
 
@@ -27,7 +27,7 @@ fun ClientNavGraph(navController: NavHostController){
         }
 
         composable (route = ClientScreen.Profile.route){
-            ProfileScreen()
+            ProfileScreen(navController = navController)
         }
     }
 }
