@@ -10,6 +10,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults.topAppBarColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.navigation.NavHostController
 import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -17,7 +18,7 @@ import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 fun DefaultTopBar(
     title: String,
     upAvailable: Boolean = false,
-    //: NavHostController? = null //es opcional
+    navcontroller: NavHostController? = null, //es opcional
     onBackClick: (() -> Unit)? = null
 ) {
     TopAppBar(
