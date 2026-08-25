@@ -5,10 +5,11 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.gerardo.ecommerceappmvvm.presentation.navigation.Graph
+import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.profile.ProfileNavGraph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.admin.AdminScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.list.AdminCategoryListScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.product.list.AdminProductListScreen
-import com.gerardo.ecommerceappmvvm.presentation.screens.profile.ProfileScreen
+import com.gerardo.ecommerceappmvvm.presentation.screens.profile.info.ProfileScreen
 @Composable
 fun AdminNavGraph(navController: NavHostController){
 
@@ -27,7 +28,8 @@ fun AdminNavGraph(navController: NavHostController){
         }
 
         composable (route = AdminScreen.Profile.route){
-            ProfileScreen()
+            ProfileScreen(navController = navController)
         }
+        ProfileNavGraph(navController = navController)
     }
 }
