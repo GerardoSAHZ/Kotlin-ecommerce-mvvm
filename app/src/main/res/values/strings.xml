@@ -19,5 +19,8 @@
     <string name="str_error_response">Hubo un error desconocido</string>
     <string name="str_user_name">Nombre de usuario</string>">
     <string name="str_update_profile">Actualizar información</string>">
+    <string name="str_select_option">Selecciona una opción</string>
+    <string name="str_gallery">Galería</string>
+    <string name="str_camera">Cámara</string>">
 
 </resources>

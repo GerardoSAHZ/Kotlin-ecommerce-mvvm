@@ -2,6 +2,7 @@ package com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.compone
 
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -57,7 +58,8 @@ fun ProfileUpdateContent(
     onNameInput: (String) -> Unit,
     onLastnameInput: (String) -> Unit,
     onImageInput: (String) -> Unit,
-    onPhoneInput: (String) -> Unit
+    onPhoneInput: (String) -> Unit,
+    onOpenDialog: () -> Unit
 ) {
 
     val focusManager = LocalFocusManager.current
@@ -92,7 +94,8 @@ fun ProfileUpdateContent(
                         .padding(top = Dimens.spacingXXl)
                         .size(150.dp)
                         .clip(CircleShape)
-                        .align(Alignment.CenterHorizontally),
+                        .align(Alignment.CenterHorizontally)
+                        .clickable{ onOpenDialog()},
                     contentScale = ContentScale.Crop
                 )
             }else{
@@ -100,7 +103,8 @@ fun ProfileUpdateContent(
                     modifier = Modifier
                         .size(150.dp)
                         .clip(CircleShape)
-                        .align(Alignment.CenterHorizontally),
+                        .align(Alignment.CenterHorizontally)
+                        .clickable{ onOpenDialog()},
                     painter = painterResource(id = R.drawable.user_image),
                     contentDescription = "Profile"
                 )
@@ -188,7 +192,8 @@ fun ProfileContentPreview() {
             onNameInput = {},
             onLastnameInput = {},
             onImageInput = {},
-            onPhoneInput = {}
+            onPhoneInput = {},
+            onOpenDialog = {}
         )
     }
 }
