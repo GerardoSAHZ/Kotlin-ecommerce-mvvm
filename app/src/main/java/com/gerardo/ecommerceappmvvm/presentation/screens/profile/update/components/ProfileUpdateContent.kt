@@ -9,10 +9,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
@@ -24,27 +27,40 @@ import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.gerardo.ecommerceappmvvm.domain.model.User
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultButton
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTextField
+import com.gerardo.ecommerceappmvvm.presentation.components.doneFocusActions
+import com.gerardo.ecommerceappmvvm.presentation.components.nextFocusActions
+import com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.ProfileUpdateState
 
 
 @Composable
 fun ProfileUpdateContent(
     paddingValues: PaddingValues,
-    user: User?
+    state: ProfileUpdateState,
+    onNameInput: (String) -> Unit,
+    onLastnameInput: (String) -> Unit,
+    onImageInput: (String) -> Unit,
+    onPhoneInput: (String) -> Unit
 ) {
+
+    val focusManager = LocalFocusManager.current
 
     Box(
         modifier = Modifier
@@ -66,12 +82,14 @@ fun ProfileUpdateContent(
             .fillMaxSize()
             .padding(paddingValues = paddingValues)
         ) {
+            Spacer(modifier = Modifier.height(Dimens.spacingXXl))
 
-            if (!user?.image.isNullOrEmpty()) {
+            if (state.image.isNotEmpty()) {
                 AsyncImage(
-                    model = user.image,
+                    model = state.image,
                     contentDescription = "Profile Image",
                     modifier = Modifier
+                        .padding(top = Dimens.spacingXXl)
                         .size(150.dp)
                         .clip(CircleShape)
                         .align(Alignment.CenterHorizontally),
@@ -93,7 +111,7 @@ fun ProfileUpdateContent(
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = Dimens.spacingMd),
+                    .padding(vertical = Dimens.spacingMd),
                 shape = RoundedCornerShape(
                     topEnd = Dimens.cornerXl,
                     topStart = Dimens.cornerXl
@@ -103,28 +121,46 @@ fun ProfileUpdateContent(
                 )
             ) {
                 Column(
-                    modifier = Modifier.padding(Dimens.spacingLg)
+                    modifier = Modifier
+                        .padding(Dimens.spacingLg)
+                        //.systemBarsPadding()
+                        .imePadding()
+                        .verticalScroll(rememberScrollState())
                 ) {
-                    DefaultTextField(
-                        modifier = Modifier.fillMaxWidth(),
-                        value = "",
-                        onValueChange = {},
-                        label = stringResource(id = R.string.str_user_name),
-                        icon = Icons.Outlined.Person
+                    Text(
+                        text = stringResource(R.string.str_update),
+                        modifier = Modifier.padding(bottom = Dimens.spacingLg),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = Dimens.textXl,
+                        color = Color.Black
                     )
                     DefaultTextField(
                         modifier = Modifier.fillMaxWidth(),
-                        value = "",
-                        onValueChange = {},
-                        label = stringResource(id = R.string.str_email),
-                        icon = Icons.Default.Email
+                        value = state.name,
+                        onValueChange = {onNameInput(it)},
+                        label = stringResource(id = R.string.str_names),
+                        icon = Icons.Outlined.Person,
+                        imeAction = ImeAction.Next,
+                        keyboardActions = nextFocusActions(focusManager)
                     )
                     DefaultTextField(
                         modifier = Modifier.fillMaxWidth(),
-                        value = "",
-                        onValueChange = {},
+                        value = state.lastname,
+                        onValueChange = {onLastnameInput(it)},
+                        label = stringResource(id = R.string.str_last_names),
+                        icon = Icons.Default.Person,
+                        imeAction = ImeAction.Next,
+                        keyboardActions = nextFocusActions(focusManager)
+                    )
+                    DefaultTextField(
+                        modifier = Modifier.fillMaxWidth(),
+                        value = state.phone,
+                        onValueChange = {onPhoneInput(it)},
                         label = stringResource(id = R.string.str_phone),
-                        icon = Icons.Default.Phone
+                        icon = Icons.Default.Phone,
+                        keyboardType = KeyboardType.Phone,
+                        imeAction = ImeAction.Done,
+                        keyboardActions = doneFocusActions(focusManager)
                     )
 
                     Spacer(modifier = Modifier.height(Dimens.spacingXXl))
@@ -148,7 +184,11 @@ fun ProfileContentPreview() {
     KotlinEcommerceMVVMTheme {
         ProfileUpdateContent(
             paddingValues = PaddingValues(Dimens.spacingMd),
-            user = User()
+            state = ProfileUpdateState(),
+            onNameInput = {},
+            onLastnameInput = {},
+            onImageInput = {},
+            onPhoneInput = {}
         )
     }
 }

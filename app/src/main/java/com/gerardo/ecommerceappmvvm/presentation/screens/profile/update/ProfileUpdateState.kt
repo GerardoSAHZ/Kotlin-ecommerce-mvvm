@@ -1,10 +1,8 @@
-package com.gerardo.ecommerceappmvvm.presentation.screens.auth.register
+package com.gerardo.ecommerceappmvvm.presentation.screens.profile.update
 
-data class RegisterState(
+data class ProfileUpdateState(
     val name: String = "",
     val lastname: String = "",
-    val email: String = "",
     val phone: String = "",
-    val password: String = "",
-    val confirmPassword: String = ""
+    val image: String = "",
 )

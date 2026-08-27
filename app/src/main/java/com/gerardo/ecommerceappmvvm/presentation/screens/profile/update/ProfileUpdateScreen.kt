@@ -28,7 +28,11 @@ fun ProfileUpdateScreen(navController: NavHostController) {
     ) { paddingValues ->
         ProfileUpdateContent(
             paddingValues = paddingValues,
-            vm.user
+            state = vm.state,
+            onNameInput = { vm.onNameInput(it) },
+            onLastnameInput = { vm.onLastnameInput(it) },
+            onImageInput = { vm.onImageInput(it) },
+            onPhoneInput = { vm.onPhoneInput(it) }
         )
     }
 }
