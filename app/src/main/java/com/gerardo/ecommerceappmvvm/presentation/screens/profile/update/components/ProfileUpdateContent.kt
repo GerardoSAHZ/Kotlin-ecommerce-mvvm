@@ -59,7 +59,8 @@ fun ProfileUpdateContent(
     onLastnameInput: (String) -> Unit,
     onImageInput: (String) -> Unit,
     onPhoneInput: (String) -> Unit,
-    onOpenDialog: () -> Unit
+    onOpenDialog: () -> Unit,
+    onUpdateClick: () -> Unit
 ) {
 
     val focusManager = LocalFocusManager.current
@@ -68,7 +69,6 @@ fun ProfileUpdateContent(
         modifier = Modifier
             .fillMaxSize()
     ) {
-        Spacer(modifier = Modifier.height(Dimens.spacingXXl))
         Image(
             modifier = Modifier.fillMaxSize(),
             painter = painterResource(id = R.drawable.profile_background),
@@ -86,25 +86,23 @@ fun ProfileUpdateContent(
         ) {
             Spacer(modifier = Modifier.height(Dimens.spacingXXl))
 
+            val imageModifier = Modifier
+                .padding(top = Dimens.spacingXXl)
+                .size(150.dp)
+                .clip(CircleShape)
+                .align(Alignment.CenterHorizontally)
+                .clickable{ onOpenDialog()}
+
             if (state.image.isNotEmpty()) {
                 AsyncImage(
                     model = state.image,
                     contentDescription = "Profile Image",
-                    modifier = Modifier
-                        .padding(top = Dimens.spacingXXl)
-                        .size(150.dp)
-                        .clip(CircleShape)
-                        .align(Alignment.CenterHorizontally)
-                        .clickable{ onOpenDialog()},
+                    modifier = imageModifier,
                     contentScale = ContentScale.Crop
                 )
             }else{
                 Image(
-                    modifier = Modifier
-                        .size(150.dp)
-                        .clip(CircleShape)
-                        .align(Alignment.CenterHorizontally)
-                        .clickable{ onOpenDialog()},
+                    modifier = imageModifier,
                     painter = painterResource(id = R.drawable.user_image),
                     contentDescription = "Profile"
                 )
@@ -121,7 +119,7 @@ fun ProfileUpdateContent(
                     topStart = Dimens.cornerXl
                 ),
                 colors = CardDefaults.cardColors(
-                    containerColor = Color.White.copy(alpha = 0.7f) // <-- Aquí va tu color de fondo
+                    containerColor = Color.White.copy(alpha = 0.7f)
                 )
             ) {
                 Column(
@@ -171,7 +169,7 @@ fun ProfileUpdateContent(
                     DefaultButton(
                         modifier = Modifier.fillMaxWidth(),
                         text = stringResource(id = R.string.str_confirm),
-                        onClick = {}
+                        onClick = {onUpdateClick()}
                     )
                 }
             }
@@ -193,7 +191,8 @@ fun ProfileContentPreview() {
             onLastnameInput = {},
             onImageInput = {},
             onPhoneInput = {},
-            onOpenDialog = {}
+            onOpenDialog = {},
+            onUpdateClick = {}
         )
     }
 }
