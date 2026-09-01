@@ -1,11 +1,15 @@
 package com.gerardo.ecommerceappmvvm.di
 
 import com.gerardo.ecommerceappmvvm.core.Config
+import com.gerardo.ecommerceappmvvm.data.datastore.AuthDataStore
 import com.gerardo.ecommerceappmvvm.data.service.AuthService
+import com.gerardo.ecommerceappmvvm.data.service.UsersService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -19,8 +23,21 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(): OkHttpClient {
+    fun provideOkHttpClient(datastore: AuthDataStore): OkHttpClient {
         return OkHttpClient.Builder()
+            .addInterceptor { chain ->
+                val token = runBlocking {
+                    datastore.getData().first().token
+                }
+                val newRequest = chain.request().newBuilder()
+                    .apply {
+                        if(!token.isNullOrBlank()){
+                            addHeader("Authorization", token)
+                        }
+                    }
+                    .build()
+                chain.proceed(newRequest)
+            }
             // 1. Tiempo máximo para establecer la conexión con el servidor
             .connectTimeout(30, TimeUnit.SECONDS)
             // 2. Tiempo máximo de espera entre dos paquetes de datos que envía el servidor
@@ -46,6 +63,12 @@ object NetworkModule {
     @Singleton
     fun provideAuthService(retrofit: Retrofit): AuthService {
         return retrofit.create(AuthService::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideUsersService(retrofit: Retrofit): UsersService {
+        return retrofit.create(UsersService::class.java)
     }
 }
 

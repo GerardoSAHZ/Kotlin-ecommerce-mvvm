@@ -1,7 +1,9 @@
 package com.gerardo.ecommerceappmvvm.di
 
 import com.gerardo.ecommerceappmvvm.data.repository.AuthRepositoryImpl
+import com.gerardo.ecommerceappmvvm.data.repository.UsersRepositoryImpl
 import com.gerardo.ecommerceappmvvm.domain.repository.AuthRepository
+import com.gerardo.ecommerceappmvvm.domain.repository.UsersRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -15,8 +17,15 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun provideAuthRepository(
+    abstract fun bindAuthRepository(
       impl: AuthRepositoryImpl
     ): AuthRepository
+
+
+    @Binds
+    @Singleton
+    abstract fun bindUsersRepository(
+        impl: UsersRepositoryImpl
+    ): UsersRepository
 
 }

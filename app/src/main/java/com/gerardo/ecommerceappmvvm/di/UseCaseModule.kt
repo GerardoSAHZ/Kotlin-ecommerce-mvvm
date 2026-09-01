@@ -1,12 +1,15 @@
 package com.gerardo.ecommerceappmvvm.di
 
 import com.gerardo.ecommerceappmvvm.domain.repository.AuthRepository
+import com.gerardo.ecommerceappmvvm.domain.repository.UsersRepository
 import com.gerardo.ecommerceappmvvm.domain.useCase.auth.AuthUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.auth.GetSessionDataUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.auth.LoginUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.auth.LogoutUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.auth.RegisterUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.auth.SaveSessionUseCase
+import com.gerardo.ecommerceappmvvm.domain.useCase.users.UpdateUserUseCase
+import com.gerardo.ecommerceappmvvm.domain.useCase.users.UsersUseCase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -26,5 +29,11 @@ object UseCaseModule {
         saveSession = SaveSessionUseCase(authRepository),
         logout = LogoutUseCase(authRepository),
         getSessionData = GetSessionDataUseCase(authRepository)
+    )
+
+    @Provides
+    @Singleton
+    fun provideUsersUseCase(usersRespository: UsersRepository) = UsersUseCase(
+        updateUser = UpdateUserUseCase(usersRespository)
     )
 }
