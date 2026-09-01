@@ -1,3 +1,5 @@
 package com.gerardo.ecommerceappmvvm.domain.useCase.users
 
-data class UsersUseCase()
+data class UsersUseCase(
+    val updateUser: UpdateUserUseCase
+)

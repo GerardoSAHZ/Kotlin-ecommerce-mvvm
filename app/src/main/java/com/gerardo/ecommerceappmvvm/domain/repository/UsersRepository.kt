@@ -3,7 +3,7 @@ package com.gerardo.ecommerceappmvvm.domain.repository
 import com.gerardo.ecommerceappmvvm.domain.model.User
 import com.gerardo.ecommerceappmvvm.domain.util.Resource
 
-interface UserRepository {
+interface UsersRepository {
 
-    suspend fun update(user: User): Resource<User>
+    suspend fun update(id: String, user: User): Resource<User>
 }
