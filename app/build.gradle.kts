@@ -80,4 +80,7 @@ dependencies {
     //AsyncImage Coil
     implementation(libs.coil.async.image)
 
+    //Files Transformation
+    implementation(libs.commons.io)
+
 }
