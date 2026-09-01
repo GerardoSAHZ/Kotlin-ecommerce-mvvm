@@ -21,6 +21,7 @@
     <string name="str_update_profile">Actualizar información</string>">
     <string name="str_select_option">Selecciona una opción</string>
     <string name="str_gallery">Galería</string>
-    <string name="str_camera">Cámara</string>">
+    <string name="str_camera">Cámara</string>
+    <string name="str_update_user">Los datos se han actualizado correctamente.</string>">
 
 </resources>

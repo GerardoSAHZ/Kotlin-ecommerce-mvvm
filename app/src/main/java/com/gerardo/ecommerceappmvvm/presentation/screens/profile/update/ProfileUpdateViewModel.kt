@@ -9,6 +9,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gerardo.ecommerceappmvvm.domain.model.User
 import com.gerardo.ecommerceappmvvm.domain.useCase.auth.AuthUseCase
+import com.gerardo.ecommerceappmvvm.domain.useCase.users.UsersUseCase
+import com.gerardo.ecommerceappmvvm.domain.util.Resource
 import com.gerardo.ecommerceappmvvm.presentation.util.ComposeFileProvider
 import com.gerardo.ecommerceappmvvm.presentation.util.ResultingActivityHandler
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -20,6 +22,7 @@ import javax.inject.Inject
 @HiltViewModel
 class ProfileUpdateViewModel @Inject constructor(
     private val authUseCase: AuthUseCase,
+    private val usersUseCase: UsersUseCase,
     private val savedStateHandle: SavedStateHandle,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
@@ -30,12 +33,14 @@ class ProfileUpdateViewModel @Inject constructor(
 
     //ARGUMENTS
     private val data = savedStateHandle.get<String>("user")
-    private val user = data?.let { User.fromJson(it) } ?: User()
+    private var user = data?.let { User.fromJson(it) } ?: User()
 
     //Images
     var file: File? = null
     val resultingActivityHandler= ResultingActivityHandler() //Lanza un Activity externo (como la app de la cámara o la galería) y queda a la espera del resultado que este devuelva.
 
+    var updateResponse by mutableStateOf<Resource<User>?>(null)
+        private set
     //endregion
 
     init {
@@ -47,6 +52,20 @@ class ProfileUpdateViewModel @Inject constructor(
             image = user.image ?: ""
         )
     }
+
+    //region updateUser
+    fun update() = viewModelScope.launch {
+        val userData = User(
+            name = state.name,
+            email = user.email,
+            lastname = state.lastname,
+            phone = state.phone
+        )
+        updateResponse = Resource.Loading
+        val result = usersUseCase.updateUser(user.id ?: "",userData)
+        updateResponse = result
+    }
+    //endregion
 
     //region profile fun
 

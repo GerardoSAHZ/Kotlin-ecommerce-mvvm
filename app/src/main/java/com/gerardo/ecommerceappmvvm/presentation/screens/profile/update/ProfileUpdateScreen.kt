@@ -12,6 +12,7 @@ import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
 import com.gerardo.ecommerceappmvvm.presentation.components.DialogCapturePicture
 import com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.components.ProfileUpdateContent
+import com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.components.UpdateUser
 
 @SuppressLint("ContextCastToActivity")
 @Composable
@@ -43,7 +44,7 @@ fun ProfileUpdateScreen(navController: NavHostController) {
             onImageInput = { vm.onImageInput(it) },
             onPhoneInput = { vm.onPhoneInput(it) },
             onOpenDialog = { stateDialog.value = true },
-            onUpdateClick = {}
+            onUpdateClick = { vm.update()}
         )
 
         if (stateDialog.value){
@@ -59,5 +60,6 @@ fun ProfileUpdateScreen(navController: NavHostController) {
                     vm.pickImage()}
             )
         }
+        UpdateUser(vm.updateResponse)
     }
 }
