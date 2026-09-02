@@ -11,6 +11,7 @@ import com.gerardo.ecommerceappmvvm.domain.model.User
 import com.gerardo.ecommerceappmvvm.domain.useCase.auth.AuthUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.users.UsersUseCase
 import com.gerardo.ecommerceappmvvm.domain.util.Resource
+import com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.mapper.toUser
 import com.gerardo.ecommerceappmvvm.presentation.util.ComposeFileProvider
 import com.gerardo.ecommerceappmvvm.presentation.util.ResultingActivityHandler
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -55,15 +56,13 @@ class ProfileUpdateViewModel @Inject constructor(
 
     //region updateUser
     fun update() = viewModelScope.launch {
-        val userData = User(
-            name = state.name,
-            email = user.email,
-            lastname = state.lastname,
-            phone = state.phone
-        )
         updateResponse = Resource.Loading
-        val result = usersUseCase.updateUser(user.id ?: "",userData)
+        val result = usersUseCase.updateUser(user.id ?: "",state.toUser())
         updateResponse = result
+    }
+
+    fun updateUserSession() = viewModelScope.launch {
+        authUseCase.updateSession(state.toUser())
     }
     //endregion
 
