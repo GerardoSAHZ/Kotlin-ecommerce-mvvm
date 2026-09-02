@@ -18,5 +18,6 @@ interface AuthRepository {
     suspend fun saveSession(authResponse: AuthResponse)
     suspend fun logout()
     suspend fun getSessionData(): Flow<AuthResponse>
+    suspend fun updateSession(user: User)
     //endregion
 }

@@ -8,6 +8,7 @@ import com.gerardo.ecommerceappmvvm.domain.useCase.auth.LoginUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.auth.LogoutUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.auth.RegisterUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.auth.SaveSessionUseCase
+import com.gerardo.ecommerceappmvvm.domain.useCase.auth.UpdateSessionUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.users.UpdateUserUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.users.UsersUseCase
 import dagger.Module
@@ -27,6 +28,7 @@ object UseCaseModule {
         login = LoginUseCase(authRepository),
         register = RegisterUseCase(authRepository),
         saveSession = SaveSessionUseCase(authRepository),
+        updateSession = UpdateSessionUseCase(authRepository),
         logout = LogoutUseCase(authRepository),
         getSessionData = GetSessionDataUseCase(authRepository)
     )

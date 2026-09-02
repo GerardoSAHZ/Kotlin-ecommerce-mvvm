@@ -25,6 +25,7 @@ class AuthRepositoryImpl @Inject constructor(
     override suspend fun logout() = authLocalDataSource.logout()
 
     override suspend fun getSessionData(): Flow<AuthResponse> = authLocalDataSource.getSessionData()
+    override suspend fun updateSession(user: User) = authLocalDataSource.updateSession(user)
 
     //endregion
 
