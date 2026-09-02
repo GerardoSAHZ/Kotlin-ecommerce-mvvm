@@ -93,7 +93,7 @@ fun ProfileUpdateContent(
                 .align(Alignment.CenterHorizontally)
                 .clickable{ onOpenDialog()}
 
-            if (state.image.isNotEmpty()) {
+            if (!state.image.isNullOrEmpty()) {
                 AsyncImage(
                     model = state.image,
                     contentDescription = "Profile Image",
