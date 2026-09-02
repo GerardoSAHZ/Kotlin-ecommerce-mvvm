@@ -2,6 +2,7 @@ package com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.compone
 
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.domain.model.User
 import com.gerardo.ecommerceappmvvm.domain.util.Resource
@@ -9,13 +10,18 @@ import com.gerardo.ecommerceappmvvm.presentation.components.ProgressBar
 import com.gerardo.ecommerceappmvvm.presentation.components.ShowToast
 
 @Composable
-fun UpdateUser(updateResponse: Resource<User>?) {
+fun UpdateUser(updateResponse: Resource<User>?,
+               onUpdateSuccess: () -> Unit
+) {
 
     when (updateResponse) {
 
         Resource.Loading -> ProgressBar()
 
         is Resource.Success -> {
+            LaunchedEffect(updateResponse) {
+                onUpdateSuccess()
+            }
             ShowToast(R.string.str_update_user)
         }
 

@@ -60,6 +60,6 @@ fun ProfileUpdateScreen(navController: NavHostController) {
                     vm.pickImage()}
             )
         }
-        UpdateUser(vm.updateResponse)
+        UpdateUser(vm.updateResponse, {vm.updateUserSession()})
     }
 }
