@@ -44,7 +44,7 @@ fun ProfileUpdateScreen(navController: NavHostController) {
             onImageInput = { vm.onImageInput(it) },
             onPhoneInput = { vm.onPhoneInput(it) },
             onOpenDialog = { stateDialog.value = true },
-            onUpdateClick = { vm.update()}
+            onUpdateClick = { vm.onUpdate()}
         )
 
         if (stateDialog.value){
@@ -60,6 +60,8 @@ fun ProfileUpdateScreen(navController: NavHostController) {
                     vm.pickImage()}
             )
         }
-        UpdateUser(vm.updateResponse, {vm.updateUserSession()})
+        UpdateUser(vm.updateResponse, onUpdateSuccess = { updateUser ->
+            vm.updateUserSession(userResponse = updateUser)
+        })
     }
 }
