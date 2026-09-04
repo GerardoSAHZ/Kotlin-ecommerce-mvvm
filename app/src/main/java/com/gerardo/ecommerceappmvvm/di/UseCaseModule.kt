@@ -10,6 +10,7 @@ import com.gerardo.ecommerceappmvvm.domain.useCase.auth.RegisterUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.auth.SaveSessionUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.auth.UpdateSessionUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.users.UpdateUserUseCase
+import com.gerardo.ecommerceappmvvm.domain.useCase.users.UpdateUserWithImageUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.users.UsersUseCase
 import dagger.Module
 import dagger.Provides
@@ -36,6 +37,7 @@ object UseCaseModule {
     @Provides
     @Singleton
     fun provideUsersUseCase(usersRespository: UsersRepository) = UsersUseCase(
-        updateUser = UpdateUserUseCase(usersRespository)
+        updateUser = UpdateUserUseCase(usersRespository),
+        updateUserWithImage = UpdateUserWithImageUseCase(usersRespository)
     )
 }
