@@ -11,7 +11,7 @@ import com.gerardo.ecommerceappmvvm.presentation.components.ShowToast
 
 @Composable
 fun UpdateUser(updateResponse: Resource<User>?,
-               onUpdateSuccess: () -> Unit
+               onUpdateSuccess: (User) -> Unit
 ) {
 
     when (updateResponse) {
@@ -20,7 +20,7 @@ fun UpdateUser(updateResponse: Resource<User>?,
 
         is Resource.Success -> {
             LaunchedEffect(updateResponse) {
-                onUpdateSuccess()
+                onUpdateSuccess(updateResponse.data)
             }
             ShowToast(R.string.str_update_user)
         }
