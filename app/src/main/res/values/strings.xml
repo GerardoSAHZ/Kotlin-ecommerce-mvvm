@@ -22,6 +22,11 @@
     <string name="str_select_option">Selecciona una opción</string>
     <string name="str_gallery">Galería</string>
     <string name="str_camera">Cámara</string>
-    <string name="str_update_user">Los datos se han actualizado correctamente.</string>">
+    <string name="str_update_user">Los datos se han actualizado correctamente.</string>
+    <string name="str_create_category">Crear Categoria\n</string>
+    <string name="str_category_name">Nombre de la Categoria</string>
+    <string name="str_description">Descripcion</string>
+    <string name="str_category">Categoria</string>
+    <string name="str_new_category">Nueva Categoria</string>">
 
 </resources>

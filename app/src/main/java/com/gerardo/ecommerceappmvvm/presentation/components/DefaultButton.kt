@@ -34,6 +34,8 @@ fun DefaultButton(
             contentDescription = ""
         )
         Spacer(modifier = Modifier.width(Dimens.spacingSm))
-        Text(text = text)
+        Text(
+            maxLines = 1,
+            text = text)
     }
 }

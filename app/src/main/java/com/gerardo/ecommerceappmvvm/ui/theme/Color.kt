@@ -13,6 +13,7 @@ val Blue200 = Color(0xFFB3E5FC)
 val Blue500 = Color(0xFF03A9F4)
 val Blue700 = Color(0xFF0288D1)
 val Teal500 = Color(0xFF009688)
+val Gray200 = Color(0xFFD5D5D5)
 
 
 // --- Variables para Modo Oscuro (Basado en tonos azules) ---
@@ -36,6 +37,8 @@ val DarkOnError = Color(0xFF601410)
 val DarkErrorContainer = Color(0xFF8C1D18)
 val DarkOnErrorContainer = Color(0xFFF9DEDC)
 
+val DarkGray = Color(0xFF202124)
+
 // --- Variables para Modo Claro (Basado en tonos azules) ---
 val LightPrimary = Blue500
 val LightOnPrimary = Color.White
@@ -55,3 +58,5 @@ val LightOnSurfaceVariant = Color(0xFF44474F)
 val LightError = Color(0xFFB3261E)
 val LightErrorContainer = Color(0xFFF9DEDC)
 val LightOnErrorContainer = Color(0xFF410E0B)
+
+val LightGray = Color(0xFFE2E2E2)
