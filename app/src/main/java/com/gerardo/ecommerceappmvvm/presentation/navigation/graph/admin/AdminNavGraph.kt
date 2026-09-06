@@ -5,6 +5,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.gerardo.ecommerceappmvvm.presentation.navigation.Graph
+import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.category.AdminCategoryNavGraph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.profile.ProfileNavGraph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.admin.AdminScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.list.AdminCategoryListScreen
@@ -24,12 +25,13 @@ fun AdminNavGraph(navController: NavHostController){
         }
 
         composable (route = AdminScreen.CategoryList.route){
-            AdminCategoryListScreen()
+            AdminCategoryListScreen(navController = navController)
         }
 
         composable (route = AdminScreen.Profile.route){
             ProfileScreen(navController = navController)
         }
         ProfileNavGraph(navController = navController)
+        AdminCategoryNavGraph(navController = navController)
     }
 }

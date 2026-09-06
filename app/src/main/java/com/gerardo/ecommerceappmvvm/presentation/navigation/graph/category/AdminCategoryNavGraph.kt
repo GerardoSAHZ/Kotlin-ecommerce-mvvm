@@ -6,8 +6,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import com.gerardo.ecommerceappmvvm.presentation.navigation.Graph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.category.AdminCategoryScreen
+import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.AdminCategoryCreateScreen
 
-fun NavGraphBuilder.CategoryNavGraph(navController: NavHostController){
+
+fun NavGraphBuilder.AdminCategoryNavGraph(navController: NavHostController){
     navigation(
         route = Graph.ADMIN_CATEGORY,
         startDestination = AdminCategoryScreen.CategoryCreate.route
@@ -15,10 +17,9 @@ fun NavGraphBuilder.CategoryNavGraph(navController: NavHostController){
         composable(route = AdminCategoryScreen.CategoryCreate.route){
             AdminCategoryCreateScreen(navController)
         }
-        /*composable(route = CategoryScreen.CategoryUpdate.route){
-            CategoryUpdateScreen(navController)
+        /*composable(route = AdminCategoryScreen.CategoryUpdate.route){
+            AdminCategoryUpdateScreen(navController)
         }*/
-    }
     }
 
 }

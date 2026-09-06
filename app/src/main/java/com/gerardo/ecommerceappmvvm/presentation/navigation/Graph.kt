@@ -8,4 +8,6 @@ object Graph {
     const val CLIENT = "client_graph"
     const val ADMIN = "admin_graph"
     const val PROFILE = "profile_graph"
+    const val ADMIN_CATEGORY = "admin_category_graph"
+
 }

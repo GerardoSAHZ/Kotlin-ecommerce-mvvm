@@ -1,7 +1,8 @@
 package com.gerardo.ecommerceappmvvm.presentation.navigation.screen.category
 
 
-sealed class CategoryScreen(val route: String) {
-    object  CategoryCreate: CategoryScreen("category/create")
-    object  CategoryUpdate: CategoryScreen("category/update/{id}")
+sealed class AdminCategoryScreen(val route: String) {
+
+    object  CategoryCreate: AdminCategoryScreen("admin/category/create")
+    object  CategoryUpdate: AdminCategoryScreen("category/update/{id}")
 }
