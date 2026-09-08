@@ -1,6 +1,7 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -21,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
@@ -29,20 +32,24 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultButton
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTextField
 import com.gerardo.ecommerceappmvvm.presentation.components.nextFocusActions
+import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.AdminCategoryCreateState
 import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
+import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
 fun AdminCategoryCreateContent(
     paddingValues: PaddingValues,
-    //state: CategoryCreateState,
+    state: AdminCategoryCreateState,
     onCreateClick: () -> Unit,
-    onNameCategoryInput: (String) -> Unit,
+    onNameInput: (String) -> Unit,
     onDescriptionInput: (String) -> Unit,
-) {
+    onOpenDialog: () -> Unit,
+    ) {
 
     val focusManager = LocalFocusManager.current
 
@@ -54,11 +61,27 @@ fun AdminCategoryCreateContent(
     ) {
 
         Spacer(modifier = Modifier.height(Dimens.spacingXXl))
-        Image(
-            painter = painterResource(id = R.drawable.image_add),
-            contentDescription = "Add Category",
-            modifier = Modifier.size(150.dp)
-        )
+
+        val imageModifier = Modifier
+            .padding(top = Dimens.spacingXXl)
+            .size(150.dp)
+            .clip(CircleShape)
+            .align(Alignment.CenterHorizontally)
+            .clickable { onOpenDialog() }
+
+        if (state.image.isNotEmpty()) {
+            AsyncImage(
+                model = state.image,
+                contentDescription = "Add Category",
+                modifier = imageModifier,
+            )
+        } else {
+            Image(
+                modifier = imageModifier,
+                painter = painterResource(id = R.drawable.image_add),
+                contentDescription = "Add Category",
+            )
+        }
 
         Spacer(modifier = Modifier.height(Dimens.spacingXXl))
 
@@ -90,8 +113,8 @@ fun AdminCategoryCreateContent(
                 )
                 DefaultTextField(
                     modifier = Modifier.fillMaxWidth(),
-                    value = "state.name",
-                    onValueChange = { onNameCategoryInput(it) },
+                    value = state.name,
+                    onValueChange = { onNameInput(it) },
                     label = stringResource(id = R.string.str_category_name),
                     icon = Icons.Default.List,
                     imeAction = ImeAction.Next,
@@ -99,7 +122,7 @@ fun AdminCategoryCreateContent(
                 )
                 DefaultTextField(
                     modifier = Modifier.fillMaxWidth(),
-                    value = "state.description",
+                    value = state.description,
                     onValueChange = { onDescriptionInput(it) },
                     label = stringResource(id = R.string.str_description),
                     icon = Icons.Default.Info,
@@ -113,7 +136,8 @@ fun AdminCategoryCreateContent(
                         .fillMaxWidth()
                         .padding(bottom = 16.dp),
                     text = stringResource(id = R.string.str_create_category),
-                    onClick = { onCreateClick() }
+                    onClick = { onCreateClick() },
+                    isEnable = state.isFormValid
                 )
             }
         }
@@ -125,12 +149,16 @@ fun AdminCategoryCreateContent(
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun AdminCategoryCreateContentPreview() {
-    AdminCategoryCreateContent(
-        paddingValues = PaddingValues(Dimens.spacingMd),
-        onCreateClick = {},
-        onNameCategoryInput = {},
-        onDescriptionInput = {}
-    )
+    KotlinEcommerceMVVMTheme{
+        AdminCategoryCreateContent(
+            paddingValues = PaddingValues(Dimens.spacingMd),
+            state = AdminCategoryCreateState(),
+            onCreateClick = {},
+            onNameInput = {},
+            onDescriptionInput = {},
+            onOpenDialog = {}
+        )
+    }
 }
 
 //endregion
