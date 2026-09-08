@@ -1,10 +1,13 @@
 package com.gerardo.ecommerceappmvvm.di
 
 import com.gerardo.ecommerceappmvvm.data.repository.dataSource.AuthRemoteDataSource
+import com.gerardo.ecommerceappmvvm.data.repository.dataSource.CategoriesRemoteDataSource
 import com.gerardo.ecommerceappmvvm.data.repository.dataSource.UsersRemoteDataSource
 import com.gerardo.ecommerceappmvvm.data.repository.dataSourceImpl.AuthRemoteDataSourceImpl
+import com.gerardo.ecommerceappmvvm.data.repository.dataSourceImpl.CategoriesRemoteDataSourceImpl
 import com.gerardo.ecommerceappmvvm.data.repository.dataSourceImpl.UsersRemoteDataSourceImpl
 import com.gerardo.ecommerceappmvvm.data.service.AuthService
+import com.gerardo.ecommerceappmvvm.data.service.CategoriesService
 import com.gerardo.ecommerceappmvvm.data.service.UsersService
 import dagger.Module
 import dagger.Provides
@@ -26,4 +29,10 @@ object RemoteDataModule {
      @Singleton
      fun provideUsersRemoteDataSource(usersService: UsersService): UsersRemoteDataSource =
          UsersRemoteDataSourceImpl(usersService)
+
+    @Provides
+    @Singleton
+    fun provideCategoriesRemoteDataSource(categoriesService: CategoriesService): CategoriesRemoteDataSource =
+        CategoriesRemoteDataSourceImpl(categoriesService)
+
 }

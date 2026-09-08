@@ -4,6 +4,7 @@ import com.gerardo.ecommerceappmvvm.core.Config
 import com.gerardo.ecommerceappmvvm.data.datastore.AuthDataStore
 import com.gerardo.ecommerceappmvvm.data.service.AuthService
 import com.gerardo.ecommerceappmvvm.data.service.UsersService
+import com.gerardo.ecommerceappmvvm.data.service.CategoriesService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -69,6 +70,12 @@ object NetworkModule {
     @Singleton
     fun provideUsersService(retrofit: Retrofit): UsersService {
         return retrofit.create(UsersService::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideCategoriesService(retrofit: Retrofit): CategoriesService {
+        return retrofit.create(CategoriesService::class.java)
     }
 }
 
