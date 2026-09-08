@@ -1,4 +1,43 @@
 package com.gerardo.ecommerceappmvvm.data.repository
 
-interface CategoriesRepositoryImpl {
+import com.gerardo.ecommerceappmvvm.data.repository.dataSource.CategoriesRemoteDataSource
+import com.gerardo.ecommerceappmvvm.domain.model.Category
+import com.gerardo.ecommerceappmvvm.domain.repository.CategoriesRepository
+import com.gerardo.ecommerceappmvvm.domain.util.Resource
+import com.gerardo.ecommerceappmvvm.domain.util.ResponseToRequest
+import kotlinx.coroutines.flow.Flow
+import java.io.File
+import javax.inject.Inject
+
+class CategoriesRepositoryImpl @Inject constructor(
+    private val categoriesRemoteDataSource: CategoriesRemoteDataSource
+): CategoriesRepository {
+
+    override suspend fun create(category: Category, file: File?): Resource<Category> = ResponseToRequest.send(
+        categoriesRemoteDataSource.create(category = category, file = file )
+    )
+
+    override fun getCategories(): Flow<Resource<List<Category>>> {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun update(
+        id: String,
+        category: Category
+    ): Resource<Category> {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun updateWithImage(
+        id: String,
+        category: Category,
+        file: File
+    ): Resource<Category> {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun delete(id: String): Resource<Unit> {
+        TODO("Not yet implemented")
+    }
+
 }

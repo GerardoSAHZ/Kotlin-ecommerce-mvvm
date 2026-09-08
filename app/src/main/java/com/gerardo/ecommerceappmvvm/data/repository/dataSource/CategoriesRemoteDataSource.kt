@@ -1,10 +1,14 @@
 package com.gerardo.ecommerceappmvvm.data.repository.dataSource
 
-import com.gerardo.ecommerceappmvvm.domain.model.User
+import com.gerardo.ecommerceappmvvm.domain.model.Category
 import retrofit2.Response
 import java.io.File
 
-interface UsersRemoteDataSource {
-    suspend fun update(id: String, user: User): Response<User>
-    suspend fun updatewithImage(id: String, user: User, file: File): Response<User>
+interface CategoriesRemoteDataSource {
+
+    suspend fun getCategories(): Response<List<Category>>
+    suspend fun create(category: Category, file: File?): Response<Category>
+    suspend fun update(id: String, category: Category): Response<Category>
+    suspend fun updateWithImage(id: String, category: Category, file: File): Response<Category>
+    suspend fun delete(id: String): Response<Unit>
 }

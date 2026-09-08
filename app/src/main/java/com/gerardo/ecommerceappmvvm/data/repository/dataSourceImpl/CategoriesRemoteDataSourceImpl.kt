@@ -1,8 +1,8 @@
 package com.gerardo.ecommerceappmvvm.data.repository.dataSourceImpl
 
-import com.gerardo.ecommerceappmvvm.data.repository.dataSource.UsersRemoteDataSource
-import com.gerardo.ecommerceappmvvm.data.service.UsersService
-import com.gerardo.ecommerceappmvvm.domain.model.User
+import com.gerardo.ecommerceappmvvm.data.repository.dataSource.CategoriesRemoteDataSource
+import com.gerardo.ecommerceappmvvm.data.service.CategoriesService
+import com.gerardo.ecommerceappmvvm.domain.model.Category
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
@@ -11,21 +11,44 @@ import retrofit2.Response
 import java.io.File
 
 
-class UsersRemoteDataSourceImpl(private val usersService: UsersService): UsersRemoteDataSource {  //Al declarar private val usersService, estás "inyectando" una dependencia y implementando la interfaz UsersRemoteDataSource.
+class CategoriesRemoteDataSourceImpl(private val categoriesService: CategoriesService): CategoriesRemoteDataSource {
 
-    override suspend fun update(id: String, user: User): Response<User> {
-        return usersService.update(id,user)
+    override suspend fun getCategories(): Response<List<Category>> {
+        TODO("Not yet implemented")
     }
 
-    override suspend fun updatewithImage( id: String, user: User,file: File): Response<User> {
-        val connection = file.toURI().toURL().openConnection()
-        val mimeType = connection.contentType
+    override suspend fun create(category: Category, file: File?): Response<Category> {
+
+        val connection = file?.toURI()?.toURL()?.openConnection()
+        val mimeType = connection?.contentType
         val contentType = "text/plain"
-        val requestFile = file.asRequestBody(mimeType.toMediaTypeOrNull())
-        val fileFormData = MultipartBody.Part.createFormData("file", file.name, requestFile)
-        val nameData = user.name.toRequestBody(contentType.toMediaTypeOrNull())
-        val lastnameData = user.lastname.toRequestBody(contentType.toMediaTypeOrNull())
-        val phoneData = user.phone.toRequestBody(contentType.toMediaTypeOrNull())
-        return usersService.updatewithImage( fileFormData,id,nameData,lastnameData,phoneData)
+        val requestFile = file?.asRequestBody(mimeType?.toMediaTypeOrNull())
+        val fileFormData =
+            requestFile?.let { MultipartBody.Part.createFormData("file", file.name, it) }
+        val nameData = category.name.toRequestBody(contentType.toMediaTypeOrNull())
+        val descriptionData = category.description.toRequestBody(contentType.toMediaTypeOrNull())
+        return categoriesService.create( fileFormData,nameData,descriptionData)
+
     }
+
+    override suspend fun update(
+        id: String,
+        category: Category
+    ): Response<Category> {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun updateWithImage(
+        id: String,
+        category: Category,
+        file: File
+    ): Response<Category> {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun delete(id: String): Response<Unit> {
+        TODO("Not yet implemented")
+    }
+
+
 }
