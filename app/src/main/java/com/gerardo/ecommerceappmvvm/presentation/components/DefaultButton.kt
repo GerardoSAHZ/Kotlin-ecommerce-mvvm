@@ -21,12 +21,14 @@ fun DefaultButton(
     modifier: Modifier,
     text: String,
     color: Color = MaterialTheme.colorScheme.primary,
-    icon: ImageVector = Icons.Default.ArrowForward
+    icon: ImageVector = Icons.Default.ArrowForward,
+    isEnable: Boolean = true
 ){
     Button(
         onClick = { onClick()}, //llama a la lambda recibida
         /*onClick = onClick,  este es el quivalente pero para cuando solo es una linea y no se tiene que hacer validacion o algo extra*/
         modifier = modifier,
+        enabled = isEnable,
         colors = ButtonDefaults.buttonColors(containerColor = color)
     ) {
         Icon(
