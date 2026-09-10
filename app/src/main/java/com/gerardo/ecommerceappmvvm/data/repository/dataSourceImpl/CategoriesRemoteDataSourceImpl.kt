@@ -13,9 +13,7 @@ import java.io.File
 
 class CategoriesRemoteDataSourceImpl(private val categoriesService: CategoriesService): CategoriesRemoteDataSource {
 
-    override suspend fun getCategories(): Response<List<Category>> {
-        TODO("Not yet implemented")
-    }
+    override suspend fun getCategories(): Response<List<Category>> = categoriesService.getCategories()
 
     override suspend fun create(category: Category, file: File?): Response<Category> {
 

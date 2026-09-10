@@ -5,7 +5,10 @@ import com.gerardo.ecommerceappmvvm.domain.model.Category
 import com.gerardo.ecommerceappmvvm.domain.repository.CategoriesRepository
 import com.gerardo.ecommerceappmvvm.domain.util.Resource
 import com.gerardo.ecommerceappmvvm.domain.util.ResponseToRequest
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
 import java.io.File
 import javax.inject.Inject
 
@@ -17,8 +20,11 @@ class CategoriesRepositoryImpl @Inject constructor(
         categoriesRemoteDataSource.create(category = category, file = file )
     )
 
-    override fun getCategories(): Flow<Resource<List<Category>>> {
-        TODO("Not yet implemented")
+    override fun getCategories(): Flow<Resource<List<Category>>> = callbackFlow {
+        trySend(ResponseToRequest.send(categoriesRemoteDataSource.getCategories()))
+        awaitClose {
+            cancel()
+        }
     }
 
     override suspend fun update(
