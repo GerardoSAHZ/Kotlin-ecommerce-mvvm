@@ -1,11 +1,117 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.list.components
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
-import androidx.compose.material3.Scaffold
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
+import com.gerardo.ecommerceappmvvm.R
+import com.gerardo.ecommerceappmvvm.domain.model.Category
+import com.gerardo.ecommerceappmvvm.presentation.components.DefaultText
+import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
+import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
-fun AdminCategoryListItem() {
+fun AdminCategoryListItem(category: Category) {
 
-    Scaffold() {paddingValues ->
-    
+    Column(
+        modifier = Modifier
+            .padding(start = Dimens.spacingLg, end = Dimens.spacingLg, top = Dimens.spacingMd)
+            .height(90.dp)
+    ) {
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+
+            AsyncImage(
+                modifier = Modifier
+                    .size(70.dp)
+                    .clip(RoundedCornerShape(Dimens.cornerSm)),
+                model = category.image,
+                contentDescription = "Image category"
+            )
+            Spacer(modifier = Modifier.width(Dimens.spacingMd))
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = Dimens.spacingMd)
+            ) {
+
+                DefaultText(
+                    text = category.name,
+                    color = Color.Black,
+                    fontSize = Dimens.textLg,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1
+                )
+
+                Spacer(modifier = Modifier.height(Dimens.spacingSm))
+
+                DefaultText(
+                    text = category.description,
+                    color = Color.Gray,
+                    fontSize = Dimens.textMd,
+                    maxLines = 2
+                )
+            }
+
+            Spacer(modifier = Modifier.width(Dimens.spacingMd))
+
+            Column(verticalArrangement = Arrangement.Center) {
+
+                Image(
+                    modifier = Modifier
+                        .size(Dimens.IconSizeMd),
+                    painter = painterResource(id =  R.drawable.edit),
+                    contentDescription = "Edit"
+                )
+                Spacer(modifier = Modifier.height(Dimens.spacingSm))
+                Image(
+                    modifier = Modifier
+                        .size(Dimens.IconSizeMd),
+                    painter = painterResource(id =  R.drawable.trash),
+                    contentDescription = "Delete"
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(Dimens.spacingSm))
+        HorizontalDivider(
+            modifier = Modifier.padding(start = 16.dp),
+            thickness = 1.dp,
+            color = Color.LightGray,
+        )
     }
 }
+
+//region CategoryListItemPreview
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun AdminCategoryListItemPreview() {
+    KotlinEcommerceMVVMTheme {
+        AdminCategoryListItem(
+            category = Category(
+                id = "1",
+                name = "Jardin",
+                description = "Todo para tu Jardin"
+            ))
+    }
+}
+
+
