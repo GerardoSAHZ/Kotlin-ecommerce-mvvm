@@ -10,8 +10,8 @@ import androidx.navigation.NavHostController
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
 import com.gerardo.ecommerceappmvvm.presentation.components.DialogCapturePicture
+import com.gerardo.ecommerceappmvvm.presentation.components.ResourceHandler
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.components.AdminCategoryCreateContent
-import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.components.CreateCategory
 import com.gerardo.ecommerceappmvvm.ui.theme.Gray200
 
 @Composable
@@ -57,6 +57,9 @@ fun AdminCategoryCreateScreen(navController: NavHostController) {
                     vm.pickImage()}
             )
         }
-        CreateCategory(vm.categoryResponse, onCreateSuccess = {vm.clearForm() })
+        ResourceHandler(
+            vm.categoryResponse,
+            onSuccess = {vm.clearForm()},
+            successMessage = R.string.str_update_user)
     }
 }
