@@ -7,8 +7,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
+import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.auth.AuthRoute
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.components.Login
-import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.auth.AuthScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.components.LoginContent
 
 @Composable
@@ -38,7 +38,7 @@ fun LoginScreen(navController: NavHostController){
             onEmailChange = { vm.onEmailInput(it) },
             onPasswordChange = { vm.onPasswordInput(it) },
             onLoginClick = { vm.login() },
-            onNavigateToRegister = { navController.navigate(AuthScreen.Register.route)}
+            onNavigateToRegister = { navController.navigate(AuthRoute.Register)}
         )
     }
 

@@ -7,7 +7,7 @@ import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.domain.util.Resource
 import com.gerardo.ecommerceappmvvm.presentation.components.ProgressBar
 import com.gerardo.ecommerceappmvvm.presentation.components.ShowToast
-import com.gerardo.ecommerceappmvvm.presentation.navigation.Graph
+import com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.RegisterViewModel
 
 @Composable
@@ -19,8 +19,8 @@ fun Register(navController: NavHostController, vm: RegisterViewModel) {
         is Resource.Success -> {
             LaunchedEffect(Unit) {
                 vm.saveSession(response.data)
-                navController.navigate(route = Graph.CLIENT){
-                    popUpTo(Graph.AUTH){
+                navController.navigate(route = AppGraph.Client){
+                    popUpTo(AppGraph.Auth){
                         inclusive = true
                     }
                     launchSingleTop = true

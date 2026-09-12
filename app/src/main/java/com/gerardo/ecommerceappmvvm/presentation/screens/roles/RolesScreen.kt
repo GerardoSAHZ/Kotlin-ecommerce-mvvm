@@ -5,7 +5,7 @@ import androidx.compose.material3.Scaffold
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
-import com.gerardo.ecommerceappmvvm.presentation.navigation.Graph
+import com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph
 import com.gerardo.ecommerceappmvvm.presentation.screens.roles.components.RolesContent
 
 @Composable
@@ -22,7 +22,7 @@ fun RolesScreen(navController: NavHostController) {
             data = dataUser,
             onRoleClick = { rol ->
                 navController.navigate(route = rol.route){
-                    popUpTo(route = Graph.ROLES){
+                    popUpTo(route = AppGraph.Roles){
                         inclusive = true
                     }
                 }

@@ -13,9 +13,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import com.gerardo.ecommerceappmvvm.R
-import com.gerardo.ecommerceappmvvm.presentation.navigation.Graph
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.list.components.AdminCategoryListContent
 import com.gerardo.ecommerceappmvvm.presentation.components.ResourceHandler
+import com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph
 
 @Composable
 fun AdminCategoryListScreen(navController: NavHostController) {
@@ -29,7 +29,7 @@ fun AdminCategoryListScreen(navController: NavHostController) {
 
             FloatingActionButton(
                 modifier = Modifier.padding(bottom = 80.dp),
-                onClick = { navController.navigate(Graph.ADMIN_CATEGORY) },
+                onClick = { navController.navigate(AppGraph.AdminCategory) },
                 containerColor = Color.DarkGray
             ) {
                 Icon(

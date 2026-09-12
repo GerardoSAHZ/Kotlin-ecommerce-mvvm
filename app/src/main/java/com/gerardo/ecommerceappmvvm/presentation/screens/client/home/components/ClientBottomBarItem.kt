@@ -6,13 +6,14 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavDestination
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
-import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.client.ClientScreen
+import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.client.ClientNavItem
 
 @Composable
 fun RowScope.ClientBottomBarItem( //No permitas que se use en una columna (Column) o suelta por ahí". (RowScope)
-    screen: ClientScreen,
+    screen: ClientNavItem,
     currentDestination: NavDestination?,
     navController: NavHostController
 ) {
@@ -28,7 +29,7 @@ fun RowScope.ClientBottomBarItem( //No permitas que se use en una columna (Colum
             )
         },
         selected = currentDestination?.hierarchy?.any {
-            it.route == screen.route
+            it.hasRoute(screen.route::class)
         } == true,
         onClick = {
             navController.navigate(screen.route){

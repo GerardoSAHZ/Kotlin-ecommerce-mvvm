@@ -9,8 +9,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import com.gerardo.ecommerceappmvvm.presentation.MainActivity
+import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.profile.ProfileRoute
 import com.gerardo.ecommerceappmvvm.presentation.screens.profile.info.components.ProfileContent
-import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.profile.ProfileScreen
 @SuppressLint("ContextCastToActivity")
 @Composable
 fun ProfileScreen(
@@ -36,7 +36,7 @@ fun ProfileScreen(
             },
             onUpdateProfileClick = {
                 vm.user?.let {
-                    navController.navigate(route = ProfileScreen.ProfileUpdate.route.replace("{user}", it.toJson()))
+                    navController.navigate(route = ProfileRoute.ProfileUpdate(user = it.toJson()))
                 }
             },
             vm.user
