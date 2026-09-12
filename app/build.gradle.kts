@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 
     id("com.google.devtools.ksp")
     id("com.google.dagger.hilt.android")
@@ -83,4 +84,7 @@ dependencies {
     //Files Transformation
     implementation(libs.commons.io)
 
+    //Serialization
+    implementation(libs.androidx.navigation.compose.v280)
+    implementation(libs.kotlinx.serialization.json)
 }
