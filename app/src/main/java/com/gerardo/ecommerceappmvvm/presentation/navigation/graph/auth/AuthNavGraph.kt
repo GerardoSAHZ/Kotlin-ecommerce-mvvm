@@ -4,23 +4,22 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
-import com.gerardo.ecommerceappmvvm.presentation.navigation.Graph
-import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.auth.AuthScreen
+import com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph
+import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.auth.AuthRoute
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.RegisterScreen
 
 //definicion del subgrafo de navegacion(no dibuja ui solo registra rutas y destinos) permite agregar destinos al grafo
 fun NavGraphBuilder.authNavGraph( navController: NavHostController){
 
-    navigation( //agrupa pantallas
-        route = Graph.AUTH, //es el nombre del grafo
-        startDestination = AuthScreen.Login.route
+    navigation<AppGraph.Auth>( //agrupa pantallas
+        startDestination = AuthRoute.Login
     ){
-        composable(route = AuthScreen.Login.route){ //registro de la view login
+        composable<AuthRoute.Login>{ //registro de la view login
             LoginScreen(navController)
         }
 
-        composable(route = AuthScreen.Register.route){
+        composable<AuthRoute.Register>{
             RegisterScreen(navController)
         }
 

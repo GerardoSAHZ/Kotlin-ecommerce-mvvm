@@ -3,7 +3,7 @@ package com.gerardo.ecommerceappmvvm.presentation.navigation.graph.root
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
-import com.gerardo.ecommerceappmvvm.presentation.navigation.Graph
+import com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.roles.RolesNavGraph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.auth.authNavGraph
 
@@ -13,8 +13,7 @@ fun RootNavGraph(navController: NavHostController){
 
     NavHost( //es el contenedor
         navController = navController,
-        route = Graph.ROOT,
-        startDestination = Graph.AUTH
+        startDestination = AppGraph.Auth
     ) {
 
         //inyeccion del subgrafo (solo se declara la navegacion)

@@ -4,28 +4,27 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
-import com.gerardo.ecommerceappmvvm.presentation.navigation.Graph
-import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.roles.RolesScreen
+import com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph
+import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.roles.RolesRoute
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.home.AdminHomeScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.client.home.ClientHomeScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.roles.RolesScreen
 
 fun NavGraphBuilder.RolesNavGraph( navController: NavHostController){
 
-    navigation( //agrupa pantallas es como un contenedor de pantallas
-        route = Graph.ROLES,
-        startDestination = RolesScreen.Roles.route
+    navigation<AppGraph.Roles>(
+        startDestination = RolesRoute.Roles
     ){
-        composable(route = RolesScreen.Roles.route){
+        composable<RolesRoute.Roles>{
             RolesScreen(navController)
         }
 
         // Aquí defines qué pantalla se carga cuando la ruta es CLIENT
-        composable(route = Graph.CLIENT){
+        composable<AppGraph.Client>{
             ClientHomeScreen()
         }
 
-        composable(route = Graph.ADMIN){
+        composable<AppGraph.Admin>{
             AdminHomeScreen()
         }
     }

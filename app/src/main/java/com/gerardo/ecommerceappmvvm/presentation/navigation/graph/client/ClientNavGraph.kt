@@ -4,9 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.gerardo.ecommerceappmvvm.presentation.navigation.Graph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.profile.ProfileNavGraph
-import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.client.ClientScreen
+import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.client.ClientRoute
 import com.gerardo.ecommerceappmvvm.presentation.screens.client.categoriy.list.ClientCategoryListScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.client.product.list.ClientProductListScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.profile.info.ProfileScreen
@@ -15,19 +14,18 @@ fun ClientNavGraph(navController: NavHostController){
 
     NavHost( //agrupa pantallas Crea un subgrafo de navegación. Funciona como una "carpeta" o un contenedor dentro de tu mapa general de pantallas.
         navController = navController,
-        route = Graph.CLIENT,
-        startDestination = ClientScreen.ProductList.route
+        startDestination = ClientRoute.ProductList
     ) {
 
-        composable(route = ClientScreen.ProductList.route){
+        composable<ClientRoute.ProductList>{
             ClientProductListScreen()
         }
 
-        composable (route = ClientScreen.CategoryList.route){
+        composable<ClientRoute.CategoryList>{
             ClientCategoryListScreen()
         }
 
-        composable (route = ClientScreen.Profile.route){
+        composable<ClientRoute.Profile>{
             ProfileScreen(navController = navController)
         }
         ProfileNavGraph(navController = navController)
