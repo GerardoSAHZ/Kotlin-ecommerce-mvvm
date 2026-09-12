@@ -1,7 +1,10 @@
 package com.gerardo.ecommerceappmvvm.presentation.navigation.screen.roles
 
-sealed class RolesScreen(val route: String) {
+import kotlinx.serialization.Serializable
 
-    object  Roles: RolesScreen("roles") //es un obj porque puede tener propiedades pero es un singleton
+sealed interface RolesRoute {
+
+    @Serializable
+    data object Roles: RolesRoute
 
 }

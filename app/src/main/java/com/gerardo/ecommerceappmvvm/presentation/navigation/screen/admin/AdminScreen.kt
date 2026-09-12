@@ -5,34 +5,47 @@ import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.ui.graphics.vector.ImageVector
+import kotlinx.serialization.Serializable
 
-sealed class AdminScreen(
-    val route: String,
+// 1. Las rutas puras para Navigation
+sealed interface AdminRoute {
+
+    @Serializable
+    data object CategoryList : AdminRoute
+
+    @Serializable
+    data object ProductList : AdminRoute
+
+    @Serializable
+    data object Profile : AdminRoute
+}
+sealed class AdminNavItem( //2. Los items de navegación
+    val route: AdminRoute,
     val title: String,
     val icon: ImageVector
 ) {
 
-    object CategoryList : AdminScreen(
-        route = "admin/category/list",
+    data object CategoryList : AdminNavItem(
+        route = AdminRoute.CategoryList,
         title = "Categorias",
         icon = Icons.AutoMirrored.Filled.List
     )
 
-    object ProductList : AdminScreen(
-        route = "admin/product/list",
+    object ProductList : AdminNavItem(
+        route = AdminRoute.ProductList,
         title = "Productos",
         icon = Icons.Default.ThumbUp
     )
 
-    object Profile : AdminScreen(
-        route = "admin/profile",
+    object Profile : AdminNavItem(
+        route = AdminRoute.Profile,
         title = "Perfil",
         icon = Icons.Default.Person
     )
 
 
-    /*object ShopingCart : ClientScreen(
-        route = "client/shoppingcart",
+    /*object ShopingCart : AdminNavItem(
+        route = AdminRoute.ShoppingCart,
         title = "ShoppingCart",
         icon = Icons.AutoMirrored.Filled.List)*/
 }

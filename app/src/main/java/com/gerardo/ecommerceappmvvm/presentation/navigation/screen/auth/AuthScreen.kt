@@ -1,7 +1,12 @@
 package com.gerardo.ecommerceappmvvm.presentation.navigation.screen.auth
 
-sealed class AuthScreen(val route: String) {
+import kotlinx.serialization.Serializable
 
-    object  Login: AuthScreen("login")
-    object  Register: AuthScreen("register")
+sealed interface AuthRoute{
+
+    @Serializable
+    data object Login: AuthRoute
+
+    @Serializable
+    data object Register: AuthRoute
 }

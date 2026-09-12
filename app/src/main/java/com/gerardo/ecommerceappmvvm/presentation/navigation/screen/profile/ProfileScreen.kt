@@ -1,7 +1,9 @@
 package com.gerardo.ecommerceappmvvm.presentation.navigation.screen.profile
 
-sealed class ProfileScreen(val route: String) {
+import kotlinx.serialization.Serializable
 
-    object  ProfileUpdate: ProfileScreen("profile/update/{user}")
+sealed interface ProfileRoute {
 
+    @Serializable
+    data class ProfileUpdate(val user: String) : ProfileRoute
 }

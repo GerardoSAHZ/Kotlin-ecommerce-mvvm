@@ -1,15 +1,28 @@
 package com.gerardo.ecommerceappmvvm.presentation.navigation
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-//singleton para definir rutas de grafos (conjunto de views)
-object Graph {
-    const val ROOT = "root_graph"
-    const val AUTH = "auth_graph"
-    const val ROLES = "roles_graph"
-    const val CLIENT = "client_graph"
-    const val ADMIN = "admin_graph"
-    const val PROFILE = "profile_graph"
-    //const val ADMIN_CATEGORY = "admin_category_graph"
-    @Serializable
-    data object AdminCategory
+sealed interface AppGraph {
 
+    @Serializable
+    data object Root : AppGraph
+
+    @Serializable
+    data object Auth : AppGraph
+
+    @Serializable
+    data object Roles : AppGraph
+
+    @Serializable
+    @SerialName("client_graph")
+    data object Client : AppGraph
+
+    @Serializable
+    @SerialName("admin_graph")
+    data object Admin : AppGraph
+
+    @Serializable
+    data object Profile : AppGraph
+
+    @Serializable
+    data object AdminCategory : AppGraph
 }
