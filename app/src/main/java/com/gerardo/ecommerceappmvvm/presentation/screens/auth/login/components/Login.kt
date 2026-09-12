@@ -8,7 +8,7 @@ import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.domain.util.Resource
 import com.gerardo.ecommerceappmvvm.presentation.components.ProgressBar
 import com.gerardo.ecommerceappmvvm.presentation.components.ShowToast
-import com.gerardo.ecommerceappmvvm.presentation.navigation.Graph
+import com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginViewModel
 
 @Composable
@@ -22,15 +22,15 @@ fun Login(navController: NavHostController, vm: LoginViewModel) {
             LaunchedEffect(Unit) {
                 vm.saveSession(response.data)
                 if (response.data.user?.roles!!.size > 1){ //tiene mas de un rol
-                    navController.navigate(route = Graph.ROLES){
-                        popUpTo(Graph.AUTH){ //elimina el grafo de autenticacion
+                    navController.navigate(route = AppGraph.Roles){
+                        popUpTo(AppGraph.Auth){ //elimina el grafo de autenticacion
                             inclusive = true
                         }
                         launchSingleTop = true
                     }
                 }else{ //tiene solo un rol
-                    navController.navigate(route = Graph.CLIENT){
-                        popUpTo(Graph.AUTH){
+                    navController.navigate(route = AppGraph.Client){
+                        popUpTo(AppGraph.Auth){
                             inclusive = true
                         }
                         launchSingleTop = true
