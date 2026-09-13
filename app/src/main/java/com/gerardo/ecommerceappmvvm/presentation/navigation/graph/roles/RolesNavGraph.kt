@@ -15,8 +15,16 @@ fun NavGraphBuilder.RolesNavGraph( navController: NavHostController){
     navigation<AppGraph.Roles>(
         startDestination = RolesRoute.Roles
     ){
-        composable<RolesRoute.Roles>{
-            RolesScreen(navController)
+        composable<RolesRoute.Roles> {
+            RolesScreen(
+                onRoleClick = { rol ->
+                    navController.navigate(route = rol.route) {
+                        popUpTo(route = AppGraph.Roles) {
+                            inclusive = true
+                        }
+                    }
+                }
+            )
         }
 
         // Aquí defines qué pantalla se carga cuando la ruta es CLIENT

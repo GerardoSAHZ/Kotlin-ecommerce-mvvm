@@ -7,16 +7,16 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavHostController
 import com.gerardo.ecommerceappmvvm.presentation.MainActivity
-import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.profile.ProfileRoute
 import com.gerardo.ecommerceappmvvm.presentation.screens.profile.info.components.ProfileContent
 @SuppressLint("ContextCastToActivity")
 @Composable
 fun ProfileScreen(
-    navController: NavHostController) {
+    onUpdateProfileClick: (String) -> Unit,
+    vm: ProfileViewModel = hiltViewModel()
+) {
 
-    val vm: ProfileViewModel = hiltViewModel()
+
     val activity = LocalContext.current as? Activity
 
     Scaffold() { paddingValues ->
@@ -35,8 +35,8 @@ fun ProfileScreen(
                  */
             },
             onUpdateProfileClick = {
-                vm.user?.let {
-                    navController.navigate(route = ProfileRoute.ProfileUpdate(user = it.toJson()))
+                vm.user?.let { user ->
+                   onUpdateProfileClick(user.toJson())
                 }
             },
             vm.user

@@ -17,7 +17,9 @@ fun NavGraphBuilder.ProfileNavGraph(navController: NavHostController) {
             // Extrae automáticamente el objeto 'user' de forma tipada
             //val route: ProfileRoute.ProfileUpdate = backStackEntry.toRoute()
             //val userJsonString = route.user
-            ProfileUpdateScreen(navController = navController)
+            ProfileUpdateScreen(
+                onBackClick = { navController.popBackStack() }
+            )
         }
     }
 }

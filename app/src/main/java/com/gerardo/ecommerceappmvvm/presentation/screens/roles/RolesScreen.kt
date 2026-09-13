@@ -3,15 +3,16 @@ package com.gerardo.ecommerceappmvvm.presentation.screens.roles
 import androidx.compose.runtime.Composable
 import androidx.compose.material3.Scaffold
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavHostController
+import com.gerardo.ecommerceappmvvm.domain.model.Rol
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
-import com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph
 import com.gerardo.ecommerceappmvvm.presentation.screens.roles.components.RolesContent
 
 @Composable
-fun RolesScreen(navController: NavHostController) {
+fun RolesScreen(
+    vm: RolesViewModel = hiltViewModel(),
+    onRoleClick: (Rol) -> Unit
+) {
 
-    val vm: RolesViewModel = hiltViewModel()
     val dataUser = vm.authResponse.user
 
     Scaffold(
@@ -20,12 +21,7 @@ fun RolesScreen(navController: NavHostController) {
         RolesContent(
             paddingValues = paddingValues,
             data = dataUser,
-            onRoleClick = { rol ->
-                navController.navigate(route = rol.route){
-                    popUpTo(route = AppGraph.Roles){
-                        inclusive = true
-                    }
-                }
-            } )
+            onRoleClick = onRoleClick
+        )
     }
 }

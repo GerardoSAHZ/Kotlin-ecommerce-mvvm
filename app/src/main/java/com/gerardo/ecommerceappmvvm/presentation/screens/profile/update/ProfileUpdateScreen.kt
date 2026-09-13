@@ -7,7 +7,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavHostController
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
 import com.gerardo.ecommerceappmvvm.presentation.components.DialogCapturePicture
@@ -16,11 +15,12 @@ import com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.componen
 
 @SuppressLint("ContextCastToActivity")
 @Composable
-fun ProfileUpdateScreen(navController: NavHostController) {
+fun ProfileUpdateScreen(
+    onBackClick: () -> Unit,
+    vm: ProfileUpdateViewModel = hiltViewModel()
+) {
     //region vars
-    val vm: ProfileUpdateViewModel = hiltViewModel()
     val stateDialog = remember { mutableStateOf(false) }
-
     vm.resultingActivityHandler.handle()
     //endregion
 
@@ -29,9 +29,8 @@ fun ProfileUpdateScreen(navController: NavHostController) {
         topBar = {
             DefaultTopBar(
                 title = stringResource(id = R.string.str_update_profile),
-                navcontroller = navController,
                 upAvailable = true,
-                onBackClick = { navController.popBackStack() }
+                onBackClick = onBackClick
             )
         }
 
