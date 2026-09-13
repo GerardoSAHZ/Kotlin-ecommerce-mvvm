@@ -6,6 +6,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.profile.ProfileNavGraph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.client.ClientRoute
+import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.profile.ProfileRoute
 import com.gerardo.ecommerceappmvvm.presentation.screens.client.categoriy.list.ClientCategoryListScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.client.product.list.ClientProductListScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.profile.info.ProfileScreen
@@ -26,7 +27,8 @@ fun ClientNavGraph(navController: NavHostController){
         }
 
         composable<ClientRoute.Profile>{
-            ProfileScreen(navController = navController)
+            ProfileScreen( onUpdateProfileClick = { userJson ->
+                navController.navigate(route = ProfileRoute.ProfileUpdate(user = userJson))})
         }
         ProfileNavGraph(navController = navController)
     }

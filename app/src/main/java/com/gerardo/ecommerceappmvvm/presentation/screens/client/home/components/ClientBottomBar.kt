@@ -2,13 +2,15 @@ package com.gerardo.ecommerceappmvvm.presentation.screens.client.home.components
 
 import androidx.compose.material3.NavigationBar
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.currentBackStackEntryAsState
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.client.ClientNavItem
 
 @Composable
-fun ClientBottomBar(navController: NavHostController) {
+fun ClientBottomBar(
+    currentDestination: NavDestination?,
+    onItemClick: (ClientNavItem) -> Unit
+) {
 
     val screens = listOf(
         ClientNavItem.ProductList,
@@ -16,11 +18,10 @@ fun ClientBottomBar(navController: NavHostController) {
         ClientNavItem.Profile
     )
 
-    val navBackStackEntry = navController.currentBackStackEntryAsState().value //devuelve el navBackStackEntry actual
-    val currentDestination = navBackStackEntry?.destination //devuelve el destino actual
+   //devuelve true si al menos uno de los elementos coincide con la condición
     val bottomBarDestination = screens.any { screen ->
         currentDestination?.hasRoute(screen.route::class) == true
-    } ///devuelve true si al menos uno de los elementos coincide con la condición
+    }
 
     if (bottomBarDestination) {
        NavigationBar {
@@ -28,7 +29,7 @@ fun ClientBottomBar(navController: NavHostController) {
                 ClientBottomBarItem(
                     screen = screen,
                     currentDestination = currentDestination,
-                    navController = navController
+                    onBarItemClick = { onItemClick(screen) }
                 )
             }
         }
