@@ -16,11 +16,39 @@ fun NavGraphBuilder.authNavGraph( navController: NavHostController){
         startDestination = AuthRoute.Login
     ){
         composable<AuthRoute.Login>{ //registro de la view login
-            LoginScreen(navController)
+            LoginScreen(
+                onNavigateToRegister = { navController.navigate(route = AuthRoute.Register) },
+                onNavigateToRolesSelection = {
+                    navController.navigate(route = AppGraph.Roles) {
+                        popUpTo(AppGraph.Auth) { //elimina el grafo de autenticacion
+                            inclusive = true
+                        }
+                        launchSingleTop = true
+                    }
+                },
+                onNavigateToSingleRole = {
+                    navController.navigate(route = AppGraph.Client) {
+                        popUpTo(AppGraph.Auth) {
+                            inclusive = true
+                        }
+                        launchSingleTop = true
+                    }
+                }
+            )
         }
 
         composable<AuthRoute.Register>{
-            RegisterScreen(navController)
+            RegisterScreen(
+                onBackClick = { navController.popBackStack() },
+                onRegisterSuccess = {
+                    navController.navigate(route = AppGraph.Client){
+                        popUpTo(AppGraph.Auth){
+                            inclusive = true
+                        }
+                        launchSingleTop = true
+                    }
+                }
+            )
         }
 
     }

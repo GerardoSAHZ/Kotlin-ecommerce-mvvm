@@ -8,16 +8,18 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavHostController
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
-import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.components.Register
+import com.gerardo.ecommerceappmvvm.presentation.components.ResourceHandler
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.components.RegisterContent
 
 @Composable
-fun RegisterScreen(navController: NavHostController){
+fun RegisterScreen(
+    onBackClick: () -> Unit,
+    onRegisterSuccess: () -> Unit,
+    vm: RegisterViewModel = hiltViewModel()
+){
 
     //region variables
-    val vm: RegisterViewModel = hiltViewModel()
     val state = vm.state
     val context = LocalContext.current
     //endregion
@@ -35,7 +37,7 @@ fun RegisterScreen(navController: NavHostController){
             DefaultTopBar(
                 title = stringResource(R.string.str_register_topbar),
                 upAvailable = true,
-                onBackClick = { navController.popBackStack() }
+                onBackClick = onBackClick
             )
         }
     ) { paddingValues ->
@@ -54,5 +56,6 @@ fun RegisterScreen(navController: NavHostController){
         )
     }
 
-    Register(navController, vm = vm)
+    //Register(response = vm.registerResponse, onRegisterSuccess = onRegisterSuccess)
+    ResourceHandler(resource = vm.registerResponse, onSuccess = onRegisterSuccess)
 }

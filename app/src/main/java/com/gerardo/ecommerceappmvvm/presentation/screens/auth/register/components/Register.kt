@@ -2,29 +2,24 @@ package com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.componen
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.navigation.NavHostController
 import com.gerardo.ecommerceappmvvm.R
+import com.gerardo.ecommerceappmvvm.domain.model.AuthResponse
 import com.gerardo.ecommerceappmvvm.domain.util.Resource
 import com.gerardo.ecommerceappmvvm.presentation.components.ProgressBar
 import com.gerardo.ecommerceappmvvm.presentation.components.ShowToast
-import com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph
-import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.RegisterViewModel
 
 @Composable
-fun Register(navController: NavHostController, vm: RegisterViewModel) {
+fun Register(
+    response: Resource<AuthResponse>?,
+    onRegisterSuccess: () -> Unit
+) {
 
-    when(val response = vm.registerResponse){
+    when(response){
         Resource.Loading -> ProgressBar()
 
         is Resource.Success -> {
             LaunchedEffect(Unit) {
-                vm.saveSession(response.data)
-                navController.navigate(route = AppGraph.Client){
-                    popUpTo(AppGraph.Auth){
-                        inclusive = true
-                    }
-                    launchSingleTop = true
-                }
+                onRegisterSuccess()
             }
         }
 

@@ -38,6 +38,9 @@ class RegisterViewModel @Inject constructor(private val authUseCase: AuthUseCase
         if (isvalidateForm()){
             registerResponse = Resource.Loading
             val result = authUseCase.register(state.toUser())
+            if (result is Resource.Success){
+                saveSession(result.data)
+            }
             registerResponse = result
         }
     }

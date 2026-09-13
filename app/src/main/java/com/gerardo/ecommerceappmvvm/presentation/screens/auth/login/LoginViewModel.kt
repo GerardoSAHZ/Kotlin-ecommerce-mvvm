@@ -54,6 +54,9 @@ class LoginViewModel @Inject constructor(private val authUseCase: AuthUseCase, @
         if (isValidateForm()){
             loginResponse = Resource.Loading
             val result = authUseCase.login(state.email, state.password) //Recibimos el resultado
+            if (result is Resource.Success){
+                saveSession(result.data)
+            }
             loginResponse = result //Exitosa / Error
             Log.d("LoginViewModel", "Response: $loginResponse")
         }

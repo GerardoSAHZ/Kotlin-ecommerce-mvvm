@@ -3,48 +3,40 @@ package com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.components
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.navigation.NavHostController
 import com.gerardo.ecommerceappmvvm.R
+import com.gerardo.ecommerceappmvvm.domain.model.AuthResponse
 import com.gerardo.ecommerceappmvvm.domain.util.Resource
 import com.gerardo.ecommerceappmvvm.presentation.components.ProgressBar
 import com.gerardo.ecommerceappmvvm.presentation.components.ShowToast
-import com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph
-import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginViewModel
 
 @Composable
-fun Login(navController: NavHostController, vm: LoginViewModel) {
+fun Login(
+    loginResponse: Resource<AuthResponse>?,
+    onNavigateToRolesSelection: () -> Unit,
+    onNavigateToSingleRole: () -> Unit,
+) {
 
-    when (val response = vm.loginResponse) {
+    when (loginResponse) {
 
         Resource.Loading -> ProgressBar()
 
         is Resource.Success -> {
-            LaunchedEffect(Unit) {
-                vm.saveSession(response.data)
-                if (response.data.user?.roles!!.size > 1){ //tiene mas de un rol
-                    navController.navigate(route = AppGraph.Roles){
-                        popUpTo(AppGraph.Auth){ //elimina el grafo de autenticacion
-                            inclusive = true
-                        }
-                        launchSingleTop = true
-                    }
+            val user = loginResponse.data.user
+            val rolesCount = user?.roles?.size ?: 0 // Manejo seguro de nulos sin !!
+            LaunchedEffect(loginResponse) {
+                if (rolesCount > 1){ //tiene mas de un rol
+                    onNavigateToRolesSelection()
                 }else{ //tiene solo un rol
-                    navController.navigate(route = AppGraph.Client){
-                        popUpTo(AppGraph.Auth){
-                            inclusive = true
-                        }
-                        launchSingleTop = true
-                    }
+                    onNavigateToSingleRole()
                 }
-
             }
         }
 
         is Resource.Failure -> {
-            ShowToast(response.message)
+            ShowToast(loginResponse.message)
         }
         else -> {
-            if(response != null)  ShowToast(R.string.str_error_response )
+            if(loginResponse != null)  ShowToast(R.string.str_error_response )
         }
     }
 }

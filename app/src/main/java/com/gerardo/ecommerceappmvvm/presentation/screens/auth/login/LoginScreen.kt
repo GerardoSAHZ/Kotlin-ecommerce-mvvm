@@ -6,17 +6,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavHostController
-import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.auth.AuthRoute
-import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.components.Login
+import com.gerardo.ecommerceappmvvm.presentation.components.ResourceHandler
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.components.LoginContent
 
 @Composable
-fun LoginScreen(navController: NavHostController){
+fun LoginScreen(
+    onNavigateToRegister: () -> Unit,
+    onNavigateToRolesSelection: () -> Unit,
+    onNavigateToSingleRole: () -> Unit,
+    vm: LoginViewModel = hiltViewModel()
+){
 
     //region variables
-    // Inyectamos el VM una sola vez aquí
-    val vm: LoginViewModel = hiltViewModel()
     val state = vm.state
     val context = LocalContext.current
     //endregion
@@ -38,9 +39,25 @@ fun LoginScreen(navController: NavHostController){
             onEmailChange = { vm.onEmailInput(it) },
             onPasswordChange = { vm.onPasswordInput(it) },
             onLoginClick = { vm.login() },
-            onNavigateToRegister = { navController.navigate(AuthRoute.Register)}
+            onNavigateToRegister = { onNavigateToRegister() }
         )
     }
 
-    Login(navController = navController, vm= vm)
+    /*Login(
+        loginResponse = vm.loginResponse,
+        onNavigateToRolesSelection = { onNavigateToRolesSelection() },
+        onNavigateToSingleRole = { onNavigateToSingleRole() }
+    )*/
+
+    ResourceHandler(
+        resource = vm.loginResponse,
+        successComponent = { loginResponse ->
+            val rolesCount = loginResponse.user?.roles?.size ?: 0 // Manejo seguro de nulos sin !!
+            if (rolesCount > 1){ //tiene mas de un rol
+                onNavigateToRolesSelection()
+            }else{ //tiene solo un rol
+                onNavigateToSingleRole()
+            }
+        }
+    )
 }
