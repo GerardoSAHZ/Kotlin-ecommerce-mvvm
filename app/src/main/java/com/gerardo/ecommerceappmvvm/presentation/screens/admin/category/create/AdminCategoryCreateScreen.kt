@@ -6,7 +6,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavHostController
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
 import com.gerardo.ecommerceappmvvm.presentation.components.DialogCapturePicture
@@ -15,10 +14,12 @@ import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.c
 import com.gerardo.ecommerceappmvvm.ui.theme.Gray200
 
 @Composable
-fun AdminCategoryCreateScreen(navController: NavHostController) {
+fun AdminCategoryCreateScreen(
+    onBackClick: () -> Unit,
+    vm: AdminCategoryCreateViewModel = hiltViewModel()
+) {
 
     //region properties
-    val vm: AdminCategoryCreateViewModel = hiltViewModel()
     val stateDialog = remember { mutableStateOf(false) }
     vm.resultingActivityHandler.handle()
     //endregion
@@ -28,8 +29,7 @@ fun AdminCategoryCreateScreen(navController: NavHostController) {
             DefaultTopBar(
                 title = stringResource( id=R.string.str_new_category),
                 upAvailable = true,
-                navcontroller = navController,
-                onBackClick = { navController.popBackStack() }
+                onBackClick = onBackClick
             )
         },
         containerColor = Gray200

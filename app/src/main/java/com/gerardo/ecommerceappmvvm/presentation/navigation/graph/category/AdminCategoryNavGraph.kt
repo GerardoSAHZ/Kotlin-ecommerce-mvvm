@@ -14,11 +14,13 @@ fun NavGraphBuilder.AdminCategoryNavGraph(navController: NavHostController){
         startDestination = AdminCategoryRoute.CategoryCreate
     ){
         composable<AdminCategoryRoute.CategoryCreate>{ //route = AdminCategoryScreen.CategoryCreate.route
-            AdminCategoryCreateScreen(navController)
+            AdminCategoryCreateScreen(
+                onBackClick = { navController.popBackStack() }
+            )
         }
-        composable<AdminCategoryRoute.CategoryUpdate> {
+        /*composable<AdminCategoryRoute.CategoryUpdate> {
             AdminCategoryCreateScreen(navController)
-        }
+        }*/
     }
 
 }

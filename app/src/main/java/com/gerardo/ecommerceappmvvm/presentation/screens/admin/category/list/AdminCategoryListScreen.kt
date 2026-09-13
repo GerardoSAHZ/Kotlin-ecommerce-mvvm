@@ -11,25 +11,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavHostController
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.list.components.AdminCategoryListContent
 import com.gerardo.ecommerceappmvvm.presentation.components.ResourceHandler
-import com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph
 
 @Composable
-fun AdminCategoryListScreen(navController: NavHostController) {
-
-    //region components
-    val vm: AdminCategoryListViewModel = hiltViewModel()
-    //endregion
+fun AdminCategoryListScreen(
+    vm: AdminCategoryListViewModel = hiltViewModel(),
+    onAddCategoryClick: () -> Unit
+) {
 
     Scaffold(
         floatingActionButton = {
 
             FloatingActionButton(
                 modifier = Modifier.padding(bottom = 80.dp),
-                onClick = { navController.navigate(AppGraph.AdminCategory) },
+                onClick =  onAddCategoryClick,
                 containerColor = Color.DarkGray
             ) {
                 Icon(

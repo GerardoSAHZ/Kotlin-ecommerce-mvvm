@@ -4,9 +4,11 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.category.AdminCategoryNavGraph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.profile.ProfileNavGraph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.admin.AdminRoute
+import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.profile.ProfileRoute
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.list.AdminCategoryListScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.product.list.AdminProductListScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.profile.info.ProfileScreen
@@ -22,11 +24,13 @@ fun AdminNavGraph(navController: NavHostController){
         }
 
         composable<AdminRoute.CategoryList>{
-            AdminCategoryListScreen(navController = navController)
+            AdminCategoryListScreen(onAddCategoryClick = {navController.navigate(AppGraph.AdminCategory)})
         }
 
         composable<AdminRoute.Profile>{
-            ProfileScreen(navController = navController)
+            ProfileScreen(onUpdateProfileClick = {userJson ->
+                navController.navigate(route = ProfileRoute.ProfileUpdate(user = userJson))
+            } )
         }
         ProfileNavGraph(navController = navController)
         AdminCategoryNavGraph(navController = navController)
