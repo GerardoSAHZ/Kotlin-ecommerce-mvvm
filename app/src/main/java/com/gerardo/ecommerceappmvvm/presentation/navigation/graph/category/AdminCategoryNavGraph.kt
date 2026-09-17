@@ -7,6 +7,7 @@ import androidx.navigation.navigation
 import com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.category.AdminCategoryRoute
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.AdminCategoryCreateScreen
+import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update.AdminCategoryUpdateScreen
 
 
 fun NavGraphBuilder.AdminCategoryNavGraph(navController: NavHostController){
@@ -18,9 +19,10 @@ fun NavGraphBuilder.AdminCategoryNavGraph(navController: NavHostController){
                 onBackClick = { navController.popBackStack() }
             )
         }
-        /*composable<AdminCategoryRoute.CategoryUpdate> {
-            AdminCategoryCreateScreen(navController)
-        }*/
+
+        composable<AdminCategoryRoute.CategoryUpdate> {
+            AdminCategoryUpdateScreen(onBackClick = { navController.popBackStack() })
+        }
     }
 
 }

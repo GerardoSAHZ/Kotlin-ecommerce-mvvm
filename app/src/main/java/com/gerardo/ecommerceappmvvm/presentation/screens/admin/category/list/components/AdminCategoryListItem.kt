@@ -1,6 +1,7 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.list.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,7 +29,10 @@ import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
-fun AdminCategoryListItem(category: Category) {
+fun AdminCategoryListItem(
+    category: Category,
+    onEditClick: (String) -> Unit = {}
+) {
 
     Column(
         modifier = Modifier
@@ -78,11 +82,12 @@ fun AdminCategoryListItem(category: Category) {
 
                 Image(
                     modifier = Modifier
-                        .size(Dimens.IconSizeMd),
+                        .size(Dimens.IconSizeMd)
+                        .clickable{onEditClick(category.toJson())},
                     painter = painterResource(id =  R.drawable.edit),
                     contentDescription = "Edit"
                 )
-                Spacer(modifier = Modifier.height(Dimens.spacingSm))
+                Spacer(modifier = Modifier.height(Dimens.spacingLg))
                 Image(
                     modifier = Modifier
                         .size(Dimens.IconSizeMd),

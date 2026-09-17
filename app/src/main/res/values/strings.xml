@@ -28,5 +28,6 @@
     <string name="str_description">Descripcion</string>
     <string name="str_category">Categoria</string>
     <string name="str_new_category">Nueva Categoria</string>">
+    <string name="str_update_category">Actualizar Categoria</string>">
 
 </resources>

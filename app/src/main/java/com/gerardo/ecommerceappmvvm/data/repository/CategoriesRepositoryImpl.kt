@@ -30,17 +30,13 @@ class CategoriesRepositoryImpl @Inject constructor(
     override suspend fun update(
         id: String,
         category: Category
-    ): Resource<Category> {
-        TODO("Not yet implemented")
-    }
+    ): Resource<Category> = ResponseToRequest.send( categoriesRemoteDataSource.update( id = id, category = category))
 
     override suspend fun updateWithImage(
         id: String,
         category: Category,
-        file: File
-    ): Resource<Category> {
-        TODO("Not yet implemented")
-    }
+        file: File?
+    ): Resource<Category> = ResponseToRequest.send( categoriesRemoteDataSource.updateWithImage( id = id, category = category, file = file))
 
     override suspend fun delete(id: String): Resource<Unit> {
         TODO("Not yet implemented")

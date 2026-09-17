@@ -39,7 +39,7 @@ interface CategoriesService {
     @Multipart
     @PUT("categories/upload/{id}") // http:// 192.168.137.1:3000/categories/upload/id  -> PUT
     suspend fun updateWithImage(
-        @Part file: MultipartBody.Part,
+        @Part file: MultipartBody.Part?,
         @Path("id") id: String,
         @Part("name") name: RequestBody,
         @Part("description") description: RequestBody

@@ -18,7 +18,8 @@ import com.gerardo.ecommerceappmvvm.presentation.components.ResourceHandler
 @Composable
 fun AdminCategoryListScreen(
     vm: AdminCategoryListViewModel = hiltViewModel(),
-    onAddCategoryClick: () -> Unit
+    onAddCategoryClick: () -> Unit,
+    onEditClick: (String) -> Unit
 ) {
 
     Scaffold(
@@ -44,7 +45,8 @@ fun AdminCategoryListScreen(
             successComponent = { categories ->
                 AdminCategoryListContent(
                     categories = categories,
-                    paddingValues = paddingValues
+                    paddingValues = paddingValues,
+                    onEditClick = onEditClick
                 )
             }
         )

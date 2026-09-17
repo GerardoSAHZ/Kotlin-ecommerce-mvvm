@@ -13,6 +13,8 @@ import com.gerardo.ecommerceappmvvm.domain.useCase.auth.UpdateSessionUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.categories.CategoriesUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.categories.CreateCategoryUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.categories.GetCategoriesUseCase
+import com.gerardo.ecommerceappmvvm.domain.useCase.categories.UpdateCategoryUseCase
+import com.gerardo.ecommerceappmvvm.domain.useCase.categories.UpdateCategoryWithImageUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.users.UpdateUserUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.users.UpdateUserWithImageUseCase
 import com.gerardo.ecommerceappmvvm.domain.useCase.users.UsersUseCase
@@ -50,8 +52,8 @@ object UseCaseModule {
     fun provideCategoriesUseCase(categoriesRepository: CategoriesRepository) = CategoriesUseCase(
         createCategory = CreateCategoryUseCase(categoriesRepository),
         getCategories = GetCategoriesUseCase(categoriesRepository),
-        /*update = UpdateCategoryUseCase(categoriesRepository),
+        update = UpdateCategoryUseCase(categoriesRepository),
         updateWithImage = UpdateCategoryWithImageUseCase(categoriesRepository),
-        delete = DeleteCategoryUseCase(categoriesRepository)*/
+        //delete = DeleteCategoryUseCase(categoriesRepository)*/
     )
 }

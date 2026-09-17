@@ -8,6 +8,7 @@ import com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.category.AdminCategoryNavGraph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.profile.ProfileNavGraph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.admin.AdminRoute
+import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.category.AdminCategoryRoute
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.profile.ProfileRoute
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.list.AdminCategoryListScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.product.list.AdminProductListScreen
@@ -24,7 +25,12 @@ fun AdminNavGraph(navController: NavHostController){
         }
 
         composable<AdminRoute.CategoryList>{
-            AdminCategoryListScreen(onAddCategoryClick = {navController.navigate(AppGraph.AdminCategory)})
+            AdminCategoryListScreen(onAddCategoryClick = {
+                navController.navigate(AppGraph.AdminCategory)},
+                onEditClick = {
+                    navController.navigate(route = AdminCategoryRoute.CategoryUpdate(category = it))
+                }
+            )
         }
 
         composable<AdminRoute.Profile>{
