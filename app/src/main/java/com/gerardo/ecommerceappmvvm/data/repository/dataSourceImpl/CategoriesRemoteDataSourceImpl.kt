@@ -32,16 +32,24 @@ class CategoriesRemoteDataSourceImpl(private val categoriesService: CategoriesSe
     override suspend fun update(
         id: String,
         category: Category
-    ): Response<Category> {
-        TODO("Not yet implemented")
-    }
+    ): Response<Category> = categoriesService.update(id, category)
+
 
     override suspend fun updateWithImage(
         id: String,
         category: Category,
-        file: File
+        file: File?
     ): Response<Category> {
-        TODO("Not yet implemented")
+
+        val connection = file?.toURI()?.toURL()?.openConnection()
+        val mimeType = connection?.contentType
+        val contentType = "text/plain"
+        val requestFile = file?.asRequestBody(mimeType?.toMediaTypeOrNull())
+        val fileFormData =
+            requestFile?.let { MultipartBody.Part.createFormData("file", file.name, it) }
+        val nameData = category.name.toRequestBody(contentType.toMediaTypeOrNull())
+        val descriptionData = category.description.toRequestBody(contentType.toMediaTypeOrNull())
+        return categoriesService.updateWithImage( file = fileFormData, id = id, name = nameData, description = descriptionData)
     }
 
     override suspend fun delete(id: String): Response<Unit> {

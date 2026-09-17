@@ -5,18 +5,20 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
 import com.gerardo.ecommerceappmvvm.presentation.components.DialogCapturePicture
 import com.gerardo.ecommerceappmvvm.presentation.components.ResourceHandler
-import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.components.AdminCategoryCreateContent
+import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update.components.AdminCategoryUpdateContent
 import com.gerardo.ecommerceappmvvm.ui.theme.Gray200
+import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
-fun AdminCategoryCreateScreen(
+fun AdminCategoryUpdateScreen(
     onBackClick: () -> Unit,
-    vm: AdminCategoryCreateViewModel = hiltViewModel()
+    vm: AdminCategoryUpdateViewModel = hiltViewModel()
 ) {
 
     //region properties
@@ -27,17 +29,17 @@ fun AdminCategoryCreateScreen(
     Scaffold(
         topBar = {
             DefaultTopBar(
-                title = stringResource( id=R.string.str_new_category),
+                title = stringResource( id=R.string.str_update_category),
                 upAvailable = true,
                 onBackClick = onBackClick
             )
         },
         containerColor = Gray200
     ) { paddingValues ->
-        AdminCategoryCreateContent(
+        AdminCategoryUpdateContent(
             paddingValues = paddingValues,
             state = vm.state,
-            onCreateClick = {vm.createCategory()},
+            onUpdateClick = {vm.onUpdateCategory()},
             onNameInput = {vm.onNameInput(it)},
             onDescriptionInput = {vm.onDescriptionInput(it)},
             onOpenDialog = {stateDialog.value = true}
@@ -59,7 +61,17 @@ fun AdminCategoryCreateScreen(
         }
         ResourceHandler(
             vm.categoryResponse,
-            onSuccess = {vm.clearForm()},
+            onSuccess = {},
             successMessage = R.string.str_update_user)
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun AdminCategoryUpdateScreenPreview() {
+    KotlinEcommerceMVVMTheme {
+        AdminCategoryUpdateScreen(
+            onBackClick = {}
+        )
     }
 }

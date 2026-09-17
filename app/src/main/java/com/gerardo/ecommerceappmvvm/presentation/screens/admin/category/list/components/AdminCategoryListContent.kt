@@ -10,7 +10,11 @@ import androidx.compose.ui.Modifier
 import com.gerardo.ecommerceappmvvm.domain.model.Category
 
 @Composable
-fun AdminCategoryListContent(categories: List<Category>, paddingValues: PaddingValues) {
+fun AdminCategoryListContent(
+    categories: List<Category>,
+    paddingValues: PaddingValues,
+    onEditClick: (String) -> Unit
+) {
 
     LazyColumn(
         modifier = Modifier
@@ -20,7 +24,9 @@ fun AdminCategoryListContent(categories: List<Category>, paddingValues: PaddingV
         items(
             items = categories
         ){ category ->
-            AdminCategoryListItem(category = category)
+            AdminCategoryListItem(
+                category = category,
+                onEditClick = onEditClick)
         }
     }
 }

@@ -1,4 +1,4 @@
-package com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.components
+package com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -37,15 +37,15 @@ import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultButton
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTextField
 import com.gerardo.ecommerceappmvvm.presentation.components.nextFocusActions
-import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.AdminCategoryCreateState
+import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update.AdminCategoryUpdateState
 import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
-fun AdminCategoryCreateContent(
+fun AdminCategoryUpdateContent(
     paddingValues: PaddingValues,
-    state: AdminCategoryCreateState,
-    onCreateClick: () -> Unit,
+    state: AdminCategoryUpdateState,
+    onUpdateClick: () -> Unit,
     onNameInput: (String) -> Unit,
     onDescriptionInput: (String) -> Unit,
     onOpenDialog: () -> Unit,
@@ -136,7 +136,7 @@ fun AdminCategoryCreateContent(
                         .fillMaxWidth()
                         .padding(bottom = 16.dp),
                     text = stringResource(id = R.string.str_create_category),
-                    onClick = { onCreateClick() },
+                    onClick = { onUpdateClick() },
                     isEnable = state.isFormValid
                 )
             }
@@ -148,12 +148,12 @@ fun AdminCategoryCreateContent(
 //region preview
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-fun AdminCategoryCreateContentPreview() {
+fun AdminCategoryUpdateContentPreview() {
     KotlinEcommerceMVVMTheme{
-        AdminCategoryCreateContent(
+        AdminCategoryUpdateContent(
             paddingValues = PaddingValues(Dimens.spacingMd),
-            state = AdminCategoryCreateState(),
-            onCreateClick = {},
+            state = AdminCategoryUpdateState(),
+            onUpdateClick = {},
             onNameInput = {},
             onDescriptionInput = {},
             onOpenDialog = {}

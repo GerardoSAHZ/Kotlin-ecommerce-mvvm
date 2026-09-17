@@ -7,7 +7,7 @@ sealed interface AdminCategoryRoute { // Se usa el sufijo Route para dejar claro
     data object CategoryCreate : AdminCategoryRoute
 
     @Serializable
-    data class CategoryUpdate(val id: String) : AdminCategoryRoute
+    data class CategoryUpdate(val category: String) : AdminCategoryRoute
 }
 /*sealed class AdminCategoryScreen(val route: String) {
 

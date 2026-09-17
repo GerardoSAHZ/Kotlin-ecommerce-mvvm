@@ -9,9 +9,9 @@ import com.gerardo.ecommerceappmvvm.presentation.components.ProgressBar
 import com.gerardo.ecommerceappmvvm.presentation.components.ShowToast
 
 @Composable
-fun CreateCategory(
+fun UpdateCategory(
     categoryResponse: Resource<Category>?,
-    onCreateSuccess: () -> Unit
+    onUpdateSuccess: () -> Unit
 ) {
 
     when (categoryResponse) {
@@ -20,7 +20,7 @@ fun CreateCategory(
 
         is Resource.Success -> {
             ShowToast(R.string.str_update_user)
-            onCreateSuccess()
+            onUpdateSuccess()
         }
 
         is Resource.Failure -> {

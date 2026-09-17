@@ -1,15 +1,19 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update
 
 import android.content.Context
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.gerardo.ecommerceappmvvm.domain.model.Category
 import com.gerardo.ecommerceappmvvm.domain.useCase.categories.CategoriesUseCase
 import com.gerardo.ecommerceappmvvm.domain.util.Resource
-import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.mapper.toCategory
+import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.category.AdminCategoryRoute
+import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update.mapper.toCategory
 import com.gerardo.ecommerceappmvvm.presentation.util.ComposeFileProvider
 import com.gerardo.ecommerceappmvvm.presentation.util.ResultingActivityHandler
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -19,35 +23,58 @@ import java.io.File
 import javax.inject.Inject
 
 @HiltViewModel
-class AdminCategoryCreateViewModel @Inject constructor(
+class AdminCategoryUpdateViewModel @Inject constructor(
     private val categoriesUseCase: CategoriesUseCase,
+    private val savedStateHandle: SavedStateHandle,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
 
     //region properties
 
-    var state by mutableStateOf(AdminCategoryCreateState())
+    var state by mutableStateOf(AdminCategoryUpdateState())
         private set
 
     var categoryResponse by mutableStateOf<Resource<Category>?>(null)
 
     var file: File? = null
 
-    val resultingActivityHandler =
-        ResultingActivityHandler() //Lanza un Activity externo (como la app de la cámara o la galería) y queda a la espera del resultado que este devuelva.
+    val resultingActivityHandler = ResultingActivityHandler() //Lanza un Activity externo (como la app de la cámara o la galería) y queda a la espera del resultado que este devuelva.
+
+    //ARGUMENTS
+    private val routeData = savedStateHandle.toRoute<AdminCategoryRoute.CategoryUpdate>()
+    val category = Category.fromJson(routeData.category)
 
     //endregion
 
+    init {
+        Log.d("category", category.toString())
+        state = state.copy(
+            name = category.name,
+            description = category.description,
+            image = category.image ?: ""
+        )
+    }
     //region functions
 
-    //region createCategory
+    //region updateCategory
 
-    fun createCategory() = viewModelScope.launch {
-        //file?.let { file ->
-            categoryResponse = Resource.Loading
-            val result = categoriesUseCase.createCategory(state.toCategory(), null)
-            categoryResponse = result
-        //}
+    fun onUpdateCategory() {
+        if (file != null) {
+            updateCategoryWithImage()
+        } else {
+            updateCategory()
+        }
+    }
+    fun updateCategory() = viewModelScope.launch {
+        categoryResponse = Resource.Loading
+        val result = categoriesUseCase.update(category.id ?: "", state.toCategory())
+        categoryResponse = result
+    }
+
+    fun updateCategoryWithImage() = viewModelScope.launch {
+        categoryResponse = Resource.Loading
+        val result = categoriesUseCase.updateWithImage(category.id ?: "", state.toCategory(), file)
+        categoryResponse = result
     }
 
     fun onNameInput(input: String) {
@@ -56,16 +83,6 @@ class AdminCategoryCreateViewModel @Inject constructor(
 
     fun onDescriptionInput(input: String) {
         state = state.copy(description = input)
-    }
-
-    fun clearForm() {
-        state = state.copy(
-            name = "",
-            description = "",
-            image = ""
-        )
-        categoryResponse = null
-
     }
     //endregion
 

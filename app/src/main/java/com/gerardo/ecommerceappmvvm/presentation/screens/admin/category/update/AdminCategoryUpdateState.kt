@@ -1,6 +1,9 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update
 
-data class AdminCategoryCreateState(
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class AdminCategoryUpdateState(
     val name: String = "",
     val description: String = "",
     val image: String = ""
