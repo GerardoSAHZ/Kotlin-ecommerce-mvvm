@@ -1,7 +1,7 @@
 package com.gerardo.ecommerceappmvvm.data.repository
 
 
-import com.gerardo.ecommerceappmvvm.data.repository.dataSource.UsersRemoteDataSource
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.UsersRemoteDataSource
 import com.gerardo.ecommerceappmvvm.domain.model.User
 import com.gerardo.ecommerceappmvvm.domain.repository.UsersRepository
 import com.gerardo.ecommerceappmvvm.domain.util.Resource

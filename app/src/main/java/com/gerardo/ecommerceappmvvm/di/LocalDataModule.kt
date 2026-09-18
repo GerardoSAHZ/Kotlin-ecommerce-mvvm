@@ -1,6 +1,6 @@
 package com.gerardo.ecommerceappmvvm.di
 
-import com.gerardo.ecommerceappmvvm.data.datastore.AuthDataStore
+import com.gerardo.ecommerceappmvvm.data.dataSource.local.datastore.AuthDataStore
 import com.gerardo.ecommerceappmvvm.data.repository.dataSource.AuthLocalDataSource
 import com.gerardo.ecommerceappmvvm.data.repository.dataSourceImpl.AuthLocalDataSourceImpl
 import dagger.Module

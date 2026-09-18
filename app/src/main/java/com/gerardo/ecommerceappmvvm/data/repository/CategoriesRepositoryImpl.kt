@@ -1,6 +1,6 @@
 package com.gerardo.ecommerceappmvvm.data.repository
 
-import com.gerardo.ecommerceappmvvm.data.repository.dataSource.CategoriesRemoteDataSource
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.CategoriesRemoteDataSource
 import com.gerardo.ecommerceappmvvm.domain.model.Category
 import com.gerardo.ecommerceappmvvm.domain.repository.CategoriesRepository
 import com.gerardo.ecommerceappmvvm.domain.util.Resource
