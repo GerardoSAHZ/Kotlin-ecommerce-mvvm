@@ -1,4 +1,4 @@
-package com.gerardo.ecommerceappmvvm.data.datastore
+package com.gerardo.ecommerceappmvvm.data.dataSource.local.datastore
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences

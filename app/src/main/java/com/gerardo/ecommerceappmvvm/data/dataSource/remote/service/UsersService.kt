@@ -1,4 +1,4 @@
-package com.gerardo.ecommerceappmvvm.data.service
+package com.gerardo.ecommerceappmvvm.data.dataSource.remote.service
 
 import com.gerardo.ecommerceappmvvm.domain.model.User
 import okhttp3.MultipartBody
