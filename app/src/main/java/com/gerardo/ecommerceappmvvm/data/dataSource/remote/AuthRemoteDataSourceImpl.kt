@@ -1,7 +1,7 @@
 package com.gerardo.ecommerceappmvvm.data.repository.dataSourceImpl
 
 import com.gerardo.ecommerceappmvvm.data.repository.dataSource.AuthRemoteDataSource
-import com.gerardo.ecommerceappmvvm.data.service.AuthService
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.service.AuthService
 import com.gerardo.ecommerceappmvvm.domain.model.AuthResponse
 import com.gerardo.ecommerceappmvvm.domain.model.User
 import retrofit2.Response
