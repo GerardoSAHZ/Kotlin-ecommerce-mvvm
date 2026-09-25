@@ -4,8 +4,9 @@ import com.gerardo.ecommerceappmvvm.data.dataSource.local.datastore.AuthDataStor
 import com.gerardo.ecommerceappmvvm.domain.model.AuthResponse
 import com.gerardo.ecommerceappmvvm.domain.model.User
 import kotlinx.coroutines.flow.Flow
+import javax.inject.Inject
 
-class AuthLocalDataSourceImpl constructor(private val authDataStore: AuthDataStore) :
+class AuthLocalDataSourceImpl @Inject constructor(private val authDataStore: AuthDataStore) :
     AuthLocalDataSource {
 
     override suspend fun saveSession(authResponse: AuthResponse) =

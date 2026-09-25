@@ -2,9 +2,10 @@ package com.gerardo.ecommerceappmvvm.di
 
 import com.gerardo.ecommerceappmvvm.data.dataSource.local.AuthLocalDataSource
 import com.gerardo.ecommerceappmvvm.data.dataSource.local.AuthLocalDataSourceImpl
-import com.gerardo.ecommerceappmvvm.data.dataSource.local.datastore.AuthDataStore
+import com.gerardo.ecommerceappmvvm.data.dataSource.local.CategoriesLocalDataSource
+import com.gerardo.ecommerceappmvvm.data.dataSource.local.CategoriesLocalDataSourceImpl
+import dagger.Binds
 import dagger.Module
-import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
@@ -12,10 +13,17 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 
-object LocalDataModule {
+abstract class LocalDataModule {
 
-    @Provides
+    @Binds
     @Singleton
-    fun provideAuthLocalDataSource(authDataStore: AuthDataStore): AuthLocalDataSource =
-        AuthLocalDataSourceImpl(authDataStore)
+    abstract fun bindAuthLocalDataSource(
+        impl: AuthLocalDataSourceImpl
+    ): AuthLocalDataSource
+
+    @Binds
+    @Singleton
+    abstract fun bindCategoriesLocalDataSource(
+        impl: CategoriesLocalDataSourceImpl
+    ): CategoriesLocalDataSource
 }
