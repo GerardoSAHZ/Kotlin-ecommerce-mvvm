@@ -1,7 +1,7 @@
 package com.gerardo.ecommerceappmvvm.data.repository
 
-import com.gerardo.ecommerceappmvvm.data.repository.dataSource.AuthLocalDataSource
-import com.gerardo.ecommerceappmvvm.data.repository.dataSource.AuthRemoteDataSource
+import com.gerardo.ecommerceappmvvm.data.dataSource.local.AuthLocalDataSource
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.AuthRemoteDataSource
 import com.gerardo.ecommerceappmvvm.domain.model.AuthResponse
 import com.gerardo.ecommerceappmvvm.domain.model.User
 import com.gerardo.ecommerceappmvvm.domain.repository.AuthRepository

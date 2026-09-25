@@ -1,4 +1,4 @@
-package com.gerardo.ecommerceappmvvm.data.repository.dataSource
+package com.gerardo.ecommerceappmvvm.data.dataSource.remote
 
 import com.gerardo.ecommerceappmvvm.domain.model.Category
 import retrofit2.Response

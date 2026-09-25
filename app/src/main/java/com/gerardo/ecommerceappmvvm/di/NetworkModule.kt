@@ -1,10 +1,10 @@
 package com.gerardo.ecommerceappmvvm.di
 
 import com.gerardo.ecommerceappmvvm.core.Config
-import com.gerardo.ecommerceappmvvm.data.datastore.AuthDataStore
-import com.gerardo.ecommerceappmvvm.data.service.AuthService
-import com.gerardo.ecommerceappmvvm.data.service.UsersService
-import com.gerardo.ecommerceappmvvm.data.service.CategoriesService
+import com.gerardo.ecommerceappmvvm.data.dataSource.local.datastore.AuthDataStore
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.service.AuthService
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.service.UsersService
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.service.CategoriesService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

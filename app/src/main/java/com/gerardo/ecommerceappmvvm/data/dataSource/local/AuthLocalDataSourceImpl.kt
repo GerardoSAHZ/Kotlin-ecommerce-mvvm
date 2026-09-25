@@ -1,7 +1,6 @@
-package com.gerardo.ecommerceappmvvm.data.repository.dataSourceImpl
+package com.gerardo.ecommerceappmvvm.data.dataSource.local
 
-import com.gerardo.ecommerceappmvvm.data.datastore.AuthDataStore
-import com.gerardo.ecommerceappmvvm.data.repository.dataSource.AuthLocalDataSource
+import com.gerardo.ecommerceappmvvm.data.dataSource.local.datastore.AuthDataStore
 import com.gerardo.ecommerceappmvvm.domain.model.AuthResponse
 import com.gerardo.ecommerceappmvvm.domain.model.User
 import kotlinx.coroutines.flow.Flow

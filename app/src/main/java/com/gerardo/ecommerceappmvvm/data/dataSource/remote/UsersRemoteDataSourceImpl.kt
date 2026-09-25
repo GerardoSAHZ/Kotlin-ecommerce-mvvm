@@ -1,7 +1,6 @@
-package com.gerardo.ecommerceappmvvm.data.repository.dataSourceImpl
+package com.gerardo.ecommerceappmvvm.data.dataSource.remote
 
-import com.gerardo.ecommerceappmvvm.data.repository.dataSource.UsersRemoteDataSource
-import com.gerardo.ecommerceappmvvm.data.service.UsersService
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.service.UsersService
 import com.gerardo.ecommerceappmvvm.domain.model.User
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody

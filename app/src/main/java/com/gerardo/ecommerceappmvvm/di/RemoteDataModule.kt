@@ -1,14 +1,14 @@
 package com.gerardo.ecommerceappmvvm.di
 
-import com.gerardo.ecommerceappmvvm.data.repository.dataSource.AuthRemoteDataSource
-import com.gerardo.ecommerceappmvvm.data.repository.dataSource.CategoriesRemoteDataSource
-import com.gerardo.ecommerceappmvvm.data.repository.dataSource.UsersRemoteDataSource
-import com.gerardo.ecommerceappmvvm.data.repository.dataSourceImpl.AuthRemoteDataSourceImpl
-import com.gerardo.ecommerceappmvvm.data.repository.dataSourceImpl.CategoriesRemoteDataSourceImpl
-import com.gerardo.ecommerceappmvvm.data.repository.dataSourceImpl.UsersRemoteDataSourceImpl
-import com.gerardo.ecommerceappmvvm.data.service.AuthService
-import com.gerardo.ecommerceappmvvm.data.service.CategoriesService
-import com.gerardo.ecommerceappmvvm.data.service.UsersService
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.AuthRemoteDataSource
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.CategoriesRemoteDataSource
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.UsersRemoteDataSource
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.AuthRemoteDataSourceImpl
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.CategoriesRemoteDataSourceImpl
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.UsersRemoteDataSourceImpl
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.service.AuthService
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.service.CategoriesService
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.service.UsersService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
