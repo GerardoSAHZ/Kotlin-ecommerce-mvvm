@@ -11,6 +11,7 @@ import com.gerardo.ecommerceappmvvm.domain.util.Resource
 import com.gerardo.ecommerceappmvvm.domain.util.ResponseToRequest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -43,12 +44,13 @@ class CategoriesRepositoryImpl @Inject constructor(
             Log.e("CategoriesRepositoryImpl", "Error de red: ${e.message}")
         }
 
-        localDataSource.getCategories().map { entity ->
-            entity.map { categoryEntity -> categoryEntity.toCategory() }
-        }.collect { categories ->
-            Log.d("CategoriesRepositoryImpl", "getCategories Data Local:  $this")
-            emit(Resource.Success(categories))
-        }
+        emitAll(
+            localDataSource.getCategories().map { entityList ->
+                Log.d("CategoriesRepositoryImpl", "getCategories Data Local:  $this")
+                Resource.Success(entityList.map { categoryEntity -> categoryEntity.toCategory() })
+
+            }
+        )
     }.flowOn(Dispatchers.IO)
 
 
@@ -83,26 +85,40 @@ class CategoriesRepositoryImpl @Inject constructor(
     override suspend fun update(
         id: String,
         category: Category
-    ): Resource<Category> {
+    ): Resource<Category> =
 
-        val response = ResponseToRequest.send(remoteDataSource.update(id = id, category = category))
-        return when (response) {
-            is Resource.Success -> {
-                response.data.run {
-                    localDataSource.update(
-                        id = id,
-                        name = name,
-                        description = description,
-                        image = image ?: ""
-                    )
+        try {
+            val response =
+                ResponseToRequest.send(remoteDataSource.update(id = id, category = category))
+
+            when (response) {
+                is Resource.Success -> {
+                    val updatedCategory = response.data
+                    updatedCategory.run {
+                        localDataSource.update(
+                            id = id,
+                            name = name,
+                            description = description,
+                            image = image ?: ""
+                        )
+                    }
+                    Resource.Success(response.data)
                 }
-                Resource.Success(response.data)
+
+                is Resource.Failure -> {
+                    Resource.Failure(response.message)
+                }
+
+                else -> Resource.Failure("Error desconocido al actualizar la categoria")
             }
 
-            is Resource.Failure -> response
-            else -> Resource.Failure("Error desconocido al actualizar la categoria")
+        } catch (e: Exception) {
+            Log.e("CategoriesRepositoryImpl", "Error de red: ${e.message}")
+            Resource.Failure(e.message ?: "Error de red al actualizar la categoria")
+
         }
-    }
+
+
 
     override suspend fun updateWithImage(
         id: String,
