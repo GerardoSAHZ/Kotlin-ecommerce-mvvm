@@ -28,6 +28,9 @@
     <string name="str_description">Descripcion</string>
     <string name="str_category">Categoria</string>
     <string name="str_new_category">Nueva Categoria</string>">
-    <string name="str_update_category">Actualizar Categoria</string>">
+    <string name="str_update_category">Actualizar Categoria</string>
+    <string name="str_category_deleted">La categoria se ha eliminado correctamente</string>
+    <string name="str_unknown_error">Error desconicido\n</string>
+    <string name="str_no_categories">No hay categorías disponibles</string>">
 
 </resources>

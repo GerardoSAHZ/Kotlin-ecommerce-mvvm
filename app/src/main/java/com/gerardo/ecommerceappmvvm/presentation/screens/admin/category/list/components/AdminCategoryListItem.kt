@@ -1,7 +1,6 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.list.components
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,7 +10,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,7 +32,9 @@ import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 @Composable
 fun AdminCategoryListItem(
     category: Category,
-    onEditClick: (String) -> Unit = {}
+    onEditClick: (String) -> Unit = {},
+    onDeleteClick: (String) -> Unit = {},
+    isDeleting: Boolean = false
 ) {
 
     Column(
@@ -78,22 +81,41 @@ fun AdminCategoryListItem(
 
             Spacer(modifier = Modifier.width(Dimens.spacingMd))
 
-            Column(verticalArrangement = Arrangement.Center) {
+            Column(
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
 
-                Image(
-                    modifier = Modifier
-                        .size(Dimens.IconSizeMd)
-                        .clickable{onEditClick(category.toJson())},
-                    painter = painterResource(id =  R.drawable.edit),
-                    contentDescription = "Edit"
-                )
-                Spacer(modifier = Modifier.height(Dimens.spacingLg))
-                Image(
-                    modifier = Modifier
-                        .size(Dimens.IconSizeMd),
-                    painter = painterResource(id =  R.drawable.trash),
-                    contentDescription = "Delete"
-                )
+                IconButton(
+                    onClick = { onEditClick(category.toJson())},
+                    enabled = !isDeleting
+                ){
+                    Image(
+                        modifier = Modifier.size(Dimens.IconSizeMd),
+                        painter = painterResource(id =  R.drawable.edit),
+                        contentDescription = "Edit"
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(Dimens.spacingXs))
+
+                if (isDeleting) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(24.dp),
+                        strokeWidth = 2.dp
+                    )
+                } else {
+                    IconButton(
+                        onClick = { category.id?.let { onDeleteClick(it) } },
+                        enabled = !isDeleting
+                    ){
+                        Image(
+                            modifier = Modifier.size(Dimens.IconSizeMd),
+                            painter = painterResource(id =  R.drawable.trash),
+                            contentDescription = "Delete"
+                        )
+                    }
+                }
             }
         }
         Spacer(modifier = Modifier.height(Dimens.spacingSm))

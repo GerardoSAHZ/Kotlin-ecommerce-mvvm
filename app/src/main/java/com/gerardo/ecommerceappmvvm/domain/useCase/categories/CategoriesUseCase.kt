@@ -5,5 +5,5 @@ data class CategoriesUseCase(
     val getCategories: GetCategoriesUseCase,
     val update: UpdateCategoryUseCase,
     val updateWithImage: UpdateCategoryWithImageUseCase,
-    //val delete: DeleteCategoryUseCase
+    val delete: DeleteCategoryUseCase
 )

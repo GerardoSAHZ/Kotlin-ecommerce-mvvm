@@ -27,8 +27,8 @@ fun AdminNavGraph(navController: NavHostController){
         composable<AdminRoute.CategoryList>{
             AdminCategoryListScreen(onAddCategoryClick = {
                 navController.navigate(AppGraph.AdminCategory)},
-                onEditClick = {
-                    navController.navigate(route = AdminCategoryRoute.CategoryUpdate(category = it))
+                onEditClick = { category ->
+                    navController.navigate(route = AdminCategoryRoute.CategoryUpdate(category = category))
                 }
             )
         }

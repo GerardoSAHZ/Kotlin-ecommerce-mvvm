@@ -6,7 +6,7 @@ import androidx.room.PrimaryKey
 
 @Entity(tableName = "categories")
 data class CategoryEntity(
-    @PrimaryKey(autoGenerate = true) val pk: Int = 0,
+    @PrimaryKey(autoGenerate = false)
     @ColumnInfo(name = "id") val id: String = "",
     @ColumnInfo(name = "name") val name: String = "",
     @ColumnInfo(name = "description") val description: String = "",

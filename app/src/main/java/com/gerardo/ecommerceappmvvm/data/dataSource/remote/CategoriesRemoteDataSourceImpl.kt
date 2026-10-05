@@ -51,9 +51,8 @@ class CategoriesRemoteDataSourceImpl(private val categoriesService: CategoriesSe
         return categoriesService.updateWithImage( file = fileFormData, id = id, name = nameData, description = descriptionData)
     }
 
-    override suspend fun delete(id: String): Response<Unit> {
-        TODO("Not yet implemented")
-    }
+    override suspend fun delete(id: String): Response<Unit> = categoriesService.delete(id)
+
 
 
 }

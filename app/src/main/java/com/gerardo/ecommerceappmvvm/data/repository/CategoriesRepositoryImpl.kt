@@ -23,9 +23,24 @@ class CategoriesRepositoryImpl @Inject constructor(
     private val localDataSource: CategoriesLocalDataSource
 ): CategoriesRepository {
 
-    override suspend fun create(category: Category, file: File?): Resource<Category> = ResponseToRequest.send(
-        remoteDataSource.create(category = category, file = file )
-    )
+    override suspend fun create(category: Category, file: File?): Resource<Category> = try {
+
+        val response =
+            ResponseToRequest.send(remoteDataSource.create(category = category, file = file))
+
+        if (response is Resource.Success) {
+            localDataSource.create(response.data.toCategoryEntity())
+            Resource.Success(response.data)
+        } else {
+            Resource.Failure(
+                (response as? Resource.Failure)?.message ?: "Error al crear la categoría"
+            )
+        }
+    } catch (e: Exception) {
+        //Log.e(TAG, "Error en create: ${e.message}")
+        Resource.Failure(e.message ?: "Error de red al crear la categoría")
+    }
+
 
     override fun getCategories(): Flow<Resource<List<Category>>> =flow {
 
@@ -37,20 +52,19 @@ class CategoriesRepositoryImpl @Inject constructor(
                 Log.d("CategoriesRepositoryImpl", "getCategories Data Remote:  $this")
                 localDataSource.insertAll(remoteResponse.data.map { category -> category.toCategoryEntity() })
 
-            } else if (remoteResponse is Resource.Failure) {
+            } /*else if (remoteResponse is Resource.Failure) {
                 emit(Resource.Failure(remoteResponse.message))
-            }
+            }*/
         } catch (e: Exception) {
             Log.e("CategoriesRepositoryImpl", "Error de red: ${e.message}")
         }
 
-        emitAll(
-            localDataSource.getCategories().map { entityList ->
-                Log.d("CategoriesRepositoryImpl", "getCategories Data Local:  $this")
-                Resource.Success(entityList.map { categoryEntity -> categoryEntity.toCategory() })
+        val localFlow = localDataSource.getCategories().map { entityList ->
+            Log.d("CategoriesRepositoryImpl", "getCategories Data Local:  $this")
+            Resource.Success(entityList.map { categoryEntity -> categoryEntity.toCategory() })
 
-            }
-        )
+        }
+        emitAll(localFlow)
     }.flowOn(Dispatchers.IO)
 
 
@@ -126,8 +140,24 @@ class CategoriesRepositoryImpl @Inject constructor(
         file: File?
     ): Resource<Category> = ResponseToRequest.send( remoteDataSource.updateWithImage( id = id, category = category, file = file))
 
-    override suspend fun delete(id: String): Resource<Unit> {
-        TODO("Not yet implemented")
+    override suspend fun delete(id: String): Resource<Unit> = try {
+
+        val response = ResponseToRequest.send(remoteDataSource.delete(id = id))
+
+        when (response) {
+            is Resource.Success -> {
+                localDataSource.delete(id)
+                Resource.Success(Unit)
+            }
+
+            is Resource.Failure -> {
+                Resource.Failure(response.message)
+            }
+            else -> Resource.Failure("Error desconocido al eliminar la categoria")
+        }
+    } catch (e: Exception) {
+        Log.e("CategoriesRepositoryImpl", "Error crítico al eliminar: ${e.message}")
+        Resource.Failure(e.message ?: "Error de red al eliminar la categoría")
     }
 
 }
