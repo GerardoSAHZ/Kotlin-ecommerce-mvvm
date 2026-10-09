@@ -1,5 +1,7 @@
 package com.gerardo.ecommerceappmvvm.data.dataSource.remote.service
 
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.model.RefreshTokenRequest
+import com.gerardo.ecommerceappmvvm.data.dataSource.remote.model.TokenResponse
 import com.gerardo.ecommerceappmvvm.domain.model.AuthResponse
 import com.gerardo.ecommerceappmvvm.domain.model.User
 import retrofit2.Response
@@ -21,6 +23,9 @@ interface AuthService {
     suspend fun register(
         @Body user: User
     ): Response<AuthResponse>
+
+    @POST("auth/refresh-token")
+    suspend fun refreshToken(@Body request: RefreshTokenRequest): Response<TokenResponse>
 }
 
 
