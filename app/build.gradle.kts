@@ -93,5 +93,6 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.room.ktx)
-
+    //okhttp
+    implementation(libs.logging.interceptor) // 👈 Agrega esta línea
 }

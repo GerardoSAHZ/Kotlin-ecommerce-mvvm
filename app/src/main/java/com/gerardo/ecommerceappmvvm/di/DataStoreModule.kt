@@ -6,7 +6,6 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import com.gerardo.ecommerceappmvvm.core.Config.AUTH_PREFERENCE
-import com.gerardo.ecommerceappmvvm.data.dataSource.local.datastore.AuthDataStore
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -28,7 +27,7 @@ object DataStoreModule {
          )
 
 
-    @Provides
+    /*@Provides
     @Singleton
-    fun provideAuthDataStore(dataStore: DataStore<Preferences>) = AuthDataStore(dataStore)
+    fun provideAuthDataStore(dataStore: DataStore<Preferences>) = AuthDataStore(dataStore)*/
 }

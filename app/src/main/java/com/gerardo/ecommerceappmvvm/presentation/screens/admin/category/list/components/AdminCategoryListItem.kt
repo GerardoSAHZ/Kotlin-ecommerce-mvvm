@@ -28,13 +28,15 @@ import com.gerardo.ecommerceappmvvm.domain.model.Category
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultText
 import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
+import com.google.gson.Gson
 
 @Composable
 fun AdminCategoryListItem(
     category: Category,
     onEditClick: (String) -> Unit = {},
     onDeleteClick: (String) -> Unit = {},
-    isDeleting: Boolean = false
+    isDeleting: Boolean = false,
+    gson: Gson = Gson()
 ) {
 
     Column(
@@ -87,7 +89,7 @@ fun AdminCategoryListItem(
             ) {
 
                 IconButton(
-                    onClick = { onEditClick(category.toJson())},
+                    onClick = { onEditClick(gson.toJson(category))},
                     enabled = !isDeleting
                 ){
                     Image(
