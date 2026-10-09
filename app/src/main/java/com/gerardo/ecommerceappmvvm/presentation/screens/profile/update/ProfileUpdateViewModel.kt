@@ -14,6 +14,7 @@ import com.gerardo.ecommerceappmvvm.domain.util.Resource
 import com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.mapper.toUser
 import com.gerardo.ecommerceappmvvm.presentation.util.ComposeFileProvider
 import com.gerardo.ecommerceappmvvm.presentation.util.ResultingActivityHandler
+import com.google.gson.Gson
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.launch
@@ -25,7 +26,8 @@ class ProfileUpdateViewModel @Inject constructor(
     private val authUseCase: AuthUseCase,
     private val usersUseCase: UsersUseCase,
     private val savedStateHandle: SavedStateHandle,
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val gson: Gson
 ) : ViewModel() {
 
     //region vars
@@ -34,7 +36,7 @@ class ProfileUpdateViewModel @Inject constructor(
 
     //ARGUMENTS
     private val data = savedStateHandle.get<String>("user")
-    private var user = data?.let { User.fromJson(it) } ?: User()
+    private var user = data?.let {gson.fromJson(it, User::class.java) } ?: User()
 
     //Images
     var file: File? = null

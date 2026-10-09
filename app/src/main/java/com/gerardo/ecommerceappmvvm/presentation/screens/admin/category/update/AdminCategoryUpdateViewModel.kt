@@ -16,6 +16,7 @@ import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.category.Admi
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update.mapper.toCategory
 import com.gerardo.ecommerceappmvvm.presentation.util.ComposeFileProvider
 import com.gerardo.ecommerceappmvvm.presentation.util.ResultingActivityHandler
+import com.google.gson.Gson
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.launch
@@ -26,7 +27,8 @@ import javax.inject.Inject
 class AdminCategoryUpdateViewModel @Inject constructor(
     private val categoriesUseCase: CategoriesUseCase,
     private val savedStateHandle: SavedStateHandle,
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val gson: Gson
 ) : ViewModel() {
 
     //region properties
@@ -42,8 +44,7 @@ class AdminCategoryUpdateViewModel @Inject constructor(
 
     //ARGUMENTS
     private val routeData = savedStateHandle.toRoute<AdminCategoryRoute.CategoryUpdate>()
-    val category = Category.fromJson(routeData.category)
-
+    val category = gson.fromJson(routeData.category, Category::class.java)
     //endregion
 
     init {

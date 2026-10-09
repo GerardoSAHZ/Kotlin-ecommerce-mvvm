@@ -23,7 +23,7 @@ class RolesViewModel @Inject constructor(private val authUseCase: AuthUseCase): 
     //region fun
     fun getSessionData() = viewModelScope.launch {
         authUseCase.getSessionData().collect { data ->
-            if (!data.token.isNullOrBlank()){
+            if (!data.accessToken.isNullOrBlank()){
                 authResponse = data
             }
         }

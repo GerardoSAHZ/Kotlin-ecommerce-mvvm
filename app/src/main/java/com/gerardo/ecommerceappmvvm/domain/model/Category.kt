@@ -22,7 +22,7 @@ data class Category(
 
 ) {
 
-    fun toJson(): String = Gson().toJson(Category(
+    /*fun toJson(): String = Gson().toJson(Category(
         id,
         name,
         description,
@@ -32,6 +32,6 @@ data class Category(
 
     companion object{
         fun fromJson(data: String): Category = Gson().fromJson(data, Category::class.java)
-    }
+    }*/
 
 }
