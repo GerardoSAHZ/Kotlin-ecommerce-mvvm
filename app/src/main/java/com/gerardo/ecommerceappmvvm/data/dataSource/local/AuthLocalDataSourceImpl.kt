@@ -31,7 +31,7 @@ class AuthLocalDataSourceImpl @Inject constructor(
         tokenManager.clearTokens()
     }
 
-    override suspend fun getSessionData(): Flow<AuthResponse> {
+    override fun getSessionData(): Flow<AuthResponse> {
         return combine(
             authDataStore.getData(),
             tokenManager.getAccessTokenFlow(),

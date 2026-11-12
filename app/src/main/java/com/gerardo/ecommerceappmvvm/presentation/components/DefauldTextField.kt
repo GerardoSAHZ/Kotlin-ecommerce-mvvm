@@ -27,8 +27,17 @@ fun DefaultTextField(
     keyboardType: KeyboardType = KeyboardType.Text,
     hideText: Boolean = false,
     imeAction: ImeAction = ImeAction.Default,
-    keyboardActions: KeyboardActions = KeyboardActions.Default
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    errorText: String? = null
 ){
+
+    val isError = !errorText.isNullOrBlank()
+
+    val iconTint = if (isError) {
+        MaterialTheme.colorScheme.error
+    } else {
+        MaterialTheme.colorScheme.primary
+    }
 
     OutlinedTextField(
         value = value,
@@ -43,7 +52,7 @@ fun DefaultTextField(
             Icon(
                 imageVector = icon,
                 contentDescription = "",
-                tint = MaterialTheme.colorScheme.primary
+                tint = iconTint
             )
         },
         keyboardOptions = KeyboardOptions(
@@ -52,7 +61,16 @@ fun DefaultTextField(
         ),
         keyboardActions = keyboardActions,
         visualTransformation = if(hideText) PasswordVisualTransformation() else VisualTransformation.None,
-        singleLine = true
+        singleLine = true,
+        isError = errorText != null,
+        supportingText = {
+            errorText?.let {
+                Text(
+                    text = it,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
+        }
     )
 }
 

@@ -10,5 +10,5 @@ interface AuthLocalDataSource {
     suspend fun saveSession(authResponse: AuthResponse)
     suspend fun updateSession(user: User)
     suspend fun logout()
-    suspend fun getSessionData(): Flow<AuthResponse>
+    fun getSessionData(): Flow<AuthResponse>
 }
