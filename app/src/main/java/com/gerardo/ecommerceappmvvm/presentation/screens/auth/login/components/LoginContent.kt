@@ -45,16 +45,16 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
-import androidx.navigation.compose.rememberNavController
+import com.gerardo.ecommerceappmvvm.presentation.components.ProgressBar
 import com.gerardo.ecommerceappmvvm.presentation.components.doneFocusActions
 import com.gerardo.ecommerceappmvvm.presentation.components.nextFocusActions
-import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginState
+import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginUiState
 
 //vm: LoginViewModel = hiltViewModel(), solicita un vm y hilt es el encargado de intancialo
 @Composable
 fun LoginContent(
     paddingValues: PaddingValues,
-    state: LoginState,                   // Recibe el estado puro
+    state: LoginUiState,                   // Recibe el estado puro
     onEmailChange: (String) -> Unit,     // Evento: cambio de email
     onPasswordChange: (String) -> Unit,  // Evento: cambio de password
     onLoginClick: () -> Unit,            // Evento: clic en login
@@ -133,7 +133,8 @@ fun LoginContent(
                         icon = Icons.Default.Email,
                         keyboardType = KeyboardType.Email,
                         imeAction = ImeAction.Next,
-                        keyboardActions = nextFocusActions(focusManager)
+                        keyboardActions = nextFocusActions(focusManager),
+                        errorText = state.emailErrorResId?.let{stringResource(id = it)}
                     )
                     DefaultTextField(
                         value = state.password,
@@ -144,18 +145,27 @@ fun LoginContent(
                         keyboardType = KeyboardType.Password,
                         hideText = true,
                         imeAction = ImeAction.Done,
-                        keyboardActions = doneFocusActions(focusManager) { onLoginClick() }
-
+                        keyboardActions = doneFocusActions(focusManager) { onLoginClick() },
+                        errorText = state.passwordErrorResId?.let{stringResource(id = it)}
                     )
                     Spacer(modifier = Modifier.height(Dimens.spacingMd))
-                    DefaultButton(
-                        onClick =  onLoginClick, //Si no usas { }, el código se ejecutaría en ese mismo instante, lo cual sería incorrecto. y tambien porque es un bloque de codigo a ejecutar
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(Dimens.buttonHeight),
-                        text = stringResource(R.string.str_login),
-                        color = MaterialTheme.colorScheme.secondary
-                    )
+
+                    if (state.isLoading){
+                        ProgressBar(
+                            color = MaterialTheme.colorScheme.secondary,
+                            trackColor = MaterialTheme.colorScheme.secondaryContainer
+                        )
+                    }else{
+                        DefaultButton(
+                            onClick =  onLoginClick, //Si no usas { }, el código se ejecutaría en ese mismo instante, lo cual sería incorrecto. y tambien porque es un bloque de codigo a ejecutar
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(Dimens.buttonHeight),
+                            text = stringResource(R.string.str_login),
+                            color = MaterialTheme.colorScheme.secondary
+                        )
+                    }
+
                     Spacer(modifier = Modifier.height(Dimens.spacingMd))
                     Row(
                         modifier = Modifier
@@ -182,11 +192,12 @@ fun LoginContent(
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun LoginContentPreview() {
-    val navController = rememberNavController()
     KotlinEcommerceMVVMTheme {
         LoginContent(
             paddingValues = PaddingValues(Dimens.spacingMd),
-            state = LoginState(),
+            state = LoginUiState(
+                emailErrorResId = R.string.str_email_error
+            ),
             onEmailChange = {},
             onPasswordChange = {},
             onLoginClick = {},

@@ -1,35 +1,43 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.auth.login
 
-import android.content.Context
-import android.util.Log
 import android.util.Patterns
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.domain.model.AuthResponse
 import com.gerardo.ecommerceappmvvm.domain.util.Resource
 import com.gerardo.ecommerceappmvvm.domain.useCase.auth.AuthUseCase
+import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginEvent.*
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel  //habilita la inyeccion en el vm “Hilt, este es un ViewModel, tú debes crearlo y gestionarlo.”
-class LoginViewModel @Inject constructor(private val authUseCase: AuthUseCase, @ApplicationContext private val context: Context): ViewModel() {    //@Inject constructor() “Hilt, así es como se construye esta clase y como resolver sus dependencias.”
+class LoginViewModel @Inject constructor(
+    private val authUseCase: AuthUseCase
+): ViewModel() {    //@Inject constructor() “Hilt, así es como se construye esta clase y como resolver sus dependencias.”
 
     //region var
-    var state by mutableStateOf(LoginState())  //encapsular y exponer de forma segura el estado de la UI, haciendo que Compose se recomonga automáticamente
-        private set
+    // --- StateFlow para el estado visual de la UI ---
+    private val _uiState = MutableStateFlow(LoginUiState())
+    val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
 
-    var errorMessage by mutableStateOf("")
-        //private set
-
-    //login response
-    var loginResponse by mutableStateOf<Resource<AuthResponse>?>(null) // by nos ahorra usar .value
-        private set
+    // --- SharedFlow para eventos únicos (navegación, efectos secundarios) ---
+    private val _eventFlow = MutableSharedFlow<LoginEvent>(
+        replay = 0, // No se puede volver a reproducir el evento
+        extraBufferCapacity = 1, // Buffer de eventos de un solo elemento
+        onBufferOverflow = BufferOverflow.DROP_OLDEST // Si hay más eventos, se descarta el más antiguo y se agrega el nuevo
+    )
+    val eventFlow: SharedFlow<LoginEvent> = _eventFlow.asSharedFlow()
     //endregion
 
     init {
@@ -37,52 +45,92 @@ class LoginViewModel @Inject constructor(private val authUseCase: AuthUseCase, @
     }
     //region fun
 
-    fun saveSession(authResponse: AuthResponse) = viewModelScope.launch {
-            authUseCase.saveSession(authResponse)
+    private suspend fun saveSession(authResponse: AuthResponse) {
+        authUseCase.saveSession(authResponse)
     }
 
-    fun getSessionData() = viewModelScope.launch {
-        authUseCase.getSessionData().collect { data ->
-            if (!data.accessToken.isNullOrBlank()){
+    private fun getSessionData() = viewModelScope.launch {
+        try {
+            val sessionData = authUseCase.getSessionData().firstOrNull()
+            if (sessionData != null && !sessionData.accessToken.isNullOrBlank()) {
                 //Log.d("LoginViewModel", "SessionData: ${data.toJson()}")
-                loginResponse = Resource.Success(data)
+                handleLoginSuccess(sessionData, persistSession = false)
+            }
+        } catch (_: Exception) {
+            // Si falla la lectura de sesión local, se permite continuar con login manual.
+        }
+    }
+
+    fun login() {
+
+        if (_uiState.value.isLoading) return
+
+        if (!validateForm()) return
+
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true) }
+
+            try {
+                val currentState = _uiState.value
+                val result = authUseCase.login(currentState.email, currentState.password) //Recibimos el resultado
+
+                when (result) {
+                    is Resource.Success -> handleLoginSuccess(result.data)
+                    is Resource.Failure -> {
+                        val message = result.message
+                        if (message.isBlank()) {
+                            _eventFlow.emit(ShowErrorRes(R.string.str_error_response))
+                        } else {
+                            _eventFlow.emit(ShowError(message))
+                        }
+                    }
+                    Resource.Loading -> {}
+                }
+            } catch (_: Exception) {
+                _eventFlow.emit(ShowErrorRes(R.string.str_unknown_error))
+            } finally {
+                _uiState.update { it.copy(isLoading = false) }
             }
         }
     }
-
-    fun login() = viewModelScope.launch {
-        if (isValidateForm()){
-            loginResponse = Resource.Loading
-            val result = authUseCase.login(state.email, state.password) //Recibimos el resultado
-            if (result is Resource.Success){
-                saveSession(result.data)
-            }
-            loginResponse = result //Exitosa / Error
-            Log.d("LoginViewModel", "Response: $loginResponse")
+    //region Inputs
+    fun onEmailInput(email: String) {
+        _uiState.update {
+            it.copy(email = email, emailErrorResId = null) // Limpiamos el error al escribir
         }
     }
-    fun onEmailInput(email: String){
-        state = state.copy(email = email)
-    }
 
-    fun onPasswordInput(password: String){
-        state = state.copy(password = password)
-    }
-
-
-    fun isValidateForm(): Boolean {
-
-        if(!Patterns.EMAIL_ADDRESS.matcher(state.email).matches()) {
-            errorMessage = context.getString(R.string.str_email_error)
-            return false
+    fun onPasswordInput(password: String) {
+        _uiState.update {
+            it.copy(password = password,passwordErrorResId = null ) // Limpiamos el error al escribir
         }
-
-        else if (state.password.length < 6) {
-                errorMessage = context.getString(R.string.str_password_error)
-                return false
-        }
-        return true
     }
-
     //endregion
+
+
+    private fun validateForm(): Boolean {
+        val state = _uiState.value
+        val isEmailValid = Patterns.EMAIL_ADDRESS.matcher(state.email).matches()
+        val isPasswordValid = state.password.length >= 6
+
+        _uiState.update { currentState ->
+            currentState.copy(
+                emailErrorResId = if (isEmailValid) null else R.string.str_email_error,
+                passwordErrorResId = if (isPasswordValid) null else R.string.str_password_error
+            )
+        }
+        return isEmailValid && isPasswordValid
+    }
+    //endregion
+
+    private suspend fun handleLoginSuccess(data: AuthResponse, persistSession: Boolean = true) {
+        // Guardamos la sesión localmente antes de navegar
+        if (persistSession) {
+            saveSession(data)
+        }
+        // Evaluamos la regla de negocio de los roles
+        val rolesCount = data.user?.roles?.size ?: 0
+        val targetEvent = if (rolesCount > 1) NavigateToRolesSelection else NavigateToSingleRole
+        _eventFlow.emit(targetEvent)
+    }
 }
