@@ -5,9 +5,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.domain.model.AuthResponse
-import com.gerardo.ecommerceappmvvm.domain.util.Resource
 import com.gerardo.ecommerceappmvvm.domain.useCase.auth.AuthUseCase
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginEvent.*
+import com.gerardo.ecommerceappmvvm.presentation.util.handle
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -74,18 +74,12 @@ class LoginViewModel @Inject constructor(
                 val currentState = _uiState.value
                 val result = authUseCase.login(currentState.email, currentState.password) //Recibimos el resultado
 
-                when (result) {
-                    is Resource.Success -> handleLoginSuccess(result.data)
-                    is Resource.Failure -> {
-                        val message = result.message
-                        if (message.isBlank()) {
-                            _eventFlow.emit(ShowErrorRes(R.string.str_error_response))
-                        } else {
-                            _eventFlow.emit(ShowError(message))
-                        }
-                    }
-                    Resource.Loading -> {}
-                }
+                result.handle(
+                    blankMessageRes = R.string.str_error_response,
+                    onSuccess = { data -> handleLoginSuccess(data) },
+                    onFailure = { message -> _eventFlow.emit(ShowError(message)) },
+                    onErrorRes = { resId -> _eventFlow.emit(ShowErrorRes(resId)) }
+                )
             } catch (_: Exception) {
                 _eventFlow.emit(ShowErrorRes(R.string.str_unknown_error))
             } finally {

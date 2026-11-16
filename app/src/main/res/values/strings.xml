@@ -31,6 +31,12 @@
     <string name="str_update_category">Actualizar Categoria</string>
     <string name="str_category_deleted">La categoria se ha eliminado correctamente</string>
     <string name="str_unknown_error">Error desconicido\n</string>
-    <string name="str_no_categories">No hay categorías disponibles</string>">
+    <string name="str_no_categories">No hay categorías disponibles</string>
+    <string name="str_name_required">Ingresa el nombre</string>
+    <string name="str_lastname_required">Ingresa el apellido</string>
+    <string name="str_email_required">Ingresa el email</string>
+    <string name="str_phone_error">Ingresa el telefono</string>
+    <string name="str_confirm_password_error">Ingresa el password de confirmacion</string>
+    <string name="str_password_match_error">Las contraseñas no coinciden</string>">
 
 </resources>

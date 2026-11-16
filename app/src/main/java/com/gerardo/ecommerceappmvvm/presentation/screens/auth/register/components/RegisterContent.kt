@@ -46,24 +46,24 @@ import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultButton
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTextField
+import com.gerardo.ecommerceappmvvm.presentation.components.ProgressBar
 import com.gerardo.ecommerceappmvvm.presentation.components.doneFocusActions
 import com.gerardo.ecommerceappmvvm.presentation.components.nextFocusActions
-import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.RegisterState
+import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.RegisterUiState
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
 fun RegisterContent(
     paddingValues: PaddingValues,
-    state: RegisterState,
+    state: RegisterUiState,
     onNameInput: (String) -> Unit,
     onLastnameInput: (String) -> Unit,
     onEmailInput: (String) -> Unit,
     onPhoneInput: (String) -> Unit,
     onPasswordInput: (String) -> Unit,
-    onConfirmpasswordInput: (String) -> Unit,
-    isvalidateForm: () -> Unit,
-    onRegisterClick: () -> Unit,
-){
+    onConfirmPasswordInput: (String) -> Unit,
+    onRegisterClick: () -> Unit
+) {
 
 
     val focusManager = LocalFocusManager.current
@@ -141,7 +141,8 @@ fun RegisterContent(
                         label = stringResource(R.string.str_names),
                         icon = Icons.Default.Person,
                         imeAction = ImeAction.Next,
-                        keyboardActions = nextFocusActions(focusManager)
+                        keyboardActions = nextFocusActions(focusManager),
+                        errorText = state.nameErrorResId?.let { stringResource(id = it) }
                     )
                     DefaultTextField(
                         value = state.lastname,
@@ -150,7 +151,8 @@ fun RegisterContent(
                         label = stringResource(R.string.str_last_names),
                         icon = Icons.Outlined.Person,
                         imeAction = ImeAction.Next,
-                        keyboardActions = nextFocusActions(focusManager)
+                        keyboardActions = nextFocusActions(focusManager),
+                        errorText = state.lastnameErrorResId?.let { stringResource(id = it) }
                     )
                     DefaultTextField(
                         value = state.email,
@@ -160,7 +162,8 @@ fun RegisterContent(
                         icon = Icons.Default.Email,
                         keyboardType = KeyboardType.Email,
                         imeAction = ImeAction.Next,
-                        keyboardActions = nextFocusActions(focusManager)
+                        keyboardActions = nextFocusActions(focusManager),
+                        errorText = state.emailErrorResId?.let { stringResource(id = it) }
                     )
                     DefaultTextField(
                         value = state.phone,
@@ -170,7 +173,8 @@ fun RegisterContent(
                         icon = Icons.Default.Phone,
                         keyboardType = KeyboardType.Phone,
                         imeAction = ImeAction.Next,
-                        keyboardActions = nextFocusActions(focusManager)
+                        keyboardActions = nextFocusActions(focusManager),
+                        errorText = state.phoneErrorResId?.let { stringResource(id = it) }
                     )
                     DefaultTextField(
                         value = state.password,
@@ -181,27 +185,34 @@ fun RegisterContent(
                         keyboardType = KeyboardType.Password,
                         hideText = true,
                         imeAction = ImeAction.Next,
-                        keyboardActions = nextFocusActions(focusManager)
+                        keyboardActions = nextFocusActions(focusManager),
+                        errorText = state.passwordErrorResId?.let { stringResource(id = it) }
                     )
                     DefaultTextField(
                         value = state.confirmPassword,
-                        onValueChange = onConfirmpasswordInput,
+                        onValueChange = onConfirmPasswordInput,
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_confirm_password),
                         icon = Icons.Outlined.Lock,
                         keyboardType = KeyboardType.Password,
                         hideText = true,
                         imeAction = ImeAction.Done,
-                        keyboardActions = doneFocusActions(focusManager){ isvalidateForm()}
+                        keyboardActions = doneFocusActions(focusManager) { onRegisterClick() },
+                        errorText = state.confirmPasswordErrorResId?.let { stringResource(id = it) }
                     )
                     Spacer(modifier = Modifier.height(Dimens.spacingMd))
-                    DefaultButton(
-                        onClick = onRegisterClick,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(Dimens.buttonHeight),
-                        text = stringResource(R.string.str_confirm),
-                    )
+
+                    if (state.isLoading) {
+                        ProgressBar()
+                    } else{
+                        DefaultButton(
+                            onClick = onRegisterClick,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(Dimens.buttonHeight),
+                            text = stringResource(R.string.str_confirm),
+                        )
+                    }
                 }
             }
         }
@@ -216,14 +227,13 @@ fun RegisterContentPreview() {
     KotlinEcommerceMVVMTheme {
         RegisterContent(
             paddingValues = PaddingValues(Dimens.spacingMd),
-            state = RegisterState(),
+            state = RegisterUiState(),
             onNameInput = {},
             onLastnameInput = {},
             onEmailInput = {},
             onPhoneInput = {},
             onPasswordInput = {},
-            onConfirmpasswordInput = {},
-            isvalidateForm = {},
+            onConfirmPasswordInput = {},
             onRegisterClick = {}
         )
     }
