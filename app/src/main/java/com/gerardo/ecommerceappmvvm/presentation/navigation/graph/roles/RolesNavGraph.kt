@@ -10,18 +10,25 @@ import com.gerardo.ecommerceappmvvm.presentation.screens.admin.home.AdminHomeScr
 import com.gerardo.ecommerceappmvvm.presentation.screens.client.home.ClientHomeScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.roles.RolesScreen
 
-fun NavGraphBuilder.RolesNavGraph( navController: NavHostController){
+fun NavGraphBuilder.rolesNavGraph(navController: NavHostController) {
 
     navigation<AppGraph.Roles>(
         startDestination = RolesRoute.Roles
-    ){
+    ) {
         composable<RolesRoute.Roles> {
             RolesScreen(
-                onRoleClick = { rol ->
-                    navController.navigate(route = rol.route) {
+                onNavigateToRole = { destination ->
+                    navController.navigate(route = destination) {
                         popUpTo(route = AppGraph.Roles) {
                             inclusive = true
                         }
+                        launchSingleTop = true
+                    }
+                },
+                onNavigateToAuth = {
+                    navController.navigate(route = AppGraph.Auth) {
+                        popUpTo(route = AppGraph.Roles) { inclusive = true }
+                        launchSingleTop = true
                     }
                 }
             )

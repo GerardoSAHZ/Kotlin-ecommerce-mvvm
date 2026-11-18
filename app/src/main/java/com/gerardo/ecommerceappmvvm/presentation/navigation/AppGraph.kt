@@ -13,11 +13,11 @@ sealed interface AppGraph {
     data object Roles : AppGraph
 
     @Serializable
-    @SerialName("client_graph")
+    @SerialName(AppRoutes.CLIENT)
     data object Client : AppGraph
 
     @Serializable
-    @SerialName("admin_graph")
+    @SerialName(AppRoutes.ADMIN)
     data object Admin : AppGraph
 
     @Serializable

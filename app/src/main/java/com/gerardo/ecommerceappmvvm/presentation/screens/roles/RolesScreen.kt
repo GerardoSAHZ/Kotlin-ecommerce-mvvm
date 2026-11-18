@@ -1,27 +1,83 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.roles
 
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.gerardo.ecommerceappmvvm.domain.model.Rol
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
+import com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph
 import com.gerardo.ecommerceappmvvm.presentation.screens.roles.components.RolesContent
+import com.gerardo.ecommerceappmvvm.presentation.util.ObserveAsEvents
+import kotlinx.coroutines.launch
 
 @Composable
 fun RolesScreen(
-    vm: RolesViewModel = hiltViewModel(),
-    onRoleClick: (Rol) -> Unit
+    onNavigateToRole: (AppGraph) -> Unit,
+    onNavigateToAuth: () -> Unit,
+    vm: RolesViewModel = hiltViewModel()
 ) {
 
-    val dataUser = vm.authResponse.user
+    val state by vm.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    var showSessionDialog by remember { mutableStateOf(false) }
+
+    ObserveAsEvents(flow = vm.eventFlow) { event ->
+        when (event) {
+            is RolesEvent.NavigateToRole -> onNavigateToRole(event.destination)
+            is RolesEvent.SessionUnavailable -> showSessionDialog = true
+            is RolesEvent.ShowErrorRes -> scope.launch {
+                snackbarHostState.showSnackbar(context.getString(event.messageResId))
+            }
+        }
+    }
+
+    if (showSessionDialog) {
+        AlertDialog(
+            // La sesión es obligatoria: no se puede cerrar sin salir hacia el login.
+            onDismissRequest = {},
+            properties = DialogProperties(
+                dismissOnBackPress = false,
+                dismissOnClickOutside = false
+            ),
+            title = { Text(stringResource(R.string.str_session_error_title)) },
+            text = { Text(stringResource(R.string.str_session_error)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showSessionDialog = false
+                        onNavigateToAuth()
+                    }
+                ) {
+                    Text(stringResource(R.string.str_accept))
+                }
+            }
+        )
+    }
 
     Scaffold(
-        topBar = { DefaultTopBar("Selecciona un rol") }
-    ){ paddingValues ->
+        topBar = { DefaultTopBar(stringResource(R.string.str_select_role_title)) },
+        snackbarHost = { SnackbarHost(snackbarHostState) }
+    ) { paddingValues ->
         RolesContent(
             paddingValues = paddingValues,
-            data = dataUser,
-            onRoleClick = onRoleClick
+            state = state,
+            onRoleClick = vm::onRoleClick
         )
     }
 }

@@ -50,4 +50,9 @@ object Dimens {
     val IconSizeMd = 24.dp
     val IconSizeSm = 20.dp
     val IconSizeXs = 16.dp
+
+    // Role selection cards
+    val roleImageSize = 150.dp
+    val roleTopSpacing = 20.dp
+    val roleCaptionSpacing = 10.dp
 }
