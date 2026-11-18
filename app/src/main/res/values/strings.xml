@@ -17,8 +17,8 @@
     <string name="str_confirm">Confirmar</string>
     <string name="str_enter_inf">"Ingresa esta informacion"</string>
     <string name="str_error_response">Hubo un error desconocido</string>
-    <string name="str_user_name">Nombre de usuario</string>">
-    <string name="str_update_profile">Actualizar información</string>">
+    <string name="str_user_name">Nombre de usuario</string>
+    <string name="str_update_profile">Actualizar información</string>
     <string name="str_select_option">Selecciona una opción</string>
     <string name="str_gallery">Galería</string>
     <string name="str_camera">Cámara</string>
@@ -27,7 +27,7 @@
     <string name="str_category_name">Nombre de la Categoria</string>
     <string name="str_description">Descripcion</string>
     <string name="str_category">Categoria</string>
-    <string name="str_new_category">Nueva Categoria</string>">
+    <string name="str_new_category">Nueva Categoria</string>
     <string name="str_update_category">Actualizar Categoria</string>
     <string name="str_category_deleted">La categoria se ha eliminado correctamente</string>
     <string name="str_unknown_error">Error desconicido\n</string>
@@ -37,6 +37,13 @@
     <string name="str_email_required">Ingresa el email</string>
     <string name="str_phone_error">Ingresa el telefono</string>
     <string name="str_confirm_password_error">Ingresa el password de confirmacion</string>
-    <string name="str_password_match_error">Las contraseñas no coinciden</string>">
-
+    <string name="str_password_match_error">Las contraseñas no coinciden</string>
+    <string name="str_no_roles">No hay roles disponibles</string>
+    <string name="str_session_error">No se pudo cargar la sesión</string>
+    <string name="str_unknown_role">No se pudo identificar el destino del rol</string>
+    <string name="str_role_image">Imagen del rol %1$s</string>
+    <string name="str_select_role">Seleccionar rol %1$s</string>
+    <string name="str_select_role_title">Selecciona un rol</string>
+    <string name="str_session_error_title">Sesión no disponible</string>
+    <string name="str_accept">Aceptar</string>
 </resources>
