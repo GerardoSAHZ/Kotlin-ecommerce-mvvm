@@ -12,11 +12,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.domain.model.Rol
 import com.gerardo.ecommerceappmvvm.presentation.components.ProgressBar
+import com.gerardo.ecommerceappmvvm.presentation.screens.roles.RolesTestTags
 import com.gerardo.ecommerceappmvvm.presentation.screens.roles.RolesUiState
 import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
@@ -33,10 +35,14 @@ fun RolesContent(
             .fillMaxSize()
     ) {
         when {
-            state.isLoading -> ProgressBar()
+            state.isLoading -> ProgressBar(
+                modifier = Modifier.testTag(RolesTestTags.LOADING)
+            )
 
             state.roles.isEmpty() -> Column(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .testTag(RolesTestTags.EMPTY),
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -93,7 +99,7 @@ fun RolesContentEmptyPreview() {
     KotlinEcommerceMVVMTheme {
         RolesContent(
             paddingValues = PaddingValues(Dimens.spacingMd),
-            state = RolesUiState(roles = emptyList(), isLoading = false),
+            state = RolesUiState(roles = emptyList(), isLoading = true),
             onRoleClick = {}
         )
     }

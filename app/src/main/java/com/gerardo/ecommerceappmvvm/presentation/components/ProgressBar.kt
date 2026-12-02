@@ -15,11 +15,12 @@ import androidx.compose.ui.unit.dp
 fun ProgressBar(
     color: Color = MaterialTheme.colorScheme.primary,       // Color de la barra giratoria
     trackColor: Color = MaterialTheme.colorScheme.surfaceVariant, // Color del riel/fondo
-    strokeWidth: Dp = 4.dp
+    strokeWidth: Dp = 4.dp,
+    modifier: Modifier = Modifier
 ){
 
     Box(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
         CircularProgressIndicator(
