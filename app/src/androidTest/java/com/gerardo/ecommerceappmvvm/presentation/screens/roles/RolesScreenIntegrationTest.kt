@@ -2,6 +2,7 @@ package com.gerardo.ecommerceappmvvm.presentation.screens.roles
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -182,6 +183,37 @@ class RolesScreenIntegrationTest {
         assertTrue(navigatedToAuth)
     }
 
+    @Test
+    fun givenSessionDialogShownWhenStateIsRestoredThenDialogRemainsAndAcceptNavigates() {
+        runBlocking { fakeAuthRepository.logout() }
+        var navigatedToAuth = false
+        val restorationTester = StateRestorationTester(composeRule)
+
+        restorationTester.setContent {
+            KotlinEcommerceMVVMTheme {
+                RolesScreen(
+                    onNavigateToRole = {},
+                    onNavigateToAuth = { navigatedToAuth = true }
+                )
+            }
+        }
+
+        releaseSessionAndWait()
+        composeRule.onNodeWithText(string(R.string.str_session_error_title)).assertIsDisplayed()
+        assertFalse(navigatedToAuth)
+
+        // El evento SessionUnavailable no se reemite: el diálogo debe sobrevivir al guardado.
+        restorationTester.emulateSavedInstanceStateRestore()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText(string(R.string.str_session_error_title)).assertIsDisplayed()
+        assertFalse(navigatedToAuth)
+
+        composeRule.onNodeWithText(string(R.string.str_accept)).performClick()
+        composeRule.waitForIdle()
+
+        assertTrue(navigatedToAuth)
+    }
 
     private fun setRolesScreen(
         onNavigateToRole: (AppGraph) -> Unit = {},
