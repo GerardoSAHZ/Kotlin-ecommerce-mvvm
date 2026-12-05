@@ -99,7 +99,7 @@ fun RolesContentEmptyPreview() {
     KotlinEcommerceMVVMTheme {
         RolesContent(
             paddingValues = PaddingValues(Dimens.spacingMd),
-            state = RolesUiState(roles = emptyList(), isLoading = true),
+            state = RolesUiState(roles = emptyList(), isLoading = false),
             onRoleClick = {}
         )
     }
