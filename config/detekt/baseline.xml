@@ -1,0 +1,333 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:RegisterViewModel.kt$RegisterViewModel$private fun validateForm(): Boolean</ID>
+    <ID>EmptyClassBlock:EcommerceAppMVVM.kt$EcommerceAppMVVM${ }</ID>
+    <ID>FunctionNaming:AdminBottomBar.kt$@Composable fun AdminBottomBar( currentDestination: NavDestination?, onItemClick: (AdminNavItem) -&gt; Unit )</ID>
+    <ID>FunctionNaming:AdminBottomBarItem.kt$@Composable fun RowScope.AdminBottomBarItem( //No permitas que se use en una columna (Column) o suelta por ahí". (RowScope) screen: AdminNavItem, currentDestination: NavDestination?, onBarItemClick: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:AdminCategoryCreateContent.kt$@Composable fun AdminCategoryCreateContent( paddingValues: PaddingValues, state: AdminCategoryCreateState, onCreateClick: () -&gt; Unit, onNameInput: (String) -&gt; Unit, onDescriptionInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:AdminCategoryCreateContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun AdminCategoryCreateContentPreview()</ID>
+    <ID>FunctionNaming:AdminCategoryCreateScreen.kt$@Composable fun AdminCategoryCreateScreen( onBackClick: () -&gt; Unit, vm: AdminCategoryCreateViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:AdminCategoryListContent.kt$@Composable fun AdminCategoryListContent( categories: List&lt;Category&gt;, paddingValues: PaddingValues, onEditClick: (String) -&gt; Unit, isDeleting: Boolean, onDeleteClick: (String) -&gt; Unit )</ID>
+    <ID>FunctionNaming:AdminCategoryListItem.kt$@Composable fun AdminCategoryListItem( category: Category, onEditClick: (String) -&gt; Unit = {}, onDeleteClick: (String) -&gt; Unit = {}, isDeleting: Boolean = false, gson: Gson = Gson() )</ID>
+    <ID>FunctionNaming:AdminCategoryListItem.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun AdminCategoryListItemPreview()</ID>
+    <ID>FunctionNaming:AdminCategoryListScreen.kt$@Composable fun AdminCategoryListScreen( vm: AdminCategoryListViewModel = hiltViewModel(), onAddCategoryClick: () -&gt; Unit, onEditClick: (String) -&gt; Unit )</ID>
+    <ID>FunctionNaming:AdminCategoryNavGraph.kt$fun NavGraphBuilder.AdminCategoryNavGraph(navController: NavHostController)</ID>
+    <ID>FunctionNaming:AdminCategoryUpdateContent.kt$@Composable fun AdminCategoryUpdateContent( paddingValues: PaddingValues, state: AdminCategoryUpdateState, onUpdateClick: () -&gt; Unit, onNameInput: (String) -&gt; Unit, onDescriptionInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:AdminCategoryUpdateContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun AdminCategoryUpdateContentPreview()</ID>
+    <ID>FunctionNaming:AdminCategoryUpdateScreen.kt$@Composable fun AdminCategoryUpdateScreen( onBackClick: () -&gt; Unit, vm: AdminCategoryUpdateViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:AdminCategoryUpdateScreen.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun AdminCategoryUpdateScreenPreview()</ID>
+    <ID>FunctionNaming:AdminHomeScreen.kt$@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter") @Composable fun AdminHomeScreen(navController: NavHostController = rememberNavController())</ID>
+    <ID>FunctionNaming:AdminNavGraph.kt$@Composable fun AdminNavGraph(navController: NavHostController)</ID>
+    <ID>FunctionNaming:AdminProductListContent.kt$@Composable fun AdminProductListContent(paddingValues: PaddingValues)</ID>
+    <ID>FunctionNaming:AdminProductListScreen.kt$@Composable fun AdminProductListScreen()</ID>
+    <ID>FunctionNaming:ClientBottomBar.kt$@Composable fun ClientBottomBar( currentDestination: NavDestination?, onItemClick: (ClientNavItem) -&gt; Unit )</ID>
+    <ID>FunctionNaming:ClientBottomBarItem.kt$@Composable fun RowScope.ClientBottomBarItem( //No permitas que se use en una columna (Column) o suelta por ahí". (RowScope) screen: ClientNavItem, currentDestination: NavDestination?, onBarItemClick: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:ClientCategoryListContent.kt$@Composable fun ClientCategoryListContent(paddingValues: PaddingValues)</ID>
+    <ID>FunctionNaming:ClientCategoryListScreen.kt$@Composable fun ClientCategoryListScreen()</ID>
+    <ID>FunctionNaming:ClientHomeScreen.kt$@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter") @Composable fun ClientHomeScreen(navController: NavHostController = rememberNavController())</ID>
+    <ID>FunctionNaming:ClientNavGraph.kt$@Composable fun ClientNavGraph(navController: NavHostController)</ID>
+    <ID>FunctionNaming:ClientProductListContent.kt$@Composable fun ClientProductListContent(paddingValues: PaddingValues)</ID>
+    <ID>FunctionNaming:ClientProductListScreen.kt$@Composable fun ClientProductListScreen()</ID>
+    <ID>FunctionNaming:CreateCategory.kt$@Composable fun CreateCategory( categoryResponse: Resource&lt;Category&gt;?, onCreateSuccess: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:DefauldTextField.kt$@Composable fun DefaultTextField( value: String, onValueChange: (value: String) -&gt; Unit, modifier: Modifier, label: String, icon: ImageVector, keyboardType: KeyboardType = KeyboardType.Text, hideText: Boolean = false, imeAction: ImeAction = ImeAction.Default, keyboardActions: KeyboardActions = KeyboardActions.Default, errorText: String? = null )</ID>
+    <ID>FunctionNaming:DefaultButton.kt$@Composable fun DefaultButton( onClick: () -&gt; Unit, modifier: Modifier, text: String, color: Color = MaterialTheme.colorScheme.primary, icon: ImageVector = Icons.Default.ArrowForward, isEnable: Boolean = true )</ID>
+    <ID>FunctionNaming:DefaultText.kt$@Composable fun DefaultText( text: String, modifier: Modifier = Modifier, color: Color = Color.White, fontSize: TextUnit = TextUnit.Unspecified, fontWeight: FontWeight? = null, textAlign: TextAlign? = null, maxLines: Int = Int.MAX_VALUE, overflow: TextOverflow = TextOverflow.Ellipsis, style: TextStyle = MaterialTheme.typography.bodyMedium )</ID>
+    <ID>FunctionNaming:DefaultTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DefaultTopBar( title: String, upAvailable: Boolean = false, navcontroller: NavHostController? = null, //es opcional onBackClick: (() -&gt; Unit)? = null )</ID>
+    <ID>FunctionNaming:DialogCapturePicture.kt$@Composable fun DialogCapturePicture( showDialog: Boolean, onDismiss: () -&gt; Unit, takePhoto: () -&gt; Unit, pickImage: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:DialogCapturePicture.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun DialogCapturePicturePreview()</ID>
+    <ID>FunctionNaming:LoginContent.kt$@Composable fun LoginContent( paddingValues: PaddingValues, state: LoginUiState, // Recibe el estado puro onEmailChange: (String) -&gt; Unit, // Evento: cambio de email onPasswordChange: (String) -&gt; Unit, // Evento: cambio de password onLoginClick: () -&gt; Unit, // Evento: clic en login onNavigateToRegister: () -&gt; Unit // Evento: clic en registrarse )</ID>
+    <ID>FunctionNaming:LoginContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun LoginContentPreview()</ID>
+    <ID>FunctionNaming:LoginScreen.kt$@Composable fun LoginScreen( onNavigateToRegister: () -&gt; Unit, onNavigateToRolesSelection: () -&gt; Unit, onNavigateToSingleRole: () -&gt; Unit, vm: LoginViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:ObserveAsEvents.kt$@Composable fun &lt;T&gt; ObserveAsEvents( flow: Flow&lt;T&gt;, key1: Any? = true, onEvent: (T) -&gt; Unit )</ID>
+    <ID>FunctionNaming:ProfileContent.kt$@Composable fun ProfileContent( paddingValues: PaddingValues, onLogoutClick: () -&gt; Unit, onUpdateProfileClick: () -&gt; Unit, user: User? )</ID>
+    <ID>FunctionNaming:ProfileContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun ProfileContentPreview()</ID>
+    <ID>FunctionNaming:ProfileNavGraph.kt$fun NavGraphBuilder.ProfileNavGraph(navController: NavHostController)</ID>
+    <ID>FunctionNaming:ProfileScreen.kt$@SuppressLint("ContextCastToActivity") @Composable fun ProfileScreen( onUpdateProfileClick: (String) -&gt; Unit, vm: ProfileViewModel = hiltViewModel(), gson: Gson = Gson() )</ID>
+    <ID>FunctionNaming:ProfileUpdateContent.kt$@Composable fun ProfileUpdateContent( paddingValues: PaddingValues, state: ProfileUpdateState, onNameInput: (String) -&gt; Unit, onLastnameInput: (String) -&gt; Unit, onImageInput: (String) -&gt; Unit, onPhoneInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit, onUpdateClick: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:ProfileUpdateContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun ProfileContentPreview()</ID>
+    <ID>FunctionNaming:ProfileUpdateScreen.kt$@SuppressLint("ContextCastToActivity") @Composable fun ProfileUpdateScreen( onBackClick: () -&gt; Unit, vm: ProfileUpdateViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:ProgressBar.kt$@Composable fun ProgressBar( modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.primary, // Color de la barra giratoria trackColor: Color = MaterialTheme.colorScheme.surfaceVariant, // Color del riel/fondo strokeWidth: Dp = 4.dp )</ID>
+    <ID>FunctionNaming:RegisterContent.kt$@Composable fun RegisterContent( paddingValues: PaddingValues, state: RegisterUiState, onNameInput: (String) -&gt; Unit, onLastnameInput: (String) -&gt; Unit, onEmailInput: (String) -&gt; Unit, onPhoneInput: (String) -&gt; Unit, onPasswordInput: (String) -&gt; Unit, onConfirmPasswordInput: (String) -&gt; Unit, onRegisterClick: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:RegisterContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun RegisterContentPreview()</ID>
+    <ID>FunctionNaming:RegisterScreen.kt$@Composable fun RegisterScreen( onBackClick: () -&gt; Unit, onRegisterSuccess: () -&gt; Unit, vm: RegisterViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:ResourceHandler.kt$@Composable fun &lt;T&gt; ResourceHandler( resource: Resource&lt;T&gt;?, onSuccess: (() -&gt; Unit)? = null, successMessage: Int? = null, loadingComponent: @Composable () -&gt; Unit = { ProgressBar() }, errorComponent: @Composable (String) -&gt; Unit = { message -&gt; ShowToast(message) }, successComponent: @Composable (T) -&gt; Unit = { _ -&gt; } //Es el valor por defecto. Asigna una lambda vacía que ignora el parámetro de entrada (_). Esto significa que si no pasas ningún componente al invocar la función, por defecto no dibujará nada. )</ID>
+    <ID>FunctionNaming:RolesContent.kt$@Composable fun RolesContent( paddingValues: PaddingValues, state: RolesUiState, onRoleClick: (Rol) -&gt; Unit )</ID>
+    <ID>FunctionNaming:RolesContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun RolesContentEmptyPreview()</ID>
+    <ID>FunctionNaming:RolesContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun RolesContentLoadingPreview()</ID>
+    <ID>FunctionNaming:RolesContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun RolesContentPreview()</ID>
+    <ID>FunctionNaming:RolesItem.kt$@Composable fun RolesItem(rol: Rol, onClick: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:RolesScreen.kt$@Composable fun RolesScreen( onNavigateToRole: (AppGraph) -&gt; Unit, onNavigateToAuth: () -&gt; Unit, vm: RolesViewModel = hiltViewModel() )</ID>
+    <ID>FunctionNaming:RootNavGraph.kt$@Composable fun RootNavGraph(navController: NavHostController)</ID>
+    <ID>FunctionNaming:ShowToast.kt$@Composable fun ShowToast(@StringRes messageRes: Int)</ID>
+    <ID>FunctionNaming:ShowToast.kt$@Composable fun ShowToast(message: String)</ID>
+    <ID>FunctionNaming:Theme.kt$@Composable fun KotlinEcommerceMVVMTheme( darkTheme: Boolean = isSystemInDarkTheme(), // Dynamic color is available on Android 12+ dynamicColor: Boolean = true, content: @Composable () -&gt; Unit )</ID>
+    <ID>FunctionNaming:UpdateCategory.kt$@Composable fun UpdateCategory( categoryResponse: Resource&lt;Category&gt;?, onUpdateSuccess: () -&gt; Unit )</ID>
+    <ID>FunctionNaming:UpdateUser.kt$@Composable fun UpdateUser(updateResponse: Resource&lt;User&gt;?, onUpdateSuccess: (User) -&gt; Unit )</ID>
+    <ID>LongMethod:AdminCategoryCreateContent.kt$@Composable fun AdminCategoryCreateContent( paddingValues: PaddingValues, state: AdminCategoryCreateState, onCreateClick: () -&gt; Unit, onNameInput: (String) -&gt; Unit, onDescriptionInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit, )</ID>
+    <ID>LongMethod:AdminCategoryListItem.kt$@Composable fun AdminCategoryListItem( category: Category, onEditClick: (String) -&gt; Unit = {}, onDeleteClick: (String) -&gt; Unit = {}, isDeleting: Boolean = false, gson: Gson = Gson() )</ID>
+    <ID>LongMethod:AdminCategoryListScreen.kt$@Composable fun AdminCategoryListScreen( vm: AdminCategoryListViewModel = hiltViewModel(), onAddCategoryClick: () -&gt; Unit, onEditClick: (String) -&gt; Unit )</ID>
+    <ID>LongMethod:AdminCategoryUpdateContent.kt$@Composable fun AdminCategoryUpdateContent( paddingValues: PaddingValues, state: AdminCategoryUpdateState, onUpdateClick: () -&gt; Unit, onNameInput: (String) -&gt; Unit, onDescriptionInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit, )</ID>
+    <ID>LongMethod:LoginContent.kt$@Composable fun LoginContent( paddingValues: PaddingValues, state: LoginUiState, // Recibe el estado puro onEmailChange: (String) -&gt; Unit, // Evento: cambio de email onPasswordChange: (String) -&gt; Unit, // Evento: cambio de password onLoginClick: () -&gt; Unit, // Evento: clic en login onNavigateToRegister: () -&gt; Unit // Evento: clic en registrarse )</ID>
+    <ID>LongMethod:ProfileContent.kt$@Composable fun ProfileContent( paddingValues: PaddingValues, onLogoutClick: () -&gt; Unit, onUpdateProfileClick: () -&gt; Unit, user: User? )</ID>
+    <ID>LongMethod:ProfileUpdateContent.kt$@Composable fun ProfileUpdateContent( paddingValues: PaddingValues, state: ProfileUpdateState, onNameInput: (String) -&gt; Unit, onLastnameInput: (String) -&gt; Unit, onImageInput: (String) -&gt; Unit, onPhoneInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit, onUpdateClick: () -&gt; Unit )</ID>
+    <ID>LongMethod:RegisterContent.kt$@Composable fun RegisterContent( paddingValues: PaddingValues, state: RegisterUiState, onNameInput: (String) -&gt; Unit, onLastnameInput: (String) -&gt; Unit, onEmailInput: (String) -&gt; Unit, onPhoneInput: (String) -&gt; Unit, onPasswordInput: (String) -&gt; Unit, onConfirmPasswordInput: (String) -&gt; Unit, onRegisterClick: () -&gt; Unit )</ID>
+    <ID>LongParameterList:AdminCategoryCreateContent.kt$( paddingValues: PaddingValues, state: AdminCategoryCreateState, onCreateClick: () -&gt; Unit, onNameInput: (String) -&gt; Unit, onDescriptionInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit, )</ID>
+    <ID>LongParameterList:AdminCategoryUpdateContent.kt$( paddingValues: PaddingValues, state: AdminCategoryUpdateState, onUpdateClick: () -&gt; Unit, onNameInput: (String) -&gt; Unit, onDescriptionInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit, )</ID>
+    <ID>LongParameterList:DefauldTextField.kt$( value: String, onValueChange: (value: String) -&gt; Unit, modifier: Modifier, label: String, icon: ImageVector, keyboardType: KeyboardType = KeyboardType.Text, hideText: Boolean = false, imeAction: ImeAction = ImeAction.Default, keyboardActions: KeyboardActions = KeyboardActions.Default, errorText: String? = null )</ID>
+    <ID>LongParameterList:DefaultButton.kt$( onClick: () -&gt; Unit, modifier: Modifier, text: String, color: Color = MaterialTheme.colorScheme.primary, icon: ImageVector = Icons.Default.ArrowForward, isEnable: Boolean = true )</ID>
+    <ID>LongParameterList:DefaultText.kt$( text: String, modifier: Modifier = Modifier, color: Color = Color.White, fontSize: TextUnit = TextUnit.Unspecified, fontWeight: FontWeight? = null, textAlign: TextAlign? = null, maxLines: Int = Int.MAX_VALUE, overflow: TextOverflow = TextOverflow.Ellipsis, style: TextStyle = MaterialTheme.typography.bodyMedium )</ID>
+    <ID>LongParameterList:LoginContent.kt$( paddingValues: PaddingValues, state: LoginUiState, // Recibe el estado puro onEmailChange: (String) -&gt; Unit, // Evento: cambio de email onPasswordChange: (String) -&gt; Unit, // Evento: cambio de password onLoginClick: () -&gt; Unit, // Evento: clic en login onNavigateToRegister: () -&gt; Unit // Evento: clic en registrarse )</ID>
+    <ID>LongParameterList:ProfileUpdateContent.kt$( paddingValues: PaddingValues, state: ProfileUpdateState, onNameInput: (String) -&gt; Unit, onLastnameInput: (String) -&gt; Unit, onImageInput: (String) -&gt; Unit, onPhoneInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit, onUpdateClick: () -&gt; Unit )</ID>
+    <ID>LongParameterList:RegisterContent.kt$( paddingValues: PaddingValues, state: RegisterUiState, onNameInput: (String) -&gt; Unit, onLastnameInput: (String) -&gt; Unit, onEmailInput: (String) -&gt; Unit, onPhoneInput: (String) -&gt; Unit, onPasswordInput: (String) -&gt; Unit, onConfirmPasswordInput: (String) -&gt; Unit, onRegisterClick: () -&gt; Unit )</ID>
+    <ID>LongParameterList:ResourceHandler.kt$( resource: Resource&lt;T&gt;?, onSuccess: (() -&gt; Unit)? = null, successMessage: Int? = null, loadingComponent: @Composable () -&gt; Unit = { ProgressBar() }, errorComponent: @Composable (String) -&gt; Unit = { message -&gt; ShowToast(message) }, successComponent: @Composable (T) -&gt; Unit = { _ -&gt; } //Es el valor por defecto. Asigna una lambda vacía que ignora el parámetro de entrada (_). Esto significa que si no pasas ningún componente al invocar la función, por defecto no dibujará nada. )</ID>
+    <ID>MagicNumber:Color.kt$0xFF00344A</ID>
+    <ID>MagicNumber:Color.kt$0xFF003E54</ID>
+    <ID>MagicNumber:Color.kt$0xFF004C6D</ID>
+    <ID>MagicNumber:Color.kt$0xFF009688</ID>
+    <ID>MagicNumber:Color.kt$0xFF014361</ID>
+    <ID>MagicNumber:Color.kt$0xFF01579B</ID>
+    <ID>MagicNumber:Color.kt$0xFF0288D1</ID>
+    <ID>MagicNumber:Color.kt$0xFF03A9F4</ID>
+    <ID>MagicNumber:Color.kt$0xFF121212</ID>
+    <ID>MagicNumber:Color.kt$0xFF1A1C1E</ID>
+    <ID>MagicNumber:Color.kt$0xFF202124</ID>
+    <ID>MagicNumber:Color.kt$0xFF410E0B</ID>
+    <ID>MagicNumber:Color.kt$0xFF424242</ID>
+    <ID>MagicNumber:Color.kt$0xFF44474F</ID>
+    <ID>MagicNumber:Color.kt$0xFF601410</ID>
+    <ID>MagicNumber:Color.kt$0xFF625b71</ID>
+    <ID>MagicNumber:Color.kt$0xFF6650a4</ID>
+    <ID>MagicNumber:Color.kt$0xFF7D5260</ID>
+    <ID>MagicNumber:Color.kt$0xFF8C1D18</ID>
+    <ID>MagicNumber:Color.kt$0xFFB3261E</ID>
+    <ID>MagicNumber:Color.kt$0xFFB3E5FC</ID>
+    <ID>MagicNumber:Color.kt$0xFFC4C7C5</ID>
+    <ID>MagicNumber:Color.kt$0xFFCCC2DC</ID>
+    <ID>MagicNumber:Color.kt$0xFFD0BCFF</ID>
+    <ID>MagicNumber:Color.kt$0xFFD5D5D5</ID>
+    <ID>MagicNumber:Color.kt$0xFFDFE3EB</ID>
+    <ID>MagicNumber:Color.kt$0xFFE1F5FE</ID>
+    <ID>MagicNumber:Color.kt$0xFFE2E2E2</ID>
+    <ID>MagicNumber:Color.kt$0xFFEFB8C8</ID>
+    <ID>MagicNumber:Color.kt$0xFFF2B8B5</ID>
+    <ID>MagicNumber:Color.kt$0xFFF9DEDC</ID>
+    <ID>MagicNumber:Color.kt$0xFFFAFAFA</ID>
+    <ID>MagicNumber:ComposeFileProvider.kt$ComposeFileProvider.Companion$100</ID>
+    <ID>MagicNumber:LoginContent.kt$0.5f</ID>
+    <ID>MagicNumber:LoginViewModel.kt$LoginViewModel$6</ID>
+    <ID>MagicNumber:NetworkModule.kt$NetworkModule$30</ID>
+    <ID>MagicNumber:ProfileContent.kt$0.6f</ID>
+    <ID>MagicNumber:ProfileUpdateContent.kt$0.6f</ID>
+    <ID>MagicNumber:RegisterContent.kt$0.6f</ID>
+    <ID>MagicNumber:RegisterViewModel.kt$RegisterViewModel$6</ID>
+    <ID>MagicNumber:TokenAuthenticator.kt$TokenAuthenticator$3</ID>
+    <ID>MagicNumber:TokenAuthenticator.kt$TokenAuthenticator$400</ID>
+    <ID>MagicNumber:TokenAuthenticator.kt$TokenAuthenticator$403</ID>
+    <ID>MatchingDeclarationName:AdminCategoryScreen.kt$AdminCategoryRoute</ID>
+    <ID>MatchingDeclarationName:AuthScreen.kt$AuthRoute</ID>
+    <ID>MatchingDeclarationName:ProfileScreen.kt$ProfileRoute</ID>
+    <ID>MatchingDeclarationName:RolesScreen.kt$RolesRoute</ID>
+    <ID>MaxLineLength:AdminCategoryCreateViewModel.kt$AdminCategoryCreateViewModel$ComposeFileProvider</ID>
+    <ID>MaxLineLength:AdminCategoryCreateViewModel.kt$AdminCategoryCreateViewModel$ResultingActivityHandler()</ID>
+    <ID>MaxLineLength:AdminCategoryCreateViewModel.kt$AdminCategoryCreateViewModel$image</ID>
+    <ID>MaxLineLength:AdminCategoryCreateViewModel.kt$AdminCategoryCreateViewModel$resultingActivityHandler.getContent("image/*")</ID>
+    <ID>MaxLineLength:AdminCategoryCreateViewModel.kt$AdminCategoryCreateViewModel$resultingActivityHandler.takePicturePreview()</ID>
+    <ID>MaxLineLength:AdminCategoryUpdateViewModel.kt$AdminCategoryUpdateViewModel$ComposeFileProvider</ID>
+    <ID>MaxLineLength:AdminCategoryUpdateViewModel.kt$AdminCategoryUpdateViewModel$image</ID>
+    <ID>MaxLineLength:AdminCategoryUpdateViewModel.kt$AdminCategoryUpdateViewModel$resultingActivityHandler.getContent("image/*")</ID>
+    <ID>MaxLineLength:AdminCategoryUpdateViewModel.kt$AdminCategoryUpdateViewModel$resultingActivityHandler.takePicturePreview()</ID>
+    <ID>MaxLineLength:AdminCategoryUpdateViewModel.kt$AdminCategoryUpdateViewModel$val resultingActivityHandler = ResultingActivityHandler() //Lanza un Activity externo (como la app de la cámara o la galería) y queda a la espera del resultado que este devuelva.</ID>
+    <ID>MaxLineLength:AdminNavGraph.kt$NavHost</ID>
+    <ID>MaxLineLength:AuthDataStore.kt$AuthDataStore$pref[dataStoreKey] = gson.toJson(authResponse) // lo convierte a json en un string y lo guarda en la preferencia</ID>
+    <ID>MaxLineLength:AuthDataStore.kt$AuthDataStore$pref[dataStoreKey] = gson.toJson(updatedAuthResponse) // lo convierte a json en un string y lo guarda en la preferencia</ID>
+    <ID>MaxLineLength:AuthRemoteDataSourceImpl.kt$AuthRemoteDataSourceImpl$class</ID>
+    <ID>MaxLineLength:AuthRepositoryImpl.kt$AuthRepositoryImpl$override suspend fun login(email: String,password: String ): Resource&lt;AuthResponse&gt;</ID>
+    <ID>MaxLineLength:AuthRepositoryImpl.kt$AuthRepositoryImpl$override suspend fun register(user: User): Resource&lt;AuthResponse&gt;</ID>
+    <ID>MaxLineLength:AuthResponse.kt$AuthResponse$/*fun toJson(): String = Gson().toJson(this) //cadena de texto con formato json companion object{ fun fromJson(data: String): AuthResponse = Gson().fromJson(data, AuthResponse::class.java) // conviertea de json a objeto AuthResponse }*/</ID>
+    <ID>MaxLineLength:AuthService.kt$/* @Field se usa para enviar datos al servidor en un formato específico como application/x-www-form-urlencoded). Cuando vas a enviar datos sencillos y sueltos @Body Usalo cuando vas a enviar objetos complejos. */</ID>
+    <ID>MaxLineLength:AuthService.kt$AuthService$@FormUrlEncoded</ID>
+    <ID>MaxLineLength:CategoriesDao.kt$CategoriesDao$@Insert(onConflict = OnConflictStrategy.REPLACE)</ID>
+    <ID>MaxLineLength:CategoriesDao.kt$CategoriesDao$fun</ID>
+    <ID>MaxLineLength:CategoriesLocalDataSourceImpl.kt$CategoriesLocalDataSourceImpl$class</ID>
+    <ID>MaxLineLength:CategoriesRemoteDataSourceImpl.kt$CategoriesRemoteDataSourceImpl$return categoriesService.updateWithImage( file = fileFormData, id = id, name = nameData, description = descriptionData)</ID>
+    <ID>MaxLineLength:CategoriesRepositoryImpl.kt$CategoriesRepositoryImpl$)</ID>
+    <ID>MaxLineLength:CategoriesRepositoryImpl.kt$CategoriesRepositoryImpl$/* localDataSource.getCategories().collect{ categories -&gt; //Inicia la recolección activa del flujo local. Cada vez que Room sufra un cambio o emita los datos existentes, este bloque recibirá la nueva lista de CategoryEntity. categories.run { if (isNotEmpty()){ Log.d("CategoriesRepositoryImpl", "getCategories Data Local: $this") emit(Resource.Success(map { categoryEntity -&gt; categoryEntity.toCategory() })) //emite el valor de la lista de categorias. hacia quien este observando. }else{ ResponseToRequest.send(remoteDataSource.getCategories()).run { when(this){ is Resource.Success -&gt; { Log.d("CategoriesRepositoryImpl", "getCategories Data Remote: $this") localDataSource.insertAll(data.map{ category -&gt; category.toCategoryEntity()}) emit(Resource.Success(data)) } else -&gt; {} } } } } } }.flowOn(Dispatchers.IO)// garantiza que el flujo se ejecute en un subproceso de E/S y evita que se bloquee el hilo principal. override fun getCategories(): Flow&lt;Resource&lt;List&lt;Category&gt;&gt;&gt; = callbackFlow { trySend(ResponseToRequest.send(remoteDataSource.getCategories())) awaitClose { cancel() } }*/</ID>
+    <ID>MaxLineLength:ClientHomeScreen.kt$fun</ID>
+    <ID>MaxLineLength:ClientNavGraph.kt$NavHost</ID>
+    <ID>MaxLineLength:ConvertErrorBody.kt$ConvertErrorBody$errorBody?.source()</ID>
+    <ID>MaxLineLength:ConvertErrorBody.kt$ConvertErrorBody$val moshi = Moshi.Builder().addLast(KotlinJsonAdapterFactory()).build() //Configura Moshi para entender las clases de Kotlin.</ID>
+    <ID>MaxLineLength:ConvertErrorBody.kt$ConvertErrorBody$val moshiAdapter = moshi.adapter(ErrorResponse::class.java) //Le dice a Moshi: "Oye, toma este JSON que viene del servidor y conviértelo en un objeto de tipo ErrorResponse".</ID>
+    <ID>MaxLineLength:DefaultButton.kt$/*onClick = onClick, este es el quivalente pero para cuando solo es una linea y no se tiene que hacer validacion o algo extra*/</ID>
+    <ID>MaxLineLength:EcommerceDB.kt$//Se usa abstract porque tú solo defines la estructura (el contrato) y Room genera todoel código de implementación en tiempo de compilación.</ID>
+    <ID>MaxLineLength:EcommerceDB.kt$EcommerceDB$abstract</ID>
+    <ID>MaxLineLength:EcommerceDB.kt$EcommerceDB$abstract fun categoriesDao(): CategoriesDao</ID>
+    <ID>MaxLineLength:LoginContent.kt$onClick = onLoginClick</ID>
+    <ID>MaxLineLength:LoginViewModel.kt$LoginViewModel$)</ID>
+    <ID>MaxLineLength:LoginViewModel.kt$LoginViewModel$onBufferOverflow = BufferOverflow.DROP_OLDEST</ID>
+    <ID>MaxLineLength:NetworkModule.kt$/* Al usar SingletonComponent::class, le estás diciendo a Hilt: "Todos los objetos que se creen dentro de este módulo van a vivir durante toda la vida de la aplicación (desde que el usuario abre la app hasta que la cierra por completo)." */</ID>
+    <ID>MaxLineLength:NetworkModule.kt$NetworkModule$.</ID>
+    <ID>MaxLineLength:NetworkModule.kt$NetworkModule$@InstallIn(SingletonComponent::class)</ID>
+    <ID>MaxLineLength:NetworkModule.kt$NetworkModule$@Module</ID>
+    <ID>MaxLineLength:NetworkModule.kt$NetworkModule$@Provides</ID>
+    <ID>MaxLineLength:NetworkModule.kt$NetworkModule$@Singleton</ID>
+    <ID>MaxLineLength:ProfileUpdateViewModel.kt$ProfileUpdateViewModel$file</ID>
+    <ID>MaxLineLength:ProfileUpdateViewModel.kt$ProfileUpdateViewModel$state</ID>
+    <ID>MaxLineLength:ProfileUpdateViewModel.kt$ProfileUpdateViewModel$val result = resultingActivityHandler.getContent("image/*") //abre el selector de archivos del sistema filtrando solo por imágenes, Espera hasta que el usuario elija una foto y devuelve un Uri</ID>
+    <ID>MaxLineLength:ProfileUpdateViewModel.kt$ProfileUpdateViewModel$val result = resultingActivityHandler.takePicturePreview() //: Abre la app de la cámara del teléfono y frena la ejecución hasta que el usuario toma la foto</ID>
+    <ID>MaxLineLength:ProfileUpdateViewModel.kt$ProfileUpdateViewModel$val resultingActivityHandler= ResultingActivityHandler() //Lanza un Activity externo (como la app de la cámara o la galería) y queda a la espera del resultado que este devuelva.</ID>
+    <ID>MaxLineLength:RegisterViewModel.kt$RegisterViewModel$return nameValid &amp;&amp; lastnameValid &amp;&amp; emailNotEmpty &amp;&amp; emailFormatValid &amp;&amp; phoneValid &amp;&amp; passwordValid &amp;&amp; confirmNotEmpty &amp;&amp; passwordsMatch</ID>
+    <ID>MaxLineLength:RemoteDataModule.kt$RemoteDataModule$//"Hilt, cuando cualquier otra clase de la app (como un Repositorio) te pida la interfaz AuthRemoteDataSource, tú dale un objeto de tipo AuthRemoteDataSourceImpl".</ID>
+    <ID>MaxLineLength:RemoteDataModule.kt$RemoteDataModule$fun</ID>
+    <ID>MaxLineLength:Resource.kt$/* &lt;out T&gt;: Como vimos antes, este es el genérico "de salida".El out garantiza que este dato solo se va a leer (va a salir de la clase) y permite la flexibilidad de tipos (covarianza). */</ID>
+    <ID>MaxLineLength:Resource.kt$Resource$Failure&lt;out T&gt; : Resource</ID>
+    <ID>MaxLineLength:Resource.kt$Resource$Loading : Resource</ID>
+    <ID>MaxLineLength:Resource.kt$Resource$Success&lt;out T&gt; : Resource</ID>
+    <ID>MaxLineLength:ResourceHandler.kt$successComponent: @Composable (T) -&gt; Unit = { _ -&gt; } //Es el valor por defecto. Asigna una lambda vacía que ignora el parámetro de entrada (_). Esto significa que si no pasas ningún componente al invocar la función, por defecto no dibujará nada.</ID>
+    <ID>MaxLineLength:ResponseToRequest.kt$ResponseToRequest$fun</ID>
+    <ID>MaxLineLength:Rol.kt$Rol$/*fun toJson(): String = Gson().toJson(Rol( id, name, //if (!image.isNullOrBlank()) URLEncoder.encode(image, StandardCharsets.UTF_8.toString()) else "", image, route )) companion object { //fun static Significa que puedes llamar a las funciones dentro de este objeto sin tener que crear una instancia de la clase. Tienes que instanciar Gson() en cada lugar donde lo uses si no se usa el companion. fun fromJson(data: String): Rol = Gson().fromJson(data, Rol::class.java) }*/</ID>
+    <ID>MaxLineLength:RolesViewModelTest.kt$RolesViewModelTest$createViewModel(session?.let(::flowOf) ?: emptyFlow())</ID>
+    <ID>MaxLineLength:RolesViewModelTest.kt$RolesViewModelTest$every { authUseCase.getSessionData } returns getSessionDataUseCase</ID>
+    <ID>MaxLineLength:RolesViewModelTest.kt$RolesViewModelTest$expectNoEvents()</ID>
+    <ID>MaxLineLength:RolesViewModelTest.kt$RolesViewModelTest$fun</ID>
+    <ID>MaxLineLength:RolesViewModelTest.kt$RolesViewModelTest$private</ID>
+    <ID>MaxLineLength:RolesViewModelTest.kt$RolesViewModelTest$private val authUseCase = mockk&lt;AuthUseCase&gt;() //data class AuthUseCase(val getSessionData: GetSessionDataUseCase) en busca del caso de uso getSessionDataUseCase que devuelve un flow de AuthResponse</ID>
+    <ID>MaxLineLength:RolesViewModelTest.kt$RolesViewModelTest$val sessionReady = CompletableDeferred&lt;Unit&gt;() //sessionReady actúa como una "pausa manual" para el flujo simulado</ID>
+    <ID>MaxLineLength:RolesViewModelTest.kt$RolesViewModelTest$val vm = createViewModel(flow { sessionReady.await() }) //emulamos el flujo que devuelve getSessionDataUseCase//sessionReady.await() (como si el repositorio aún no hubiera terminado de responder).queda pausado indefinidamente hasta que tu test desbloquee sessionReady</ID>
+    <ID>MaxLineLength:UpdateCategoryUseCase.kt$UpdateCategoryUseCase$suspend operator fun invoke(id: String, category: Category)</ID>
+    <ID>MaxLineLength:UpdateCategoryWithImageUseCase.kt$UpdateCategoryWithImageUseCase$suspend operator fun invoke(id: String, category: Category, file: File?)</ID>
+    <ID>MaxLineLength:User.kt$User$/*fun toJson(): String = Gson().toJson(User( id, name, lastname, email, phone, password, //if (!image.isNullOrBlank()) URLEncoder.encode(image, StandardCharsets.UTF_8.toString()) else "", image, notificationToken, roles?.map { rol -&gt; Rol.fromJson(rol.toJson()) } )) // regresara un string de la clase User en formato json companion object { //fun static Significa que puedes llamar a las funciones dentro de este objeto sin tener que crear una instancia de la clase. Tienes que instanciar Gson() en cada lugar donde lo uses si no se usa el companion. fun fromJson(data: String): User = Gson().fromJson(data, User::class.java) }*/</ID>
+    <ID>MaxLineLength:UsersRemoteDataSourceImpl.kt$UsersRemoteDataSourceImpl$class</ID>
+    <ID>MemberNameEqualsClassName:ConvertErrorBody.kt$ConvertErrorBody$fun convertErrorBody(errorBody: ResponseBody?): ErrorResponse?</ID>
+    <ID>NewLineAtEndOfFile:AdminBottomBar.kt$com.gerardo.ecommerceappmvvm.presentation.screens.admin.home.components.AdminBottomBar.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminBottomBarItem.kt$com.gerardo.ecommerceappmvvm.presentation.screens.admin.home.components.AdminBottomBarItem.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminCategoryCreateContent.kt$com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.components.AdminCategoryCreateContent.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminCategoryCreateScreen.kt$com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.AdminCategoryCreateScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminCategoryCreateStateMapper.kt$com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.mapper.AdminCategoryCreateStateMapper.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminCategoryCreateViewModel.kt$com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.AdminCategoryCreateViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminCategoryEvent.kt$com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.list.AdminCategoryEvent.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminCategoryListContent.kt$com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.list.components.AdminCategoryListContent.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminCategoryListScreen.kt$com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.list.AdminCategoryListScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminCategoryListViewModel.kt$com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.list.AdminCategoryListViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminCategoryNavGraph.kt$com.gerardo.ecommerceappmvvm.presentation.navigation.graph.category.AdminCategoryNavGraph.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminCategoryScreen.kt$com.gerardo.ecommerceappmvvm.presentation.navigation.screen.category.AdminCategoryScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminCategoryUpdateContent.kt$com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update.components.AdminCategoryUpdateContent.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminCategoryUpdateScreen.kt$com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update.AdminCategoryUpdateScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminCategoryUpdateStateMapper.kt$com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update.mapper.AdminCategoryUpdateStateMapper.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminCategoryUpdateViewModel.kt$com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update.AdminCategoryUpdateViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminHomeScreen.kt$com.gerardo.ecommerceappmvvm.presentation.screens.admin.home.AdminHomeScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminProductListContent.kt$com.gerardo.ecommerceappmvvm.presentation.screens.admin.product.list.components.AdminProductListContent.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminProductListScreen.kt$com.gerardo.ecommerceappmvvm.presentation.screens.admin.product.list.AdminProductListScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:AdminScreen.kt$com.gerardo.ecommerceappmvvm.presentation.navigation.screen.admin.AdminScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:AppGraph.kt$com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph.kt</ID>
+    <ID>NewLineAtEndOfFile:AuthDataStore.kt$com.gerardo.ecommerceappmvvm.data.dataSource.local.datastore.AuthDataStore.kt</ID>
+    <ID>NewLineAtEndOfFile:AuthInterceptor.kt$com.gerardo.ecommerceappmvvm.data.dataSource.remote.AuthInterceptor.kt</ID>
+    <ID>NewLineAtEndOfFile:AuthLocalDataSource.kt$com.gerardo.ecommerceappmvvm.data.dataSource.local.AuthLocalDataSource.kt</ID>
+    <ID>NewLineAtEndOfFile:AuthLocalDataSourceImpl.kt$com.gerardo.ecommerceappmvvm.data.dataSource.local.AuthLocalDataSourceImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:AuthNavGraph.kt$com.gerardo.ecommerceappmvvm.presentation.navigation.graph.auth.AuthNavGraph.kt</ID>
+    <ID>NewLineAtEndOfFile:AuthRemoteDataSource.kt$com.gerardo.ecommerceappmvvm.data.dataSource.remote.AuthRemoteDataSource.kt</ID>
+    <ID>NewLineAtEndOfFile:AuthRemoteDataSourceImpl.kt$com.gerardo.ecommerceappmvvm.data.dataSource.remote.AuthRemoteDataSourceImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:AuthRepository.kt$com.gerardo.ecommerceappmvvm.domain.repository.AuthRepository.kt</ID>
+    <ID>NewLineAtEndOfFile:AuthRepositoryImpl.kt$com.gerardo.ecommerceappmvvm.data.repository.AuthRepositoryImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:AuthScreen.kt$com.gerardo.ecommerceappmvvm.presentation.navigation.screen.auth.AuthScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:AuthService.kt$com.gerardo.ecommerceappmvvm.data.dataSource.remote.service.AuthService.kt</ID>
+    <ID>NewLineAtEndOfFile:CategoriesDao.kt$com.gerardo.ecommerceappmvvm.data.dataSource.local.dao.CategoriesDao.kt</ID>
+    <ID>NewLineAtEndOfFile:CategoriesLocalDataSource.kt$com.gerardo.ecommerceappmvvm.data.dataSource.local.CategoriesLocalDataSource.kt</ID>
+    <ID>NewLineAtEndOfFile:CategoriesLocalDataSourceImpl.kt$com.gerardo.ecommerceappmvvm.data.dataSource.local.CategoriesLocalDataSourceImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:CategoriesRemoteDataSource.kt$com.gerardo.ecommerceappmvvm.data.dataSource.remote.CategoriesRemoteDataSource.kt</ID>
+    <ID>NewLineAtEndOfFile:CategoriesRemoteDataSourceImpl.kt$com.gerardo.ecommerceappmvvm.data.dataSource.remote.CategoriesRemoteDataSourceImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:CategoriesRepositoryImpl.kt$com.gerardo.ecommerceappmvvm.data.repository.CategoriesRepositoryImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:CategoriesService.kt$com.gerardo.ecommerceappmvvm.data.dataSource.remote.service.CategoriesService.kt</ID>
+    <ID>NewLineAtEndOfFile:CategoryMapper.kt$com.gerardo.ecommerceappmvvm.data.mapper.CategoryMapper.kt</ID>
+    <ID>NewLineAtEndOfFile:ClientBottomBar.kt$com.gerardo.ecommerceappmvvm.presentation.screens.client.home.components.ClientBottomBar.kt</ID>
+    <ID>NewLineAtEndOfFile:ClientBottomBarItem.kt$com.gerardo.ecommerceappmvvm.presentation.screens.client.home.components.ClientBottomBarItem.kt</ID>
+    <ID>NewLineAtEndOfFile:ClientCategoryListContent.kt$com.gerardo.ecommerceappmvvm.presentation.screens.client.categoriy.list.components.ClientCategoryListContent.kt</ID>
+    <ID>NewLineAtEndOfFile:ClientCategoryListScreen.kt$com.gerardo.ecommerceappmvvm.presentation.screens.client.categoriy.list.ClientCategoryListScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:ClientHomeScreen.kt$com.gerardo.ecommerceappmvvm.presentation.screens.client.home.ClientHomeScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:ClientProductListContent.kt$com.gerardo.ecommerceappmvvm.presentation.screens.client.product.list.components.ClientProductListContent.kt</ID>
+    <ID>NewLineAtEndOfFile:ClientProductListScreen.kt$com.gerardo.ecommerceappmvvm.presentation.screens.client.product.list.ClientProductListScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:ClientScreen.kt$com.gerardo.ecommerceappmvvm.presentation.navigation.screen.client.ClientScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:Color.kt$com.gerardo.ecommerceappmvvm.ui.theme.Color.kt</ID>
+    <ID>NewLineAtEndOfFile:ComposeFileProvider.kt$com.gerardo.ecommerceappmvvm.presentation.util.ComposeFileProvider.kt</ID>
+    <ID>NewLineAtEndOfFile:Config.kt$com.gerardo.ecommerceappmvvm.core.Config.kt</ID>
+    <ID>NewLineAtEndOfFile:ConvertErrorBody.kt$com.gerardo.ecommerceappmvvm.domain.util.ConvertErrorBody.kt</ID>
+    <ID>NewLineAtEndOfFile:CreateCategoryUseCase.kt$com.gerardo.ecommerceappmvvm.domain.useCase.categories.CreateCategoryUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:DataStoreModule.kt$com.gerardo.ecommerceappmvvm.di.DataStoreModule.kt</ID>
+    <ID>NewLineAtEndOfFile:DatabaseModule.kt$com.gerardo.ecommerceappmvvm.di.DatabaseModule.kt</ID>
+    <ID>NewLineAtEndOfFile:DefaultButton.kt$com.gerardo.ecommerceappmvvm.presentation.components.DefaultButton.kt</ID>
+    <ID>NewLineAtEndOfFile:DefaultTopBar.kt$com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar.kt</ID>
+    <ID>NewLineAtEndOfFile:DeleteCategoryUseCase.kt$com.gerardo.ecommerceappmvvm.domain.useCase.categories.DeleteCategoryUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:Dimens.kt$com.gerardo.ecommerceappmvvm.ui.theme.Dimens.kt</ID>
+    <ID>NewLineAtEndOfFile:EcommerceAppMVVM.kt$com.gerardo.ecommerceappmvvm.EcommerceAppMVVM.kt</ID>
+    <ID>NewLineAtEndOfFile:EcommerceDB.kt$com.gerardo.ecommerceappmvvm.data.dataSource.local.db.EcommerceDB.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt$com.gerardo.ecommerceappmvvm.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:GetSessionDataUseCase.kt$com.gerardo.ecommerceappmvvm.domain.useCase.auth.GetSessionDataUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:LocalDataModule.kt$com.gerardo.ecommerceappmvvm.di.LocalDataModule.kt</ID>
+    <ID>NewLineAtEndOfFile:LoginContent.kt$com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.components.LoginContent.kt</ID>
+    <ID>NewLineAtEndOfFile:LoginEvent.kt$com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginEvent.kt</ID>
+    <ID>NewLineAtEndOfFile:LoginScreen.kt$com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:LoginUseCase.kt$com.gerardo.ecommerceappmvvm.domain.useCase.auth.LoginUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:LoginViewModel.kt$com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:LogoutUseCase.kt$com.gerardo.ecommerceappmvvm.domain.useCase.auth.LogoutUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:MainActivity.kt$com.gerardo.ecommerceappmvvm.presentation.MainActivity.kt</ID>
+    <ID>NewLineAtEndOfFile:NetworkModule.kt$com.gerardo.ecommerceappmvvm.di.NetworkModule.kt</ID>
+    <ID>NewLineAtEndOfFile:ObserveAsEvents.kt$com.gerardo.ecommerceappmvvm.presentation.util.ObserveAsEvents.kt</ID>
+    <ID>NewLineAtEndOfFile:ProfileContent.kt$com.gerardo.ecommerceappmvvm.presentation.screens.profile.info.components.ProfileContent.kt</ID>
+    <ID>NewLineAtEndOfFile:ProfileNavGraph.kt$com.gerardo.ecommerceappmvvm.presentation.navigation.graph.profile.ProfileNavGraph.kt</ID>
+    <ID>NewLineAtEndOfFile:ProfileScreen.kt$com.gerardo.ecommerceappmvvm.presentation.navigation.screen.profile.ProfileScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:ProfileScreen.kt$com.gerardo.ecommerceappmvvm.presentation.screens.profile.info.ProfileScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:ProfileUpdateContent.kt$com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.components.ProfileUpdateContent.kt</ID>
+    <ID>NewLineAtEndOfFile:ProfileUpdateScreen.kt$com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.ProfileUpdateScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:ProfileUpdateViewModel.kt$com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.ProfileUpdateViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:ProfileViewModel.kt$com.gerardo.ecommerceappmvvm.presentation.screens.profile.info.ProfileViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:ProgressBar.kt$com.gerardo.ecommerceappmvvm.presentation.components.ProgressBar.kt</ID>
+    <ID>NewLineAtEndOfFile:RegisterContent.kt$com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.components.RegisterContent.kt</ID>
+    <ID>NewLineAtEndOfFile:RegisterScreen.kt$com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.RegisterScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:RegisterUiStateMapper.kt$com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.mapper.RegisterUiStateMapper.kt</ID>
+    <ID>NewLineAtEndOfFile:RegisterUseCase.kt$com.gerardo.ecommerceappmvvm.domain.useCase.auth.RegisterUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:RegisterViewModel.kt$com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.RegisterViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:RemoteDataModule.kt$com.gerardo.ecommerceappmvvm.di.RemoteDataModule.kt</ID>
+    <ID>NewLineAtEndOfFile:RepositoryModule.kt$com.gerardo.ecommerceappmvvm.di.RepositoryModule.kt</ID>
+    <ID>NewLineAtEndOfFile:Resource.kt$com.gerardo.ecommerceappmvvm.domain.util.Resource.kt</ID>
+    <ID>NewLineAtEndOfFile:ResponseToRequest.kt$com.gerardo.ecommerceappmvvm.domain.util.ResponseToRequest.kt</ID>
+    <ID>NewLineAtEndOfFile:RolesItem.kt$com.gerardo.ecommerceappmvvm.presentation.screens.roles.components.RolesItem.kt</ID>
+    <ID>NewLineAtEndOfFile:RolesNavGraph.kt$com.gerardo.ecommerceappmvvm.presentation.navigation.graph.roles.RolesNavGraph.kt</ID>
+    <ID>NewLineAtEndOfFile:RolesScreen.kt$com.gerardo.ecommerceappmvvm.presentation.navigation.screen.roles.RolesScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:RootNavGraph.kt$com.gerardo.ecommerceappmvvm.presentation.navigation.graph.root.RootNavGraph.kt</ID>
+    <ID>NewLineAtEndOfFile:SaveSessionUseCase.kt$com.gerardo.ecommerceappmvvm.domain.useCase.auth.SaveSessionUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:ShowToast.kt$com.gerardo.ecommerceappmvvm.presentation.components.ShowToast.kt</ID>
+    <ID>NewLineAtEndOfFile:Theme.kt$com.gerardo.ecommerceappmvvm.ui.theme.Theme.kt</ID>
+    <ID>NewLineAtEndOfFile:TokenAuthenticator.kt$com.gerardo.ecommerceappmvvm.data.dataSource.remote.TokenAuthenticator.kt</ID>
+    <ID>NewLineAtEndOfFile:Type.kt$com.gerardo.ecommerceappmvvm.ui.theme.Type.kt</ID>
+    <ID>NewLineAtEndOfFile:UpdateCategoryUseCase.kt$com.gerardo.ecommerceappmvvm.domain.useCase.categories.UpdateCategoryUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:UpdateCategoryWithImageUseCase.kt$com.gerardo.ecommerceappmvvm.domain.useCase.categories.UpdateCategoryWithImageUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:UpdateSessionUseCase.kt$com.gerardo.ecommerceappmvvm.domain.useCase.auth.UpdateSessionUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:UpdateStateMapper.kt$com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.mapper.UpdateStateMapper.kt</ID>
+    <ID>NewLineAtEndOfFile:UpdateUserUseCase.kt$com.gerardo.ecommerceappmvvm.domain.useCase.users.UpdateUserUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:UpdateUserWithImageUseCase.kt$com.gerardo.ecommerceappmvvm.domain.useCase.users.UpdateUserWithImageUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:UseCaseModule.kt$com.gerardo.ecommerceappmvvm.di.UseCaseModule.kt</ID>
+    <ID>NewLineAtEndOfFile:UsersRemoteDataSource.kt$com.gerardo.ecommerceappmvvm.data.dataSource.remote.UsersRemoteDataSource.kt</ID>
+    <ID>NewLineAtEndOfFile:UsersRemoteDataSourceImpl.kt$com.gerardo.ecommerceappmvvm.data.dataSource.remote.UsersRemoteDataSourceImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:UsersRepository.kt$com.gerardo.ecommerceappmvvm.domain.repository.UsersRepository.kt</ID>
+    <ID>NewLineAtEndOfFile:UsersRepositoryImpl.kt$com.gerardo.ecommerceappmvvm.data.repository.UsersRepositoryImpl.kt</ID>
+    <ID>PrintStackTrace:ComposeFileProvider.kt$ComposeFileProvider.Companion$e</ID>
+    <ID>PrintStackTrace:ResponseToRequest.kt$ResponseToRequest$e</ID>
+    <ID>ReturnCount:TokenAuthenticator.kt$TokenAuthenticator$override fun authenticate(route: Route?, response: Response): Request?</ID>
+    <ID>SwallowedException:ResultingActivityHandler.kt$ResultingActivityHandler$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:CategoriesRepositoryImpl.kt$CategoriesRepositoryImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ComposeFileProvider.kt$ComposeFileProvider.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ConvertErrorBody.kt$ConvertErrorBody$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ResponseToRequest.kt$ResponseToRequest$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ResultingActivityHandler.kt$ResultingActivityHandler$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:RolesViewModel.kt$RolesViewModel$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:TokenAuthenticator.kt$TokenAuthenticator$e: Exception</ID>
+    <ID>UnusedParameter:DefaultTopBar.kt$navcontroller: NavHostController? = null</ID>
+    <ID>UnusedParameter:ProfileUpdateContent.kt$onImageInput: (String) -&gt; Unit</ID>
+    <ID>UnusedParameter:Theme.kt$dynamicColor: Boolean = true</ID>
+    <ID>UseRequire:AuthLocalDataSourceImpl.kt$AuthLocalDataSourceImpl$throw IllegalArgumentException("La respuesta del servidor no contiene tokens válidos")</ID>
+    <ID>VariableNaming:TokenAuthenticator.kt$TokenAuthenticator$private val TAG = "TokenAuthenticator"</ID>
+    <ID>WildcardImport:ExampleUnitTest.kt$import org.junit.Assert.*</ID>
+    <ID>WildcardImport:LoginViewModel.kt$import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginEvent.*</ID>
+  </CurrentIssues>
+</SmellBaseline>
