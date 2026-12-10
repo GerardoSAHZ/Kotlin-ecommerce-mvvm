@@ -37,7 +37,6 @@ import javax.inject.Inject
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
 class RolesScreenIntegrationTest {
-
     @get:Rule(order = 0)
     val hiltRule = HiltAndroidRule(this)
 
@@ -70,7 +69,7 @@ class RolesScreenIntegrationTest {
         composeRule.onNodeWithText("CLIENT").assertIsNotDisplayed()
         composeRule.onNodeWithText(string(R.string.str_session_error_title)).assertIsNotDisplayed()
 
-        releaseSessionAndWait()//Sincroniza el test con Compose:
+        releaseSessionAndWait() // Sincroniza el test con Compose:
 
         composeRule.onNodeWithTag(RolesTestTags.LOADING).assertIsNotDisplayed()
         composeRule.onNodeWithText("CLIENT").assertIsDisplayed()
@@ -117,7 +116,7 @@ class RolesScreenIntegrationTest {
             onNavigateToRole = {
                 destination = it
                 navigationCount++
-            }
+            },
         )
         releaseSessionAndWait()
 
@@ -193,7 +192,7 @@ class RolesScreenIntegrationTest {
             KotlinEcommerceMVVMTheme {
                 RolesScreen(
                     onNavigateToRole = {},
-                    onNavigateToAuth = { navigatedToAuth = true }
+                    onNavigateToAuth = { navigatedToAuth = true },
                 )
             }
         }
@@ -217,13 +216,13 @@ class RolesScreenIntegrationTest {
 
     private fun setRolesScreen(
         onNavigateToRole: (AppGraph) -> Unit = {},
-        onNavigateToAuth: () -> Unit = {}
+        onNavigateToAuth: () -> Unit = {},
     ) {
         composeRule.setContent {
             KotlinEcommerceMVVMTheme {
                 RolesScreen(
                     onNavigateToRole = onNavigateToRole,
-                    onNavigateToAuth = onNavigateToAuth
+                    onNavigateToAuth = onNavigateToAuth,
                 )
             }
         }
@@ -237,15 +236,17 @@ class RolesScreenIntegrationTest {
 
     private fun string(resId: Int): String = composeRule.activity.getString(resId)
 
-    private fun sessionWithRoles(roles: List<Rol>) = AuthResponse(
-        accessToken = "Bearer test-access-token",
-        refreshToken = "test-refresh-token",
-        user = User(
-            id = "1",
-            name = "Test User",
-            roles = roles
+    private fun sessionWithRoles(roles: List<Rol>) =
+        AuthResponse(
+            accessToken = "Bearer test-access-token",
+            refreshToken = "test-refresh-token",
+            user =
+                User(
+                    id = "1",
+                    name = "Test User",
+                    roles = roles,
+                ),
         )
-    )
 
     private fun validSession() = sessionWithRoles(listOf(CLIENT_ROLE, ADMIN_ROLE))
 

@@ -1,6 +1,5 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.profile.info.components
 
-
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,18 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
-import com.gerardo.ecommerceappmvvm.R
-import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
-import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.ExitToApp
@@ -33,28 +20,34 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.domain.model.User
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultButton
-
+import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
+import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
-fun ProfileContent(
-    paddingValues: PaddingValues,
-    onLogoutClick: () -> Unit,
-    onUpdateProfileClick: () -> Unit,
-    user: User?
-) {
-
+fun ProfileContent(paddingValues: PaddingValues, onLogoutClick: () -> Unit, onUpdateProfileClick: () -> Unit, user: User?) {
     Box(
-        modifier = Modifier
+        modifier =
+        Modifier
             .fillMaxSize()
     ) {
         Image(
@@ -62,21 +55,26 @@ fun ProfileContent(
             painter = painterResource(id = R.drawable.profile_background),
             contentDescription = "Profile Background",
             contentScale = ContentScale.Crop,
-            colorFilter = ColorFilter.colorMatrix(
+            colorFilter =
+            ColorFilter.colorMatrix(
                 ColorMatrix().apply {
                     setToScale(0.6f, 0.6f, 0.6f, 1f)
                 }
             )
         )
-        Column(modifier = Modifier
-            .fillMaxSize()
-            .padding(paddingValues = paddingValues)) {
-
+        Column(
+            modifier =
+            Modifier
+                .fillMaxSize()
+                .padding(paddingValues = paddingValues)
+        ) {
             IconButton(
-                modifier = Modifier
+                modifier =
+                Modifier
                     .align(Alignment.End)
                     .padding(end = Dimens.spacingMd, top = Dimens.spacingMd),
-                onClick = { onLogoutClick() }) {
+                onClick = { onLogoutClick() }
+            ) {
                 Icon(
                     modifier = Modifier.size(Dimens.IconSizeLg),
                     imageVector = Icons.Default.ExitToApp,
@@ -88,15 +86,17 @@ fun ProfileContent(
                 AsyncImage(
                     model = user.image,
                     contentDescription = "Profile Image",
-                    modifier = Modifier
+                    modifier =
+                    Modifier
                         .size(150.dp)
                         .clip(CircleShape)
                         .align(Alignment.CenterHorizontally),
                     contentScale = ContentScale.Crop
                 )
-            }else{
+            } else {
                 Image(
-                    modifier = Modifier
+                    modifier =
+                    Modifier
                         .size(150.dp)
                         .clip(CircleShape)
                         .align(Alignment.CenterHorizontally),
@@ -108,29 +108,34 @@ fun ProfileContent(
             Spacer(modifier = Modifier.weight(1f))
 
             Card(
-                modifier = Modifier
+                modifier =
+                Modifier
                     .fillMaxWidth()
                     .padding(bottom = 60.dp),
-                shape = RoundedCornerShape(
+                shape =
+                RoundedCornerShape(
                     topEnd = Dimens.cornerXl,
                     topStart = Dimens.cornerXl
                 ),
-                colors = CardDefaults.cardColors(
-                    containerColor = Color.White.copy(alpha = 0.7f) // <-- Aquí va tu color de fondo
+                colors =
+                CardDefaults.cardColors(
+                    // <-- Aquí va tu color de fondo
+                    containerColor = Color.White.copy(alpha = 0.7f)
                 )
             ) {
                 Column(
                     modifier = Modifier.padding(Dimens.spacingLg)
                 ) {
                     Row(
-                        modifier = Modifier
+                        modifier =
+                        Modifier
                             .fillMaxWidth()
                             .padding(top = Dimens.spacingMd),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
                             imageVector = Icons.Default.Person,
-                            contentDescription = stringResource(id = R.string.str_user_name),
+                            contentDescription = stringResource(id = R.string.str_user_name)
                         )
                         Column(
                             modifier = Modifier.padding(horizontal = Dimens.spacingXs)
@@ -144,14 +149,15 @@ fun ProfileContent(
                         }
                     }
                     Row(
-                        modifier = Modifier
+                        modifier =
+                        Modifier
                             .fillMaxWidth()
                             .padding(top = Dimens.spacingMd),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
                             imageVector = Icons.Default.Email,
-                            contentDescription = stringResource(id = R.string.str_email),
+                            contentDescription = stringResource(id = R.string.str_email)
                         )
                         Column(
                             modifier = Modifier.padding(horizontal = Dimens.spacingXs)
@@ -165,14 +171,15 @@ fun ProfileContent(
                         }
                     }
                     Row(
-                        modifier = Modifier
+                        modifier =
+                        Modifier
                             .fillMaxWidth()
                             .padding(top = Dimens.spacingMd),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
                             imageVector = Icons.Default.Phone,
-                            contentDescription = stringResource(id = R.string.str_phone),
+                            contentDescription = stringResource(id = R.string.str_phone)
                         )
                         Column(
                             modifier = Modifier.padding(horizontal = Dimens.spacingXs)
@@ -190,15 +197,13 @@ fun ProfileContent(
                     DefaultButton(
                         modifier = Modifier.fillMaxWidth(),
                         text = stringResource(id = R.string.str_update_profile),
-                        onClick = {onUpdateProfileClick()}
+                        onClick = { onUpdateProfileClick() }
                     )
                 }
             }
         }
     }
-
 }
-
 
 //region Preview
 @Preview(showBackground = true, showSystemUi = true)

@@ -15,15 +15,11 @@ import com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.componen
 
 @SuppressLint("ContextCastToActivity")
 @Composable
-fun ProfileUpdateScreen(
-    onBackClick: () -> Unit,
-    vm: ProfileUpdateViewModel = hiltViewModel()
-) {
+fun ProfileUpdateScreen(onBackClick: () -> Unit, vm: ProfileUpdateViewModel = hiltViewModel()) {
     //region vars
     val stateDialog = remember { mutableStateOf(false) }
     vm.resultingActivityHandler.handle()
     //endregion
-
 
     Scaffold(
         topBar = {
@@ -33,7 +29,6 @@ fun ProfileUpdateScreen(
                 onBackClick = onBackClick
             )
         }
-
     ) { paddingValues ->
         ProfileUpdateContent(
             paddingValues = paddingValues,
@@ -43,20 +38,21 @@ fun ProfileUpdateScreen(
             onImageInput = { vm.onImageInput(it) },
             onPhoneInput = { vm.onPhoneInput(it) },
             onOpenDialog = { stateDialog.value = true },
-            onUpdateClick = { vm.onUpdate()}
+            onUpdateClick = { vm.onUpdate() }
         )
 
-        if (stateDialog.value){
+        if (stateDialog.value) {
             DialogCapturePicture(
                 showDialog = true,
-                onDismiss = {stateDialog.value = false },
+                onDismiss = { stateDialog.value = false },
                 takePhoto = {
                     stateDialog.value = false
                     vm.takePhoto()
-                            },
+                },
                 pickImage = {
                     stateDialog.value = false
-                    vm.pickImage()}
+                    vm.pickImage()
+                }
             )
         }
         UpdateUser(vm.updateResponse, onUpdateSuccess = { updateUser ->

@@ -10,6 +10,6 @@ import androidx.compose.ui.Modifier
 fun ClientProductListContent(paddingValues: PaddingValues) {
     Text(
         modifier = Modifier.padding(paddingValues = paddingValues),
-        text = "Product List Screen")
-
+        text = "Product List Screen"
+    )
 }

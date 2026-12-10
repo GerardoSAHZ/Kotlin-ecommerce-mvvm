@@ -5,7 +5,6 @@ import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 
 class RolRouteMapperTest {
-
     @Test
     fun `given client route then maps to client graph`() {
         assertThat(rol(AppRoutes.CLIENT).toAppGraphOrNull()).isEqualTo(AppGraph.Client)

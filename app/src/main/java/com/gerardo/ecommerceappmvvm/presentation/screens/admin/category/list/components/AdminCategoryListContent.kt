@@ -18,21 +18,22 @@ fun AdminCategoryListContent(
     isDeleting: Boolean,
     onDeleteClick: (String) -> Unit
 ) {
-
     LazyColumn(
-        modifier = Modifier
+        modifier =
+        Modifier
             .padding(paddingValues)
             .fillMaxSize()
             .padding(bottom = 64.dp)
-    ){
+    ) {
         items(
             items = categories
-        ){ category ->
+        ) { category ->
             AdminCategoryListItem(
                 category = category,
                 onEditClick = onEditClick,
                 onDeleteClick = onDeleteClick,
-                isDeleting = isDeleting)
+                isDeleting = isDeleting
+            )
         }
     }
 }

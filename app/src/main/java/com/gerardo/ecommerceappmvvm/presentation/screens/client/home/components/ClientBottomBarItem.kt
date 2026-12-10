@@ -11,23 +11,23 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.client.ClientNavItem
 
 @Composable
-fun RowScope.ClientBottomBarItem( //No permitas que se use en una columna (Column) o suelta por ahí". (RowScope)
+fun RowScope.ClientBottomBarItem( // No permitas que se use en una columna (Column) o suelta por ahí". (RowScope)
     screen: ClientNavItem,
     currentDestination: NavDestination?,
-    onBarItemClick: () -> Unit,
+    onBarItemClick: () -> Unit
 ) {
-
     NavigationBarItem(
-       label = {
-           Text(text = screen.title)
-       },
+        label = {
+            Text(text = screen.title)
+        },
         icon = {
             Icon(
                 imageVector = screen.icon,
                 contentDescription = "Navigation Icon"
             )
         },
-        selected = currentDestination?.hierarchy?.any {
+        selected =
+        currentDestination?.hierarchy?.any {
             it.hasRoute(screen.route::class)
         } == true,
         onClick = {

@@ -18,7 +18,7 @@ import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 fun DefaultTopBar(
     title: String,
     upAvailable: Boolean = false,
-    navcontroller: NavHostController? = null, //es opcional
+    navcontroller: NavHostController? = null, // es opcional
     onBackClick: (() -> Unit)? = null
 ) {
     TopAppBar(
@@ -28,12 +28,13 @@ fun DefaultTopBar(
                 fontSize = Dimens.textLg
             )
         },
-        colors = topAppBarColors(
+        colors =
+        topAppBarColors(
             containerColor = Color.White
         ),
         navigationIcon = {
             if (upAvailable && onBackClick != null) {
-                IconButton(onClick = onBackClick ) {
+                IconButton(onClick = onBackClick) {
                     Icon(
                         imageVector = Icons.Default.ArrowBack,
                         contentDescription = "",
@@ -41,7 +42,6 @@ fun DefaultTopBar(
                     )
                 }
             }
-
         }
     )
 }

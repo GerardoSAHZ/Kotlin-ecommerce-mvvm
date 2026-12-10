@@ -4,8 +4,12 @@ import androidx.annotation.StringRes
 
 sealed class LoginEvent {
     data object NavigateToSingleRole : LoginEvent()
-    data object NavigateToRolesSelection : LoginEvent()
-    data class ShowError(val message: String) : LoginEvent()
-    data class ShowErrorRes(@StringRes val messageResId: Int) : LoginEvent()
 
+    data object NavigateToRolesSelection : LoginEvent()
+
+    data class ShowError(val message: String) : LoginEvent()
+
+    data class ShowErrorRes(
+        @StringRes val messageResId: Int
+    ) : LoginEvent()
 }

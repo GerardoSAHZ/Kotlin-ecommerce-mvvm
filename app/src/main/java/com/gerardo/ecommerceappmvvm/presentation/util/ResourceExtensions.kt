@@ -9,7 +9,6 @@ suspend fun <T> Resource<T>.handle(
     onFailure: suspend (String) -> Unit,
     onErrorRes: suspend (Int) -> Unit
 ) {
-
     when (this) {
         is Resource.Success -> onSuccess(data)
         is Resource.Failure -> {

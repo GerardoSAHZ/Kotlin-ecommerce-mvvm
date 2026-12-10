@@ -13,7 +13,9 @@ fun <T> ResourceHandler(
     successMessage: Int? = null,
     loadingComponent: @Composable () -> Unit = { ProgressBar() },
     errorComponent: @Composable (String) -> Unit = { message -> ShowToast(message) },
-    successComponent: @Composable (T) -> Unit = { _ -> } //Es el valor por defecto. Asigna una lambda vacía que ignora el parámetro de entrada (_). Esto significa que si no pasas ningún componente al invocar la función, por defecto no dibujará nada.
+    // Valor por defecto: lambda vacía que ignora el parámetro (_). Si no pasas
+    // un componente, por defecto no dibuja nada.
+    successComponent: @Composable (T) -> Unit = { _ -> }
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
 
@@ -23,7 +25,7 @@ fun <T> ResourceHandler(
                 Log.d("ResourceHandler", "ResourceHandlerSuccess: ${context.getString(resId)}")
                 Toast.makeText(context, context.getString(resId), Toast.LENGTH_SHORT).show()
             }
-            onSuccess?.invoke() //Llama a invoke() solo si onSuccess NO es null
+            onSuccess?.invoke() // Llama a invoke() solo si onSuccess NO es null
         }
     }
 

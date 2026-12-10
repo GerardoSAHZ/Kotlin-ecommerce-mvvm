@@ -23,7 +23,8 @@ import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 @Composable
 fun RolesItem(rol: Rol, onClick: () -> Unit) {
     Column(
-        modifier = Modifier
+        modifier =
+        Modifier
             .testTag(RolesTestTags.roleItem(rol.id))
             .clickable(
                 onClickLabel = stringResource(R.string.str_select_role, rol.name),
@@ -45,5 +46,4 @@ fun RolesItem(rol: Rol, onClick: () -> Unit) {
             style = MaterialTheme.typography.headlineSmall
         )
     }
-
 }

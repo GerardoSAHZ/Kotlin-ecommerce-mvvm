@@ -42,7 +42,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultButton
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTextField
@@ -50,6 +49,7 @@ import com.gerardo.ecommerceappmvvm.presentation.components.ProgressBar
 import com.gerardo.ecommerceappmvvm.presentation.components.doneFocusActions
 import com.gerardo.ecommerceappmvvm.presentation.components.nextFocusActions
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.RegisterUiState
+import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
@@ -64,20 +64,21 @@ fun RegisterContent(
     onConfirmPasswordInput: (String) -> Unit,
     onRegisterClick: () -> Unit
 ) {
-
-
     val focusManager = LocalFocusManager.current
 
-    Box(modifier = Modifier
-        .padding(paddingValues = paddingValues)
-        .fillMaxSize()
+    Box(
+        modifier =
+        Modifier
+            .padding(paddingValues = paddingValues)
+            .fillMaxSize()
     ) {
         Image(
             painter = painterResource(id = R.drawable.banner_form),
             contentDescription = "",
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop,
-            colorFilter = ColorFilter.colorMatrix(
+            colorFilter =
+            ColorFilter.colorMatrix(
                 ColorMatrix().apply {
                     setToScale(0.6f, 0.6f, 0.6f, 1f)
                 }
@@ -96,7 +97,8 @@ fun RegisterContent(
                 Image(
                     painter = painterResource(id = R.drawable.user_image),
                     contentDescription = "",
-                    modifier = Modifier
+                    modifier =
+                    Modifier
                         .height(80.dp)
                         .width(80.dp)
                 )
@@ -105,23 +107,26 @@ fun RegisterContent(
                     modifier = Modifier.padding(top = Dimens.spacingSm, start = Dimens.spacingMd),
                     color = Color.White,
                     fontSize = Dimens.textLg,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Bold
                 )
             }
 
             Spacer(modifier = Modifier.weight(1f))
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(
+                shape =
+                RoundedCornerShape(
                     topStart = Dimens.cornerXl,
                     topEnd = Dimens.cornerXl
                 ),
-                colors = CardDefaults.cardColors(
+                colors =
+                CardDefaults.cardColors(
                     containerColor = Color.White.copy(alpha = 0.8f)
                 )
             ) {
                 Column(
-                    modifier = Modifier
+                    modifier =
+                    Modifier
                         .padding(Dimens.spacingXl)
                         .systemBarsPadding()
                         .imePadding()
@@ -204,13 +209,14 @@ fun RegisterContent(
 
                     if (state.isLoading) {
                         ProgressBar()
-                    } else{
+                    } else {
                         DefaultButton(
                             onClick = onRegisterClick,
-                            modifier = Modifier
+                            modifier =
+                            Modifier
                                 .fillMaxWidth()
                                 .height(Dimens.buttonHeight),
-                            text = stringResource(R.string.str_confirm),
+                            text = stringResource(R.string.str_confirm)
                         )
                     }
                 }
@@ -218,7 +224,6 @@ fun RegisterContent(
         }
     }
 }
-
 
 //region Preview
 @Preview(showBackground = true, showSystemUi = true)

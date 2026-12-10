@@ -11,10 +11,10 @@ import com.gerardo.ecommerceappmvvm.presentation.screens.client.home.components.
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
-fun ClientHomeScreen(navController: NavHostController = rememberNavController()) {  //rememberNavController crea el controlador. La palabra remember garantiza que este controlador sobreviva a las recomposiciones
+fun ClientHomeScreen(navController: NavHostController = rememberNavController()) { // rememberNavController crea el controlador. La palabra remember garantiza que este controlador sobreviva a las recomposiciones
 
-    val navBackStackEntry = navController.currentBackStackEntryAsState().value //devuelve el navBackStackEntry actual
-    val currentDestination = navBackStackEntry?.destination //devuelve el destino actual
+    val navBackStackEntry = navController.currentBackStackEntryAsState().value // devuelve el navBackStackEntry actual
+    val currentDestination = navBackStackEntry?.destination // devuelve el destino actual
 
     Scaffold(
         bottomBar = {
@@ -31,7 +31,7 @@ fun ClientHomeScreen(navController: NavHostController = rememberNavController())
                 currentDestination = currentDestination
             )
         }
-    ){
+    ) {
         ClientNavGraph(navController = navController)
     }
 }

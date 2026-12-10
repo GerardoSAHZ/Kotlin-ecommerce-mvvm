@@ -7,16 +7,15 @@ import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.ui.graphics.vector.ImageVector
 import kotlinx.serialization.Serializable
 
-sealed interface ClientRoute{
+sealed interface ClientRoute {
+    @Serializable
+    data object CategoryList : ClientRoute
 
     @Serializable
-    data object CategoryList: ClientRoute
+    data object ProductList : ClientRoute
 
     @Serializable
-    data object ProductList: ClientRoute
-
-    @Serializable
-    data object Profile: ClientRoute
+    data object Profile : ClientRoute
 }
 
 sealed class ClientNavItem(
@@ -24,7 +23,6 @@ sealed class ClientNavItem(
     val title: String,
     val icon: ImageVector
 ) {
-
     object CategoryList : ClientNavItem(
         route = ClientRoute.CategoryList,
         title = "Categorias",
@@ -38,11 +36,10 @@ sealed class ClientNavItem(
     )
 
     object Profile : ClientNavItem(
-        route =ClientRoute.Profile,
+        route = ClientRoute.Profile,
         title = "Perfil",
         icon = Icons.Default.Person
     )
-
 
     /*object ShopingCart : ClientNavItem(
         route = ClientRoute.ShoppingCart,

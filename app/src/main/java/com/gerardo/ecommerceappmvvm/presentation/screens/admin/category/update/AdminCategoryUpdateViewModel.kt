@@ -19,18 +19,19 @@ import com.gerardo.ecommerceappmvvm.presentation.util.ResultingActivityHandler
 import com.google.gson.Gson
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.launch
 import java.io.File
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 @HiltViewModel
-class AdminCategoryUpdateViewModel @Inject constructor(
+class AdminCategoryUpdateViewModel
+@Inject
+constructor(
     private val categoriesUseCase: CategoriesUseCase,
     private val savedStateHandle: SavedStateHandle,
     @ApplicationContext private val context: Context,
     private val gson: Gson
 ) : ViewModel() {
-
     //region properties
 
     var state by mutableStateOf(AdminCategoryUpdateState())
@@ -40,20 +41,21 @@ class AdminCategoryUpdateViewModel @Inject constructor(
 
     var file: File? = null
 
-    val resultingActivityHandler = ResultingActivityHandler() //Lanza un Activity externo (como la app de la cámara o la galería) y queda a la espera del resultado que este devuelva.
+    val resultingActivityHandler = ResultingActivityHandler() // Lanza un Activity externo (como la app de la cámara o la galería) y queda a la espera del resultado que este devuelva.
 
-    //ARGUMENTS
+    // ARGUMENTS
     private val routeData = savedStateHandle.toRoute<AdminCategoryRoute.CategoryUpdate>()
     val category = gson.fromJson(routeData.category, Category::class.java)
     //endregion
 
     init {
         Log.d("category", category.toString())
-        state = state.copy(
-            name = category.name,
-            description = category.description,
-            image = category.image ?: ""
-        )
+        state =
+            state.copy(
+                name = category.name,
+                description = category.description,
+                image = category.image ?: ""
+            )
     }
     //region functions
 
@@ -66,6 +68,7 @@ class AdminCategoryUpdateViewModel @Inject constructor(
             updateCategory()
         }
     }
+
     fun updateCategory() = viewModelScope.launch {
         categoryResponse = Resource.Loading
         val result = categoriesUseCase.update(category.id ?: "", state.toCategory())
@@ -90,39 +93,40 @@ class AdminCategoryUpdateViewModel @Inject constructor(
     //region PickImage / TakePhoto
 
     fun pickImage() = viewModelScope.launch {
-
         val result =
-            resultingActivityHandler.getContent("image/*") //abre el selector de archivos del sistema filtrando solo por imágenes, Espera hasta que el usuario elija una foto y devuelve un Uri
+            resultingActivityHandler.getContent(
+                "image/*"
+            ) // abre el selector de archivos del sistema filtrando solo por imágenes, Espera hasta que el usuario elija una foto y devuelve un Uri
         if (result != null) {
+            // Crea un archivo a partir del Uri, almacenamiento local/temporal del teléfono
             file =
-                ComposeFileProvider.createFileFromUri(  //Crea un archivo a partir del Uri, almacenamiento local/temporal del teléfono
+                ComposeFileProvider.createFileFromUri(
                     context = context,
                     uri = result
                 )
-            state = state.copy(image = result.toString()) //Actualiza el estado con el nuevo Uri
-
+            state = state.copy(image = result.toString()) // Actualiza el estado con el nuevo Uri
         }
     }
-
 
     fun takePhoto() = viewModelScope.launch {
+        // Abre la app de la cámara del teléfono y espera hasta que el usuario tome la foto
         val result =
-            resultingActivityHandler.takePicturePreview() //: Abre la app de la cámara del teléfono y frena la ejecución hasta que el usuario toma la foto
+            resultingActivityHandler.takePicturePreview()
         if (result != null) {
-            state = state.copy(
-                image = ComposeFileProvider.getPathFromBitmap( //Guarda la imagen Bitmap (que vive en la memoria RAM) como un archivo dentro del almacenamiento del teléfono y retorna su ruta física (el path).
-                    context = context,
-                    bitmap = result
+            state =
+                state.copy(
+                    // Guarda el Bitmap (en RAM) como archivo en el teléfono y retorna su ruta física
+                    image =
+                    ComposeFileProvider.getPathFromBitmap(
+                        context = context,
+                        bitmap = result
+                    )
                 )
-            )
             file = File(state.image)
         }
-
     }
 
     //endregion
 
-
     //endregion
-
 }

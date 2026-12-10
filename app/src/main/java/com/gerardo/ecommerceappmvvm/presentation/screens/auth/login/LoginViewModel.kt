@@ -9,6 +9,7 @@ import com.gerardo.ecommerceappmvvm.domain.useCase.auth.AuthUseCase
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginEvent.*
 import com.gerardo.ecommerceappmvvm.presentation.util.handle
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,12 +20,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-@HiltViewModel  //habilita la inyeccion en el vm “Hilt, este es un ViewModel, tú debes crearlo y gestionarlo.”
-class LoginViewModel @Inject constructor(
+@HiltViewModel // habilita la inyeccion en el vm “Hilt, este es un ViewModel, tú debes crearlo y gestionarlo.”
+class LoginViewModel
+@Inject
+constructor(
     private val authUseCase: AuthUseCase
-): ViewModel() {    //@Inject constructor() “Hilt, así es como se construye esta clase y como resolver sus dependencias.”
+) : ViewModel() { // @Inject constructor() “Hilt, así es como se construye esta clase y como resolver sus dependencias.”
 
     //region var
     // --- StateFlow para el estado visual de la UI ---
@@ -32,11 +34,15 @@ class LoginViewModel @Inject constructor(
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
 
     // --- SharedFlow para eventos únicos (navegación, efectos secundarios) ---
-    private val _eventFlow = MutableSharedFlow<LoginEvent>(
-        replay = 0, // No se puede volver a reproducir el evento
-        extraBufferCapacity = 1, // Buffer de eventos de un solo elemento
-        onBufferOverflow = BufferOverflow.DROP_OLDEST // Si hay más eventos, se descarta el más antiguo y se agrega el nuevo
-    )
+    private val _eventFlow =
+        MutableSharedFlow<LoginEvent>(
+            // No se puede volver a reproducir el evento
+            replay = 0,
+            // Buffer de eventos de un solo elemento
+            extraBufferCapacity = 1,
+            // Si hay más eventos, se descarta el más antiguo y se agrega el nuevo
+            onBufferOverflow = BufferOverflow.DROP_OLDEST
+        )
     val eventFlow: SharedFlow<LoginEvent> = _eventFlow.asSharedFlow()
     //endregion
 
@@ -53,7 +59,7 @@ class LoginViewModel @Inject constructor(
         try {
             val sessionData = authUseCase.getSessionData().firstOrNull()
             if (sessionData != null && !sessionData.accessToken.isNullOrBlank()) {
-                //Log.d("LoginViewModel", "SessionData: ${data.toJson()}")
+                // Log.d("LoginViewModel", "SessionData: ${data.toJson()}")
                 handleLoginSuccess(sessionData, persistSession = false)
             }
         } catch (_: Exception) {
@@ -62,7 +68,6 @@ class LoginViewModel @Inject constructor(
     }
 
     fun login() {
-
         if (_uiState.value.isLoading) return
 
         if (!validateForm()) return
@@ -72,7 +77,7 @@ class LoginViewModel @Inject constructor(
 
             try {
                 val currentState = _uiState.value
-                val result = authUseCase.login(currentState.email, currentState.password) //Recibimos el resultado
+                val result = authUseCase.login(currentState.email, currentState.password) // Recibimos el resultado
 
                 result.handle(
                     blankMessageRes = R.string.str_error_response,
@@ -87,6 +92,7 @@ class LoginViewModel @Inject constructor(
             }
         }
     }
+
     //region Inputs
     fun onEmailInput(email: String) {
         _uiState.update {
@@ -96,11 +102,10 @@ class LoginViewModel @Inject constructor(
 
     fun onPasswordInput(password: String) {
         _uiState.update {
-            it.copy(password = password,passwordErrorResId = null ) // Limpiamos el error al escribir
+            it.copy(password = password, passwordErrorResId = null) // Limpiamos el error al escribir
         }
     }
     //endregion
-
 
     private fun validateForm(): Boolean {
         val state = _uiState.value

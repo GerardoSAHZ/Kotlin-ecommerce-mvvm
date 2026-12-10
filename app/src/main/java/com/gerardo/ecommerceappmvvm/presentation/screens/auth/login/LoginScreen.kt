@@ -16,8 +16,7 @@ fun LoginScreen(
     onNavigateToRolesSelection: () -> Unit,
     onNavigateToSingleRole: () -> Unit,
     vm: LoginViewModel = hiltViewModel()
-){
-
+) {
     //region variables
     val state by vm.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -41,7 +40,7 @@ fun LoginScreen(
             }
         }
     }
-    Scaffold() { paddingValues ->
+    Scaffold { paddingValues ->
         LoginContent(
             paddingValues = paddingValues,
             state = state,

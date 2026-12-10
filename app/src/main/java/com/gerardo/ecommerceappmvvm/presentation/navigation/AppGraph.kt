@@ -1,8 +1,8 @@
 package com.gerardo.ecommerceappmvvm.presentation.navigation
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-sealed interface AppGraph {
 
+sealed interface AppGraph {
     @Serializable
     data object Root : AppGraph
 

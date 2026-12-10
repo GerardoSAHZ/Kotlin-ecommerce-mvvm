@@ -8,11 +8,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.Flow
 
 @Composable
-fun <T> ObserveAsEvents(
-    flow: Flow<T>,
-    key1: Any? = true,
-    onEvent: (T) -> Unit
-) {
+fun <T> ObserveAsEvents(flow: Flow<T>, key1: Any? = true, onEvent: (T) -> Unit) {
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(flow, lifecycleOwner, key1) {
         // 🛡️ AQUÍ ESTÁ LA MAGIA:

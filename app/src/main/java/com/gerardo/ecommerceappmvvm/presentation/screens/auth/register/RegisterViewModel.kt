@@ -9,6 +9,7 @@ import com.gerardo.ecommerceappmvvm.domain.useCase.auth.AuthUseCase
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.mapper.toUser
 import com.gerardo.ecommerceappmvvm.presentation.util.handle
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,26 +18,27 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @HiltViewModel
-class RegisterViewModel @Inject constructor(private val authUseCase: AuthUseCase) : ViewModel() {
-
+class RegisterViewModel
+@Inject
+constructor(private val authUseCase: AuthUseCase) : ViewModel() {
     //region var
     private val _uiState = MutableStateFlow(RegisterUiState())
     val uiState = _uiState.asStateFlow()
 
-    private val _eventFlow = MutableSharedFlow<RegisterEvent>(
-        replay = 0,
-        extraBufferCapacity = 1,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
-    )
+    private val _eventFlow =
+        MutableSharedFlow<RegisterEvent>(
+            replay = 0,
+            extraBufferCapacity = 1,
+            onBufferOverflow = BufferOverflow.DROP_OLDEST
+        )
     val eventFlow: SharedFlow<RegisterEvent> = _eventFlow.asSharedFlow()
     //endregion
 
     //region fun
 
-    private suspend fun saveSession(authResponse: AuthResponse){
+    private suspend fun saveSession(authResponse: AuthResponse) {
         authUseCase.saveSession(authResponse)
     }
 
@@ -62,6 +64,7 @@ class RegisterViewModel @Inject constructor(private val authUseCase: AuthUseCase
             }
         }
     }
+
     //region inputs
     fun onNameInput(input: String) {
         _uiState.update { it.copy(name = input, nameErrorResId = null) }
@@ -86,9 +89,9 @@ class RegisterViewModel @Inject constructor(private val authUseCase: AuthUseCase
     fun onConfirmPasswordInput(input: String) {
         _uiState.update { it.copy(confirmPassword = input, confirmPasswordErrorResId = null) }
     }
+
     //endregion
     private fun validateForm(): Boolean {
-
         val state = _uiState.value
         val nameValid = state.name.isNotBlank()
         val lastnameValid = state.lastname.isNotBlank()
@@ -103,14 +106,16 @@ class RegisterViewModel @Inject constructor(private val authUseCase: AuthUseCase
             it.copy(
                 nameErrorResId = if (nameValid) null else R.string.str_name_required,
                 lastnameErrorResId = if (lastnameValid) null else R.string.str_lastname_required,
-                emailErrorResId = when {
+                emailErrorResId =
+                when {
                     !emailNotEmpty -> R.string.str_email_required
                     !emailFormatValid -> R.string.str_email_error
                     else -> null
                 },
                 phoneErrorResId = if (phoneValid) null else R.string.str_phone_error,
                 passwordErrorResId = if (passwordValid) null else R.string.str_password_error,
-                confirmPasswordErrorResId = when {
+                confirmPasswordErrorResId =
+                when {
                     !confirmNotEmpty -> R.string.str_confirm_password_error
                     !passwordsMatch -> R.string.str_password_match_error
                     else -> null

@@ -11,7 +11,6 @@ import com.gerardo.ecommerceappmvvm.presentation.screens.client.home.ClientHomeS
 import com.gerardo.ecommerceappmvvm.presentation.screens.roles.RolesScreen
 
 fun NavGraphBuilder.rolesNavGraph(navController: NavHostController) {
-
     navigation<AppGraph.Roles>(
         startDestination = RolesRoute.Roles
     ) {
@@ -35,15 +34,14 @@ fun NavGraphBuilder.rolesNavGraph(navController: NavHostController) {
         }
 
         // Aquí defines qué pantalla se carga cuando la ruta es CLIENT
-        composable<AppGraph.Client>{
+        composable<AppGraph.Client> {
             ClientHomeScreen()
         }
 
-        composable<AppGraph.Admin>{
+        composable<AppGraph.Admin> {
             AdminHomeScreen()
         }
     }
-
 }
 
-//Si una función opera principalmente sobre un objeto y se usa dentro de su scope → debe ser una extension function.
+// Si una función opera principalmente sobre un objeto y se usa dentro de su scope → debe ser una extension function.

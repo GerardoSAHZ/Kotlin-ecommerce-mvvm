@@ -7,24 +7,22 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.client.ClientNavItem
 
 @Composable
-fun ClientBottomBar(
-    currentDestination: NavDestination?,
-    onItemClick: (ClientNavItem) -> Unit
-) {
+fun ClientBottomBar(currentDestination: NavDestination?, onItemClick: (ClientNavItem) -> Unit) {
+    val screens =
+        listOf(
+            ClientNavItem.ProductList,
+            ClientNavItem.CategoryList,
+            ClientNavItem.Profile
+        )
 
-    val screens = listOf(
-        ClientNavItem.ProductList,
-        ClientNavItem.CategoryList,
-        ClientNavItem.Profile
-    )
-
-   //devuelve true si al menos uno de los elementos coincide con la condición
-    val bottomBarDestination = screens.any { screen ->
-        currentDestination?.hasRoute(screen.route::class) == true
-    }
+    // devuelve true si al menos uno de los elementos coincide con la condición
+    val bottomBarDestination =
+        screens.any { screen ->
+            currentDestination?.hasRoute(screen.route::class) == true
+        }
 
     if (bottomBarDestination) {
-       NavigationBar {
+        NavigationBar {
             screens.forEach { screen ->
                 ClientBottomBarItem(
                     screen = screen,

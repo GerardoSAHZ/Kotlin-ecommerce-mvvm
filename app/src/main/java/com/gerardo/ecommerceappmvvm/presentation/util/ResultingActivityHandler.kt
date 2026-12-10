@@ -9,70 +9,69 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.launch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import kotlin.coroutines.resume
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlin.coroutines.resume
 
 class ResultingActivityHandler {
-    private var _callback = mutableStateOf<(@Composable () -> Unit)?>(null)
+    private var pendingContent by mutableStateOf<(@Composable () -> Unit)?>(null)
 
-    suspend fun takePicturePreview(
-        maxTry: Int = 10,
-        millis: Long = 200,
-    ): Bitmap?{
-        return request(
-            ActivityResultContracts
-                .TakePicturePreview(),
-            maxTry,
-            millis
-        ){
-            it.launch()
-        }
+    suspend fun takePicturePreview(maxTry: Int = 10, millis: Long = 200): Bitmap? = request(
+        contract = ActivityResultContracts.TakePicturePreview(),
+        maxTry = maxTry,
+        millis = millis
+    ) { launcher ->
+        launcher.launch()
     }
-    suspend fun getContent(
-        type: String,
-        maxTry: Int = 10,
-        millis: Long = 200,
-    ): Uri?{
-        return request(
-            ActivityResultContracts.GetContent(),
-            maxTry,
-            millis
-        ){
-            it.launch(type)
-        }
+
+    suspend fun getContent(type: String, maxTry: Int = 10, millis: Long = 200): Uri? = request(
+        contract = ActivityResultContracts.GetContent(),
+        maxTry = maxTry,
+        millis = millis
+    ) { launcher ->
+        launcher.launch(type)
     }
 
     suspend fun <I, O> request(
         contract: ActivityResultContract<I, O>,
         maxTry: Int = 10,
         millis: Long = 200,
-        launcher: (ManagedActivityResultLauncher<I,O>)->Unit
-    ): O? =  suspendCancellableCoroutine {coroutine->
-        _callback.value = {
-            val a = rememberLauncherForActivityResult(
-                contract
-            ) {
-                coroutine.resume(it)
-                _callback.value = null
-                return@rememberLauncherForActivityResult
-            }
+        launcher: (ManagedActivityResultLauncher<I, O>) -> Unit
+    ): O? = suspendCancellableCoroutine { continuation ->
+        continuation.invokeOnCancellation {
+            pendingContent = null
+        }
 
-            LaunchedEffect(a){
+        pendingContent = {
+            val activityLauncher =
+                rememberLauncherForActivityResult(
+                    contract = contract
+                ) { result ->
+                    pendingContent = null
+                    if (continuation.isActive) {
+                        continuation.resume(result)
+                    }
+                }
+
+            LaunchedEffect(activityLauncher) {
                 var tried = 0
-                var tryOn = true
-                while (tryOn){
+                var shouldRetry = true
+                while (shouldRetry) {
                     ++tried
                     delay(millis)
                     try {
-                        launcher(a)
-                        tryOn = false
-                    } catch (e: Exception) {
-                        if(tried>maxTry){
-                            tryOn = false
-                            coroutine.resume(null)
-                            _callback.value = null
+                        launcher(activityLauncher)
+                        shouldRetry = false
+                    } catch (_: Exception) {
+                        if (tried > maxTry) {
+                            shouldRetry = false
+                            pendingContent = null
+                            if (continuation.isActive) {
+                                continuation.resume(null)
+                            }
                         }
                     }
                 }
@@ -82,8 +81,6 @@ class ResultingActivityHandler {
 
     @Composable
     fun handle() {
-        if(_callback.value!=null){
-            _callback.value?.invoke()
-        }
+        pendingContent?.invoke()
     }
 }

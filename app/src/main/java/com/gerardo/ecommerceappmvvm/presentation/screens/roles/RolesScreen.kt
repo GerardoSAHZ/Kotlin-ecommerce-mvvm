@@ -27,12 +27,7 @@ import com.gerardo.ecommerceappmvvm.presentation.util.ObserveAsEvents
 import kotlinx.coroutines.launch
 
 @Composable
-fun RolesScreen(
-    onNavigateToRole: (AppGraph) -> Unit,
-    onNavigateToAuth: () -> Unit,
-    vm: RolesViewModel = hiltViewModel()
-) {
-
+fun RolesScreen(onNavigateToRole: (AppGraph) -> Unit, onNavigateToAuth: () -> Unit, vm: RolesViewModel = hiltViewModel()) {
     val state by vm.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
@@ -43,9 +38,10 @@ fun RolesScreen(
         when (event) {
             is RolesEvent.NavigateToRole -> onNavigateToRole(event.destination)
             is RolesEvent.SessionUnavailable -> showSessionDialog = true
-            is RolesEvent.ShowErrorRes -> scope.launch {
-                snackbarHostState.showSnackbar(context.getString(event.messageResId))
-            }
+            is RolesEvent.ShowErrorRes ->
+                scope.launch {
+                    snackbarHostState.showSnackbar(context.getString(event.messageResId))
+                }
         }
     }
 
@@ -55,7 +51,8 @@ fun RolesScreen(
         AlertDialog(
             // La sesión es obligatoria: no se puede cerrar sin salir hacia el login.
             onDismissRequest = {},
-            properties = DialogProperties(
+            properties =
+            DialogProperties(
                 dismissOnBackPress = false,
                 dismissOnClickOutside = false
             ),

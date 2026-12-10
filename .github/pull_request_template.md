@@ -16,7 +16,8 @@
 - [ ] `.\gradlew.bat :app:testDebugUnitTest :app:createDebugUnitTestCoverageReport`
 - [ ] `.\gradlew.bat :app:assembleDebug`
 - [ ] `.\gradlew.bat :app:detekt`
-- [ ] CI checks pass (`Lint`, `Unit tests`, `Build`, `Detekt`)
+- [ ] `.\gradlew.bat :app:ktlintCheck`
+- [ ] CI checks pass (`Lint`, `Unit tests`, `Build`, `Detekt`, `Ktlint`)
 
 ## Notes
 - 
