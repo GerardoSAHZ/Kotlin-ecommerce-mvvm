@@ -9,18 +9,17 @@ import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.auth.AuthRout
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.RegisterScreen
 
-//definicion del subgrafo de navegacion(no dibuja ui solo registra rutas y destinos) permite agregar destinos al grafo
-fun NavGraphBuilder.authNavGraph( navController: NavHostController){
-
-    navigation<AppGraph.Auth>( //agrupa pantallas
+// definicion del subgrafo de navegacion(no dibuja ui solo registra rutas y destinos) permite agregar destinos al grafo
+fun NavGraphBuilder.authNavGraph(navController: NavHostController) {
+    navigation<AppGraph.Auth>( // agrupa pantallas
         startDestination = AuthRoute.Login
-    ){
-        composable<AuthRoute.Login>{ //registro de la view login
+    ) {
+        composable<AuthRoute.Login> { // registro de la view login
             LoginScreen(
                 onNavigateToRegister = { navController.navigate(route = AuthRoute.Register) },
                 onNavigateToRolesSelection = {
                     navController.navigate(route = AppGraph.Roles) {
-                        popUpTo(AppGraph.Auth) { //elimina el grafo de autenticacion
+                        popUpTo(AppGraph.Auth) { // elimina el grafo de autenticacion
                             inclusive = true
                         }
                         launchSingleTop = true
@@ -37,12 +36,12 @@ fun NavGraphBuilder.authNavGraph( navController: NavHostController){
             )
         }
 
-        composable<AuthRoute.Register>{
+        composable<AuthRoute.Register> {
             RegisterScreen(
                 onBackClick = { navController.popBackStack() },
                 onRegisterSuccess = {
-                    navController.navigate(route = AppGraph.Client){
-                        popUpTo(AppGraph.Auth){
+                    navController.navigate(route = AppGraph.Client) {
+                        popUpTo(AppGraph.Auth) {
                             inclusive = true
                         }
                         launchSingleTop = true
@@ -50,8 +49,7 @@ fun NavGraphBuilder.authNavGraph( navController: NavHostController){
                 }
             )
         }
-
     }
 }
 
-//Si una función opera principalmente sobre un objeto y se usa dentro de su scope → debe ser una extension function.
+// Si una función opera principalmente sobre un objeto y se usa dentro de su scope → debe ser una extension function.

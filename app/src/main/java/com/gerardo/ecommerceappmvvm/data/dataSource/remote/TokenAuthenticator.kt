@@ -4,33 +4,34 @@ import android.util.Log
 import com.gerardo.ecommerceappmvvm.data.dataSource.local.datastore.TokenManager
 import com.gerardo.ecommerceappmvvm.data.dataSource.remote.model.RefreshTokenRequest
 import com.gerardo.ecommerceappmvvm.data.dataSource.remote.service.AuthService
+import java.io.IOException
+import javax.inject.Inject
+import javax.inject.Provider
 import kotlinx.coroutines.runBlocking
 import okhttp3.Authenticator
 import okhttp3.Request
 import okhttp3.Response
 import okhttp3.Route
-import java.io.IOException
-import javax.inject.Inject
-import javax.inject.Provider
 
-class TokenAuthenticator @Inject constructor(
+class TokenAuthenticator
+@Inject
+constructor(
     private val tokenManager: TokenManager,
     private val authServiceProvider: Provider<AuthService>
 ) : Authenticator {
-
-    private val TAG = "TokenAuthenticator"
+    private val tag = "TokenAuthenticator"
 
     override fun authenticate(route: Route?, response: Response): Request? {
         // 1. Protección contra Bucles Infinitos en el endpoint de refresh
         if (response.request.url.encodedPath.contains("auth/refresh-token")) {
-            Log.e(TAG, "El propio endpoint de refresh devolvió 401. Sesión inválida.")
+            Log.e(tag, "El propio endpoint de refresh devolvió 401. Sesión inválida.")
             runBlocking { tokenManager.clearTokens() }
             return null
         }
 
         // 2. Límite de reintentos para evitar bucles infinitos
         if (responseCount(response) >= 3) {
-            Log.e(TAG, "Límite de reintentos alcanzado. Cerrando sesión.")
+            Log.e(tag, "Límite de reintentos alcanzado. Cerrando sesión.")
             runBlocking { tokenManager.clearTokens() }
             return null
         }
@@ -43,7 +44,7 @@ class TokenAuthenticator @Inject constructor(
 
             // Si el token ya cambió mientras esperábamos el lock, reintentamos con el nuevo
             if (!currentStoredToken.isNullOrEmpty() && currentStoredToken != tokenAtRequestTime) {
-                Log.d(TAG, "El token ya fue refrescado por otra petición. Reintentando...")
+                Log.d(tag, "El token ya fue refrescado por otra petición. Reintentando...")
                 return response.request.newBuilder()
                     .header("Authorization", "Bearer $currentStoredToken")
                     .build()
@@ -52,20 +53,21 @@ class TokenAuthenticator @Inject constructor(
             // 4. Ejecución del Refresh Token
             val refreshToken = runBlocking { tokenManager.getRefreshToken() }
             if (refreshToken.isNullOrEmpty()) {
-                Log.e(TAG, "No hay refresh token disponible. Cerrando sesión.")
+                Log.e(tag, "No hay refresh token disponible. Cerrando sesión.")
                 runBlocking { tokenManager.clearTokens() }
                 return null
             }
 
             return try {
-                Log.d(TAG, "Intentando refrescar token...")
-                val refreshResponse = runBlocking {
-                    authServiceProvider.get().refreshToken(RefreshTokenRequest(refreshToken))
-                }
+                Log.d(tag, "Intentando refrescar token...")
+                val refreshResponse =
+                    runBlocking {
+                        authServiceProvider.get().refreshToken(RefreshTokenRequest(refreshToken))
+                    }
 
                 if (refreshResponse.isSuccessful && refreshResponse.body() != null) {
                     val newTokens = refreshResponse.body()!!
-                    Log.d(TAG, "Token refrescado exitosamente.")
+                    Log.d(tag, "Token refrescado exitosamente.")
 
                     runBlocking {
                         tokenManager.saveTokens(newTokens.accessToken, newTokens.refreshToken)
@@ -76,7 +78,7 @@ class TokenAuthenticator @Inject constructor(
                         .build()
                 } else {
                     val code = refreshResponse.code()
-                    Log.e(TAG, "El servidor rechazó el refresh token. Código: $code")
+                    Log.e(tag, "El servidor rechazó el refresh token. Código: $code")
                     // Solo borramos tokens si es un error de autenticación (400, 401, 403)
                     if (code in 400..403) {
                         runBlocking { tokenManager.clearTokens() }
@@ -84,10 +86,10 @@ class TokenAuthenticator @Inject constructor(
                     null
                 }
             } catch (e: IOException) {
-                Log.e(TAG, "Error de red durante el refresh: ${e.message}. No borramos tokens.")
+                Log.e(tag, "Error de red durante el refresh: ${e.message}. No borramos tokens.")
                 null // No borramos tokens en errores de conexión
             } catch (e: Exception) {
-                Log.e(TAG, "Error inesperado durante el refresh: ${e.message}")
+                Log.e(tag, "Error inesperado durante el refresh: ${e.message}")
                 null
             }
         }

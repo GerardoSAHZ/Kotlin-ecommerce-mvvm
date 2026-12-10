@@ -48,57 +48,61 @@ fun AdminCategoryCreateContent(
     onCreateClick: () -> Unit,
     onNameInput: (String) -> Unit,
     onDescriptionInput: (String) -> Unit,
-    onOpenDialog: () -> Unit,
-    ) {
-
+    onOpenDialog: () -> Unit
+) {
     val focusManager = LocalFocusManager.current
 
     Column(
-        modifier = Modifier
+        modifier =
+        Modifier
             .padding(paddingValues = paddingValues)
             .fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-
         Spacer(modifier = Modifier.height(Dimens.spacingXXl))
 
-        val imageModifier = Modifier
-            .padding(top = Dimens.spacingXXl)
-            .size(150.dp)
-            .clip(CircleShape)
-            .align(Alignment.CenterHorizontally)
-            .clickable { onOpenDialog() }
+        val imageModifier =
+            Modifier
+                .padding(top = Dimens.spacingXXl)
+                .size(150.dp)
+                .clip(CircleShape)
+                .align(Alignment.CenterHorizontally)
+                .clickable { onOpenDialog() }
 
         if (state.image.isNotEmpty()) {
             AsyncImage(
                 model = state.image,
                 contentDescription = "Add Category",
-                modifier = imageModifier,
+                modifier = imageModifier
             )
         } else {
             Image(
                 modifier = imageModifier,
                 painter = painterResource(id = R.drawable.image_add),
-                contentDescription = "Add Category",
+                contentDescription = "Add Category"
             )
         }
 
         Spacer(modifier = Modifier.height(Dimens.spacingXXl))
 
         Card(
-            modifier = Modifier
+            modifier =
+            Modifier
                 .fillMaxWidth()
                 .padding(vertical = Dimens.spacingMd),
-            shape = RoundedCornerShape(
+            shape =
+            RoundedCornerShape(
                 topEnd = Dimens.cornerXl,
                 topStart = Dimens.cornerXl
             ),
-            colors = CardDefaults.cardColors(
+            colors =
+            CardDefaults.cardColors(
                 containerColor = Color.White
             )
         ) {
             Column(
-                modifier = Modifier
+                modifier =
+                Modifier
                     .padding(Dimens.spacingLg)
                     .weight(1f)
                     .imePadding()
@@ -132,7 +136,8 @@ fun AdminCategoryCreateContent(
 
                 Spacer(modifier = Modifier.weight(1f))
                 DefaultButton(
-                    modifier = Modifier
+                    modifier =
+                    Modifier
                         .fillMaxWidth()
                         .padding(bottom = 16.dp),
                     text = stringResource(id = R.string.str_create_category),
@@ -142,14 +147,13 @@ fun AdminCategoryCreateContent(
             }
         }
     }
-
 }
 
 //region preview
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun AdminCategoryCreateContentPreview() {
-    KotlinEcommerceMVVMTheme{
+    KotlinEcommerceMVVMTheme {
         AdminCategoryCreateContent(
             paddingValues = PaddingValues(Dimens.spacingMd),
             state = AdminCategoryCreateState(),

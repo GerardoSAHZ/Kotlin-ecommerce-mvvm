@@ -5,17 +5,19 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
+import java.io.IOException
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
-import java.io.IOException
-import javax.inject.Inject
-import javax.inject.Singleton
 
 @Singleton
-class TokenManager @Inject constructor(
+class TokenManager
+@Inject
+constructor(
     private val dataStore: DataStore<Preferences>
 ) {
     private companion object {
@@ -24,10 +26,11 @@ class TokenManager @Inject constructor(
     }
 
     // Exponemos un Flow para observar si el usuario está autenticado en la UI / ViewModels
-    val isAuthenticatedFlow: Flow<Boolean> = dataStore.data
-        .map { preferences ->
-            !preferences[ACCESS_TOKEN].isNullOrEmpty()
-        }
+    val isAuthenticatedFlow: Flow<Boolean> =
+        dataStore.data
+            .map { preferences ->
+                !preferences[ACCESS_TOKEN].isNullOrEmpty()
+            }
 
     // Versiones suspendidas para ViewModels y UseCases
     fun getAccessTokenFlow(): Flow<String?> {
@@ -63,10 +66,12 @@ class TokenManager @Inject constructor(
     suspend fun getRefreshToken(): String? {
         return getRefreshTokenFlow().firstOrNull()
     }
+
     // Versiones sincrónicas para el OkHttp Authenticator.
     // Como el Authenticator de OkHttp se ejecuta en hilos de fondo,
     // runBlocking es la forma correcta de obtener el valor de DataStore aquí.
     fun getAccessTokenSync(): String? = runBlocking { getAccessToken() }
+
     fun getRefreshTokenSync(): String? = runBlocking { getRefreshToken() }
 
     suspend fun saveTokens(accessToken: String, refreshToken: String) {

@@ -6,26 +6,24 @@ import retrofit2.HttpException
 import retrofit2.Response
 
 object ResponseToRequest {
-
-    fun<T> send(result: Response<T>): Resource<T> {  //fun generica que recibiera cualquier tipo de Response y Retornara un Resource
+    fun <T> send(result: Response<T>): Resource<T> { // fun generica que recibiera cualquier tipo de Response y Retornara un Resource
 
         return try {
             val body = result.body()
 
-            if (result.isSuccessful && body != null){ //201
+            if (result.isSuccessful && body != null) { // 201
                 Resource.Success(body)
-            }else{
+            } else {
                 val errorResponse: ErrorResponse? = ConvertErrorBody.convertErrorBody(result.errorBody())
                 Resource.Failure(errorResponse?.message ?: "Error desconocido")
             }
-
-        } catch (e: HttpException){
+        } catch (e: HttpException) {
             e.printStackTrace()
             Resource.Failure(e.message ?: "Error desconocido en la peticion Http")
-        }catch (e: IOException){
+        } catch (e: IOException) {
             e.printStackTrace()
             Resource.Failure("Verifica tu conexion a internet")
-        }catch (e: Exception){
+        } catch (e: Exception) {
             e.printStackTrace()
             Resource.Failure(e.message ?: "Error desconocido")
         }

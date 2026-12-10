@@ -1,7 +1,6 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.auth.register
 
 import android.widget.Toast
-import com.gerardo.ecommerceappmvvm.R
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -9,17 +8,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.components.RegisterContent
 import com.gerardo.ecommerceappmvvm.presentation.util.ObserveAsEvents
 
 @Composable
-fun RegisterScreen(
-    onBackClick: () -> Unit,
-    onRegisterSuccess: () -> Unit,
-    vm: RegisterViewModel = hiltViewModel()
-){
-
+fun RegisterScreen(onBackClick: () -> Unit, onRegisterSuccess: () -> Unit, vm: RegisterViewModel = hiltViewModel()) {
     //region variables
     val state by vm.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -28,7 +23,7 @@ fun RegisterScreen(
     //region efectos secundarios
     ObserveAsEvents(flow = vm.eventFlow) { event ->
 
-        when(event){
+        when (event) {
             RegisterEvent.RegisterSuccess -> onRegisterSuccess()
             is RegisterEvent.ShowError -> Toast.makeText(context, event.message, Toast.LENGTH_LONG).show()
             is RegisterEvent.ShowErrorRes -> Toast.makeText(context, event.messageResId, Toast.LENGTH_LONG).show()

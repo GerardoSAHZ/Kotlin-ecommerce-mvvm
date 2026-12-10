@@ -8,6 +8,7 @@ import com.gerardo.ecommerceappmvvm.domain.model.Rol
 import com.gerardo.ecommerceappmvvm.domain.useCase.auth.AuthUseCase
 import com.gerardo.ecommerceappmvvm.presentation.navigation.toAppGraphOrNull
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,19 +19,20 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @HiltViewModel
-class RolesViewModel @Inject constructor(private val authUseCase: AuthUseCase): ViewModel() {
-
+class RolesViewModel
+@Inject
+constructor(private val authUseCase: AuthUseCase) : ViewModel() {
     private val _uiState = MutableStateFlow(RolesUiState())
     val uiState: StateFlow<RolesUiState> = _uiState.asStateFlow()
 
-    private val _eventFlow = MutableSharedFlow<RolesEvent>(
-        replay = 0,
-        extraBufferCapacity = 1,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
-    )
+    private val _eventFlow =
+        MutableSharedFlow<RolesEvent>(
+            replay = 0,
+            extraBufferCapacity = 1,
+            onBufferOverflow = BufferOverflow.DROP_OLDEST
+        )
     val eventFlow: SharedFlow<RolesEvent> = _eventFlow.asSharedFlow()
 
     private var navigationPending = false
@@ -40,12 +42,13 @@ class RolesViewModel @Inject constructor(private val authUseCase: AuthUseCase): 
     }
 
     private fun getSessionData() = viewModelScope.launch {
-        val sessionData = try {
-            authUseCase.getSessionData().firstOrNull()
-        } catch (e: Exception) {
-            Log.e(TAG, "No se pudo leer la sesion local", e)
-            null
-        }
+        val sessionData =
+            try {
+                authUseCase.getSessionData().firstOrNull()
+            } catch (e: Exception) {
+                Log.e(TAG, "No se pudo leer la sesion local", e)
+                null
+            }
 
         if (sessionData == null || sessionData.accessToken.isNullOrBlank()) {
             // Sin sesión no hay pantalla de roles posible: se mantiene el loading mientras

@@ -2,15 +2,16 @@ package com.gerardo.ecommerceappmvvm.data.dataSource.remote
 
 import com.gerardo.ecommerceappmvvm.core.Config
 import com.gerardo.ecommerceappmvvm.data.dataSource.local.datastore.TokenManager
+import javax.inject.Inject
 import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.Response
-import javax.inject.Inject
 
-class AuthInterceptor @Inject constructor(
+class AuthInterceptor
+@Inject
+constructor(
     private val tokenManager: TokenManager
 ) : Interceptor {
-
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
         val url = request.url.toString()

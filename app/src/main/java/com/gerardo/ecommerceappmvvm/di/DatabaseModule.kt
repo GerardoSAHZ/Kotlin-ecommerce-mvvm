@@ -13,7 +13,6 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {
-
     @Provides
     @Singleton
     fun provideDatabase(app: Application): EcommerceDB =
@@ -21,6 +20,5 @@ object DatabaseModule {
 
     @Provides
     @Singleton
-    fun provideCategoriesDao(db: EcommerceDB): CategoriesDao = db.categoriesDao() //crea y entrega la instancia del dao
-
+    fun provideCategoriesDao(db: EcommerceDB): CategoriesDao = db.categoriesDao() // crea y entrega la instancia del dao
 }

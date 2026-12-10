@@ -9,12 +9,11 @@ import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.category.Admi
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.AdminCategoryCreateScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update.AdminCategoryUpdateScreen
 
-
-fun NavGraphBuilder.AdminCategoryNavGraph(navController: NavHostController){
+fun NavGraphBuilder.AdminCategoryNavGraph(navController: NavHostController) {
     navigation<AppGraph.AdminCategory>(
         startDestination = AdminCategoryRoute.CategoryCreate
-    ){
-        composable<AdminCategoryRoute.CategoryCreate>{ //route = AdminCategoryScreen.CategoryCreate.route
+    ) {
+        composable<AdminCategoryRoute.CategoryCreate> { // route = AdminCategoryScreen.CategoryCreate.route
             AdminCategoryCreateScreen(
                 onBackClick = { navController.popBackStack() }
             )
@@ -24,5 +23,4 @@ fun NavGraphBuilder.AdminCategoryNavGraph(navController: NavHostController){
             AdminCategoryUpdateScreen(onBackClick = { navController.popBackStack() })
         }
     }
-
 }

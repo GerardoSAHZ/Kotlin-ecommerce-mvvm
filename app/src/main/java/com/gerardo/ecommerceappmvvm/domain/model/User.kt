@@ -1,8 +1,6 @@
 package com.gerardo.ecommerceappmvvm.domain.model
 
-
 import com.google.gson.annotations.SerializedName
-
 
 data class User(
     @SerializedName("id")val id: String? = null,
@@ -14,7 +12,7 @@ data class User(
     @SerializedName("image")val image: String? = null,
     @SerializedName("notification_token")val notificationToken: String? = null,
     @SerializedName("roless")val roles: List<Rol>? = null
-){
+) {
     /*fun toJson(): String = Gson().toJson(User(
         id,
         name,

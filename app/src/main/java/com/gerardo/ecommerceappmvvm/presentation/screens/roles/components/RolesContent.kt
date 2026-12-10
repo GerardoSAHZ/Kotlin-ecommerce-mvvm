@@ -24,43 +24,44 @@ import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
-fun RolesContent(
-    paddingValues: PaddingValues,
-    state: RolesUiState,
-    onRoleClick: (Rol) -> Unit
-) {
+fun RolesContent(paddingValues: PaddingValues, state: RolesUiState, onRoleClick: (Rol) -> Unit) {
     Box(
-        modifier = Modifier
+        modifier =
+        Modifier
             .padding(paddingValues = paddingValues)
             .fillMaxSize()
     ) {
         when {
-            state.isLoading -> ProgressBar(
-                modifier = Modifier.testTag(RolesTestTags.LOADING)
-            )
+            state.isLoading ->
+                ProgressBar(
+                    modifier = Modifier.testTag(RolesTestTags.LOADING)
+                )
 
-            state.roles.isEmpty() -> Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .testTag(RolesTestTags.EMPTY),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(text = stringResource(R.string.str_no_roles))
-            }
-
-            else -> LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                itemsIndexed(
-                    items = state.roles,
-                    key = { index, rol -> rol.id.ifBlank { "role_$index" } }
-                ) { _, rol ->
-                    RolesItem(rol = rol, onClick = { onRoleClick(rol) })
+            state.roles.isEmpty() ->
+                Column(
+                    modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .testTag(RolesTestTags.EMPTY),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(text = stringResource(R.string.str_no_roles))
                 }
-            }
+
+            else ->
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    itemsIndexed(
+                        items = state.roles,
+                        key = { index, rol -> rol.id.ifBlank { "role_$index" } }
+                    ) { _, rol ->
+                        RolesItem(rol = rol, onClick = { onRoleClick(rol) })
+                    }
+                }
         }
     }
 }
@@ -72,7 +73,8 @@ fun RolesContentPreview() {
     KotlinEcommerceMVVMTheme {
         RolesContent(
             paddingValues = PaddingValues(Dimens.spacingMd),
-            state = RolesUiState(
+            state =
+            RolesUiState(
                 roles = listOf(Rol(name = "CLIENT", route = "client_graph")),
                 isLoading = false
             ),

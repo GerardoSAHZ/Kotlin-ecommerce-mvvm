@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<baseline version="1.0">
+    <file name="build.gradle.kts">
+        <error line="39" column="37" source="standard:trailing-comma-on-call-site" />
+    </file>
+    <file name="src/androidTest/java/com/gerardo/ecommerceappmvvm/HiltTestRunner.kt">
+        <error line="14" column="9" source="standard:function-signature" />
+        <error line="15" column="9" source="standard:function-signature" />
+        <error line="16" column="9" source="standard:function-signature" />
+        <error line="16" column="26" source="standard:trailing-comma-on-declaration-site" />
+        <error line="16" column="27" source="standard:function-signature" />
+    </file>
+    <file name="src/androidTest/java/com/gerardo/ecommerceappmvvm/presentation/screens/roles/RolesScreenIntegrationTest.kt">
+        <error line="3" column="1" source="standard:import-ordering" />
+        <error line="119" column="14" source="standard:trailing-comma-on-call-site" />
+        <error line="195" column="66" source="standard:trailing-comma-on-call-site" />
+        <error line="218" column="9" source="standard:function-signature" />
+        <error line="219" column="9" source="standard:function-signature" />
+        <error line="219" column="42" source="standard:trailing-comma-on-declaration-site" />
+        <error line="219" column="43" source="standard:function-signature" />
+        <error line="225" column="56" source="standard:trailing-comma-on-call-site" />
+        <error line="239" column="53" source="standard:function-signature" />
+        <error line="244" column="1" source="standard:indent" />
+        <error line="245" column="1" source="standard:indent" />
+        <error line="246" column="1" source="standard:indent" />
+        <error line="247" column="1" source="standard:indent" />
+        <error line="247" column="34" source="standard:trailing-comma-on-call-site" />
+        <error line="248" column="1" source="standard:indent" />
+        <error line="248" column="18" source="standard:trailing-comma-on-call-site" />
+    </file>
+    <file name="src/androidTest/java/com/gerardo/ecommerceappmvvm/presentation/screens/roles/TestRepositoriesModule.kt">
+        <error line="3" column="1" source="standard:import-ordering" />
+        <error line="33" column="41" source="standard:trailing-comma-on-call-site" />
+        <error line="69" column="56" source="standard:function-signature" />
+        <error line="88" column="9" source="standard:function-signature" />
+        <error line="89" column="9" source="standard:function-signature" />
+        <error line="89" column="25" source="standard:trailing-comma-on-declaration-site" />
+        <error line="89" column="26" source="standard:function-signature" />
+        <error line="97" column="9" source="standard:function-signature" />
+        <error line="98" column="9" source="standard:function-signature" />
+        <error line="98" column="19" source="standard:trailing-comma-on-declaration-site" />
+        <error line="98" column="20" source="standard:function-signature" />
+        <error line="102" column="9" source="standard:function-signature" />
+        <error line="103" column="9" source="standard:function-signature" />
+        <error line="104" column="9" source="standard:function-signature" />
+        <error line="104" column="19" source="standard:trailing-comma-on-declaration-site" />
+        <error line="104" column="20" source="standard:function-signature" />
+        <error line="110" column="9" source="standard:function-signature" />
+        <error line="111" column="9" source="standard:function-signature" />
+        <error line="111" column="20" source="standard:trailing-comma-on-declaration-site" />
+        <error line="111" column="21" source="standard:function-signature" />
+        <error line="117" column="9" source="standard:function-signature" />
+        <error line="118" column="9" source="standard:function-signature" />
+        <error line="118" column="27" source="standard:trailing-comma-on-declaration-site" />
+        <error line="118" column="28" source="standard:function-signature" />
+        <error line="122" column="9" source="standard:function-signature" />
+        <error line="123" column="9" source="standard:function-signature" />
+        <error line="124" column="9" source="standard:function-signature" />
+        <error line="124" column="20" source="standard:trailing-comma-on-declaration-site" />
+        <error line="124" column="21" source="standard:function-signature" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/data/dataSource/local/dao/CategoriesDao.kt">
+        <error line="24" column="1" source="standard:max-line-length" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/data/dataSource/local/db/EcommerceDB.kt">
+        <error line="10" column="18" source="standard:discouraged-comment-location" />
+        <error line="13" column="1" source="standard:max-line-length" />
+        <error line="15" column="1" source="standard:max-line-length" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/data/dataSource/remote/AuthRemoteDataSourceImpl.kt">
+        <error line="8" column="1" source="standard:max-line-length" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/data/dataSource/remote/UsersRemoteDataSourceImpl.kt">
+        <error line="12" column="1" source="standard:max-line-length" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/data/dataSource/remote/service/AuthService.kt">
+        <error line="14" column="1" source="standard:max-line-length" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/data/dataSource/remote/service/UsersService.kt">
+        <error line="23" column="41" source="standard:discouraged-comment-location" />
+        <error line="24" column="33" source="standard:discouraged-comment-location" />
+        <error line="25" column="42" source="standard:discouraged-comment-location" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/di/NetworkModule.kt">
+        <error line="32" column="1" source="standard:max-line-length" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/domain/util/Resource.kt">
+        <error line="5" column="1" source="standard:max-line-length" />
+        <error line="7" column="1" source="standard:max-line-length" />
+        <error line="9" column="1" source="standard:max-line-length" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/components/DefaultButton.kt">
+        <error line="28" column="34" source="standard:discouraged-comment-location" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/components/DefaultTopBar.kt">
+        <error line="21" column="47" source="standard:discouraged-comment-location" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/components/ProgressBar.kt">
+        <error line="17" column="55" source="standard:discouraged-comment-location" />
+        <error line="18" column="67" source="standard:discouraged-comment-location" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/navigation/graph/admin/AdminNavGraph.kt">
+        <error line="19" column="1" source="standard:max-line-length" />
+        <error line="19" column="14" source="standard:discouraged-comment-location" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/navigation/graph/auth/AuthNavGraph.kt">
+        <error line="14" column="32" source="standard:discouraged-comment-location" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/navigation/graph/category/AdminCategoryNavGraph.kt">
+        <error line="12" column="21" source="standard:function-naming" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/navigation/graph/client/ClientNavGraph.kt">
+        <error line="16" column="1" source="standard:max-line-length" />
+        <error line="16" column="14" source="standard:discouraged-comment-location" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/navigation/graph/profile/ProfileNavGraph.kt">
+        <error line="11" column="21" source="standard:function-naming" />
+        <error line="12" column="35" source="standard:discouraged-comment-location" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/navigation/graph/root/RootNavGraph.kt">
+        <error line="13" column="14" source="standard:discouraged-comment-location" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/navigation/screen/admin/AdminScreen.kt">
+        <error line="22" column="28" source="standard:discouraged-comment-location" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/screens/admin/category/create/AdminCategoryCreateViewModel.kt">
+        <error line="38" column="1" source="standard:max-line-length" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/screens/admin/category/update/AdminCategoryUpdateViewModel.kt">
+        <error line="44" column="1" source="standard:max-line-length" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/screens/admin/home/components/AdminBottomBarItem.kt">
+        <error line="14" column="34" source="standard:discouraged-comment-location" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/screens/auth/login/LoginViewModel.kt">
+        <error line="9" column="1" source="standard:no-wildcard-imports" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/screens/auth/login/components/LoginContent.kt">
+        <error line="57" column="26" source="standard:discouraged-comment-location" />
+        <error line="58" column="38" source="standard:discouraged-comment-location" />
+        <error line="59" column="41" source="standard:discouraged-comment-location" />
+        <error line="60" column="31" source="standard:discouraged-comment-location" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/screens/auth/register/RegisterViewModel.kt">
+        <error line="125" column="1" source="standard:max-line-length" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/screens/client/home/ClientHomeScreen.kt">
+        <error line="14" column="1" source="standard:max-line-length" />
+        <error line="14" column="22" source="standard:parameter-list-wrapping" />
+        <error line="14" column="80" source="standard:parameter-list-wrapping" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/screens/client/home/components/ClientBottomBarItem.kt">
+        <error line="14" column="35" source="standard:discouraged-comment-location" />
+    </file>
+    <file name="src/main/java/com/gerardo/ecommerceappmvvm/presentation/screens/profile/update/ProfileUpdateViewModel.kt">
+        <error line="44" column="1" source="standard:max-line-length" />
+    </file>
+    <file name="src/test/java/com/gerardo/ecommerceappmvvm/presentation/screens/roles/RolesViewModelTest.kt">
+        <error line="3" column="1" source="standard:import-ordering" />
+        <error line="45" column="99" source="standard:function-signature" />
+        <error line="51" column="31" source="standard:trailing-comma-on-call-site" />
+        <error line="68" column="107" source="standard:function-signature" />
+        <error line="77" column="22" source="standard:trailing-comma-on-call-site" />
+        <error line="83" column="1" source="standard:max-line-length" />
+        <error line="89" column="90" source="standard:function-signature" />
+        <error line="98" column="22" source="standard:trailing-comma-on-call-site" />
+        <error line="111" column="115" source="standard:function-signature" />
+        <error line="119" column="22" source="standard:trailing-comma-on-call-site" />
+        <error line="130" column="107" source="standard:function-signature" />
+        <error line="138" column="22" source="standard:trailing-comma-on-call-site" />
+        <error line="149" column="112" source="standard:function-signature" />
+        <error line="159" column="115" source="standard:function-signature" />
+        <error line="163" column="83" source="standard:trailing-comma-on-call-site" />
+        <error line="172" column="79" source="standard:function-signature" />
+        <error line="185" column="77" source="standard:function-signature" />
+        <error line="198" column="87" source="standard:function-signature" />
+        <error line="211" column="82" source="standard:function-signature" />
+        <error line="227" column="84" source="standard:function-signature" />
+        <error line="242" column="89" source="standard:function-signature" />
+        <error line="251" column="32" source="standard:trailing-comma-on-call-site" />
+        <error line="258" column="95" source="standard:function-signature" />
+        <error line="267" column="32" source="standard:trailing-comma-on-call-site" />
+        <error line="274" column="91" source="standard:function-signature" />
+        <error line="287" column="74" source="standard:function-signature" />
+        <error line="289" column="50" source="standard:trailing-comma-on-call-site" />
+        <error line="298" column="71" source="standard:function-signature" />
+        <error line="301" column="39" source="standard:trailing-comma-on-call-site" />
+    </file>
+    <file name="src/test/java/com/gerardo/ecommerceappmvvm/util/MainDispatcherRule.kt">
+        <error line="14" column="76" source="standard:trailing-comma-on-declaration-site" />
+    </file>
+</baseline>

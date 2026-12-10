@@ -11,11 +11,10 @@ import retrofit2.http.Part
 import retrofit2.http.Path
 
 interface UsersService {
-
     @PUT("users/{id}") // http:// 192.168.137.1:3000/users  -> POST
     suspend fun update(
         @Path("id") id: String,
-        @Body user: User,
+        @Body user: User
     ): Response<User>
 
     @Multipart
@@ -25,6 +24,6 @@ interface UsersService {
         @Path("id") id: String, // path para enviar parametros en la url
         @Part("name") name: RequestBody, // requestBody para enviar objetos complejos como User o cualquier otro objeto
         @Part("lastname") lastname: RequestBody,
-        @Part("phone") phone: RequestBody,
+        @Part("phone") phone: RequestBody
     ): Response<User>
 }

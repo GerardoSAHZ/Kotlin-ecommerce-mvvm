@@ -3,7 +3,7 @@ package com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update.
 import com.gerardo.ecommerceappmvvm.domain.model.Category
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update.AdminCategoryUpdateState
 
-fun AdminCategoryUpdateState.toCategory(): Category{
+fun AdminCategoryUpdateState.toCategory(): Category {
     return Category(
         name = name,
         description = description

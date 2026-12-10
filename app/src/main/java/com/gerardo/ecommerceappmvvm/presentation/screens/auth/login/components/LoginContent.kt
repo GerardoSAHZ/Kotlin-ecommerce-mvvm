@@ -1,6 +1,7 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,14 +11,19 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,44 +32,40 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.gerardo.ecommerceappmvvm.R
-import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultButton
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTextField
-import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.text.input.ImeAction
 import com.gerardo.ecommerceappmvvm.presentation.components.ProgressBar
 import com.gerardo.ecommerceappmvvm.presentation.components.doneFocusActions
 import com.gerardo.ecommerceappmvvm.presentation.components.nextFocusActions
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginUiState
+import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
+import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
-//vm: LoginViewModel = hiltViewModel(), solicita un vm y hilt es el encargado de intancialo
+// vm: LoginViewModel = hiltViewModel(), solicita un vm y hilt es el encargado de intancialo
 @Composable
 fun LoginContent(
     paddingValues: PaddingValues,
-    state: LoginUiState,                   // Recibe el estado puro
-    onEmailChange: (String) -> Unit,     // Evento: cambio de email
-    onPasswordChange: (String) -> Unit,  // Evento: cambio de password
-    onLoginClick: () -> Unit,            // Evento: clic en login
-    onNavigateToRegister: () -> Unit     // Evento: clic en registrarse
-){
+    state: LoginUiState, // Recibe el estado puro
+    onEmailChange: (String) -> Unit, // Evento: cambio de email
+    onPasswordChange: (String) -> Unit, // Evento: cambio de password
+    onLoginClick: () -> Unit, // Evento: clic en login
+    // Evento: clic en registrarse
+    onNavigateToRegister: () -> Unit
+) {
     val focusManager = LocalFocusManager.current
 
     Box(
-        modifier = Modifier
+        modifier =
+        Modifier
             .padding(paddingValues = paddingValues)
             .fillMaxSize()
     ) {
@@ -72,14 +74,16 @@ fun LoginContent(
             contentDescription = "Imagen de fondo",
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop,
-            colorFilter = ColorFilter.colorMatrix(
+            colorFilter =
+            ColorFilter.colorMatrix(
                 ColorMatrix().apply {
                     setToScale(0.5f, 0.5f, 0.5f, 1f)
                 }
             )
         )
         Column(
-            modifier = Modifier
+            modifier =
+            Modifier
                 .fillMaxWidth()
                 .padding(top = 50.dp),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -87,7 +91,8 @@ fun LoginContent(
             Image(
                 painter = painterResource(id = R.drawable.shopping_cart),
                 contentDescription = "Logo",
-                modifier = Modifier
+                modifier =
+                Modifier
                     .height(100.dp)
                     .width(100.dp)
             )
@@ -100,19 +105,23 @@ fun LoginContent(
             )
             Spacer(modifier = Modifier.weight(1f))
             Card(
-                modifier = Modifier
-                    //.height(330.dp) si  no usamos height, se adapta al contenido
+                modifier =
+                Modifier
+                    // .height(330.dp) si  no usamos height, se adapta al contenido
                     .fillMaxWidth(),
-                shape = RoundedCornerShape(
+                shape =
+                RoundedCornerShape(
                     topEnd = Dimens.spacingXXl,
                     topStart = Dimens.spacingXXl
                 ),
-                colors = CardDefaults.cardColors(
+                colors =
+                CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f)
                 )
             ) {
                 Column(
-                    modifier = Modifier
+                    modifier =
+                    Modifier
                         .systemBarsPadding()
                         .imePadding()
                         .padding(Dimens.spacingXl)
@@ -134,7 +143,7 @@ fun LoginContent(
                         keyboardType = KeyboardType.Email,
                         imeAction = ImeAction.Next,
                         keyboardActions = nextFocusActions(focusManager),
-                        errorText = state.emailErrorResId?.let{stringResource(id = it)}
+                        errorText = state.emailErrorResId?.let { stringResource(id = it) }
                     )
                     DefaultTextField(
                         value = state.password,
@@ -146,19 +155,21 @@ fun LoginContent(
                         hideText = true,
                         imeAction = ImeAction.Done,
                         keyboardActions = doneFocusActions(focusManager) { onLoginClick() },
-                        errorText = state.passwordErrorResId?.let{stringResource(id = it)}
+                        errorText = state.passwordErrorResId?.let { stringResource(id = it) }
                     )
                     Spacer(modifier = Modifier.height(Dimens.spacingMd))
 
-                    if (state.isLoading){
+                    if (state.isLoading) {
                         ProgressBar(
                             color = MaterialTheme.colorScheme.secondary,
                             trackColor = MaterialTheme.colorScheme.secondaryContainer
                         )
-                    }else{
+                    } else {
                         DefaultButton(
-                            onClick =  onLoginClick, //Si no usas { }, el código se ejecutaría en ese mismo instante, lo cual sería incorrecto. y tambien porque es un bloque de codigo a ejecutar
-                            modifier = Modifier
+                            // Si no usas { }, el código se ejecuta al instante; debe ser un bloque
+                            onClick = onLoginClick,
+                            modifier =
+                            Modifier
                                 .fillMaxWidth()
                                 .height(Dimens.buttonHeight),
                             text = stringResource(R.string.str_login),
@@ -168,7 +179,8 @@ fun LoginContent(
 
                     Spacer(modifier = Modifier.height(Dimens.spacingMd))
                     Row(
-                        modifier = Modifier
+                        modifier =
+                        Modifier
                             .fillMaxWidth(),
                         horizontalArrangement = Arrangement.Center
                     ) {
@@ -176,16 +188,14 @@ fun LoginContent(
                         Spacer(modifier = Modifier.width(Dimens.spacingSm))
                         Text(
                             text = stringResource(R.string.str_register),
-                            modifier = Modifier.clickable { onNavigateToRegister()},
+                            modifier = Modifier.clickable { onNavigateToRegister() },
                             color = MaterialTheme.colorScheme.secondary
                         )
                     }
-
                 }
             }
         }
     }
-
 }
 
 //region Preview
@@ -195,13 +205,14 @@ fun LoginContentPreview() {
     KotlinEcommerceMVVMTheme {
         LoginContent(
             paddingValues = PaddingValues(Dimens.spacingMd),
-            state = LoginUiState(
+            state =
+            LoginUiState(
                 emailErrorResId = R.string.str_email_error
             ),
             onEmailChange = {},
             onPasswordChange = {},
             onLoginClick = {},
-            onNavigateToRegister = {},
+            onNavigateToRegister = {}
         )
     }
 }

@@ -4,8 +4,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 object Dimens {
-
-    /* ---------------- SPACING (dp) ---------------- */
+    // ---------------- SPACING (dp) ----------------
     val spacingXs = 4.dp
     val spacingSm = 8.dp
     val spacingMd = 16.dp
@@ -13,7 +12,7 @@ object Dimens {
     val spacingXl = 32.dp
     val spacingXXl = 40.dp
 
-    /* ---------------- TEXT SIZES (sp) ---------------- */
+    // ---------------- TEXT SIZES (sp) ----------------
 
     val textXs = 10.sp
     val textSm = 12.sp
@@ -26,7 +25,7 @@ object Dimens {
 
     val buttonHeight = 56.dp
 
-    /* ---------------- Corner SIZES (dp) ---------------- */
+    // ---------------- Corner SIZES (dp) ----------------
 
     val cornerSm = 8.dp
     val cornerMd = 16.dp
@@ -34,8 +33,7 @@ object Dimens {
     val cornerXl = 40.dp
     val cornerXxl = 48.dp
 
-
-    val ContainerMargin = 20.dp  // mobile side margin
+    val ContainerMargin = 20.dp // mobile side margin
     val Gutter = 16.dp
     val CardGap = 24.dp
 

@@ -1,7 +1,7 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update
 
-import androidx.compose.runtime.Composable
 import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
@@ -16,11 +16,7 @@ import com.gerardo.ecommerceappmvvm.ui.theme.Gray200
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
-fun AdminCategoryUpdateScreen(
-    onBackClick: () -> Unit,
-    vm: AdminCategoryUpdateViewModel = hiltViewModel()
-) {
-
+fun AdminCategoryUpdateScreen(onBackClick: () -> Unit, vm: AdminCategoryUpdateViewModel = hiltViewModel()) {
     //region properties
     val stateDialog = remember { mutableStateOf(false) }
     vm.resultingActivityHandler.handle()
@@ -29,7 +25,7 @@ fun AdminCategoryUpdateScreen(
     Scaffold(
         topBar = {
             DefaultTopBar(
-                title = stringResource( id=R.string.str_update_category),
+                title = stringResource(id = R.string.str_update_category),
                 upAvailable = true,
                 onBackClick = onBackClick
             )
@@ -39,30 +35,31 @@ fun AdminCategoryUpdateScreen(
         AdminCategoryUpdateContent(
             paddingValues = paddingValues,
             state = vm.state,
-            onUpdateClick = {vm.onUpdateCategory()},
-            onNameInput = {vm.onNameInput(it)},
-            onDescriptionInput = {vm.onDescriptionInput(it)},
-            onOpenDialog = {stateDialog.value = true}
-
+            onUpdateClick = { vm.onUpdateCategory() },
+            onNameInput = { vm.onNameInput(it) },
+            onDescriptionInput = { vm.onDescriptionInput(it) },
+            onOpenDialog = { stateDialog.value = true }
         )
 
-        if (stateDialog.value){
+        if (stateDialog.value) {
             DialogCapturePicture(
                 showDialog = true,
-                onDismiss = {stateDialog.value = false },
+                onDismiss = { stateDialog.value = false },
                 takePhoto = {
                     stateDialog.value = false
                     vm.takePhoto()
                 },
                 pickImage = {
                     stateDialog.value = false
-                    vm.pickImage()}
+                    vm.pickImage()
+                }
             )
         }
         ResourceHandler(
             vm.categoryResponse,
             onSuccess = {},
-            successMessage = R.string.str_update_user)
+            successMessage = R.string.str_update_user
+        )
     }
 }
 

@@ -38,19 +38,18 @@ fun AdminCategoryListItem(
     isDeleting: Boolean = false,
     gson: Gson = Gson()
 ) {
-
     Column(
-        modifier = Modifier
+        modifier =
+        Modifier
             .padding(start = Dimens.spacingLg, end = Dimens.spacingLg, top = Dimens.spacingMd)
             .height(90.dp)
     ) {
-
         Row(
             verticalAlignment = Alignment.CenterVertically
         ) {
-
             AsyncImage(
-                modifier = Modifier
+                modifier =
+                Modifier
                     .size(70.dp)
                     .clip(RoundedCornerShape(Dimens.cornerSm)),
                 model = category.image,
@@ -58,11 +57,11 @@ fun AdminCategoryListItem(
             )
             Spacer(modifier = Modifier.width(Dimens.spacingMd))
             Column(
-                modifier = Modifier
+                modifier =
+                Modifier
                     .weight(1f)
                     .padding(start = Dimens.spacingMd)
             ) {
-
                 DefaultText(
                     text = category.name,
                     color = Color.Black,
@@ -87,14 +86,13 @@ fun AdminCategoryListItem(
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-
                 IconButton(
-                    onClick = { onEditClick(gson.toJson(category))},
+                    onClick = { onEditClick(gson.toJson(category)) },
                     enabled = !isDeleting
-                ){
+                ) {
                     Image(
                         modifier = Modifier.size(Dimens.IconSizeMd),
-                        painter = painterResource(id =  R.drawable.edit),
+                        painter = painterResource(id = R.drawable.edit),
                         contentDescription = "Edit"
                     )
                 }
@@ -110,10 +108,10 @@ fun AdminCategoryListItem(
                     IconButton(
                         onClick = { category.id?.let { onDeleteClick(it) } },
                         enabled = !isDeleting
-                    ){
+                    ) {
                         Image(
                             modifier = Modifier.size(Dimens.IconSizeMd),
-                            painter = painterResource(id =  R.drawable.trash),
+                            painter = painterResource(id = R.drawable.trash),
                             contentDescription = "Delete"
                         )
                     }
@@ -124,7 +122,7 @@ fun AdminCategoryListItem(
         HorizontalDivider(
             modifier = Modifier.padding(start = 16.dp),
             thickness = 1.dp,
-            color = Color.LightGray,
+            color = Color.LightGray
         )
     }
 }
@@ -135,12 +133,12 @@ fun AdminCategoryListItem(
 fun AdminCategoryListItemPreview() {
     KotlinEcommerceMVVMTheme {
         AdminCategoryListItem(
-            category = Category(
+            category =
+            Category(
                 id = "1",
                 name = "Jardin",
                 description = "Todo para tu Jardin"
-            ))
+            )
+        )
     }
 }
-
-

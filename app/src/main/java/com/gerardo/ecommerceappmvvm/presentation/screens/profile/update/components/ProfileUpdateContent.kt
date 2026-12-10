@@ -1,6 +1,5 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.components
 
-
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -17,16 +16,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.ColorMatrix
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
-import com.gerardo.ecommerceappmvvm.R
-import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
-import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Phone
@@ -34,22 +23,31 @@ import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultButton
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTextField
 import com.gerardo.ecommerceappmvvm.presentation.components.doneFocusActions
 import com.gerardo.ecommerceappmvvm.presentation.components.nextFocusActions
 import com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.ProfileUpdateState
-
+import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
+import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
 fun ProfileUpdateContent(
@@ -62,11 +60,11 @@ fun ProfileUpdateContent(
     onOpenDialog: () -> Unit,
     onUpdateClick: () -> Unit
 ) {
-
     val focusManager = LocalFocusManager.current
 
     Box(
-        modifier = Modifier
+        modifier =
+        Modifier
             .fillMaxSize()
     ) {
         Image(
@@ -74,24 +72,28 @@ fun ProfileUpdateContent(
             painter = painterResource(id = R.drawable.profile_background),
             contentDescription = "Profile Background",
             contentScale = ContentScale.Crop,
-            colorFilter = ColorFilter.colorMatrix(
+            colorFilter =
+            ColorFilter.colorMatrix(
                 ColorMatrix().apply {
                     setToScale(0.6f, 0.6f, 0.6f, 1f)
                 }
             )
         )
-        Column(modifier = Modifier
-            .fillMaxSize()
-            .padding(paddingValues = paddingValues)
+        Column(
+            modifier =
+            Modifier
+                .fillMaxSize()
+                .padding(paddingValues = paddingValues)
         ) {
             Spacer(modifier = Modifier.height(Dimens.spacingXXl))
 
-            val imageModifier = Modifier
-                .padding(top = Dimens.spacingXXl)
-                .size(150.dp)
-                .clip(CircleShape)
-                .align(Alignment.CenterHorizontally)
-                .clickable{ onOpenDialog()}
+            val imageModifier =
+                Modifier
+                    .padding(top = Dimens.spacingXXl)
+                    .size(150.dp)
+                    .clip(CircleShape)
+                    .align(Alignment.CenterHorizontally)
+                    .clickable { onOpenDialog() }
 
             if (!state.image.isNullOrEmpty()) {
                 AsyncImage(
@@ -100,7 +102,7 @@ fun ProfileUpdateContent(
                     modifier = imageModifier,
                     contentScale = ContentScale.Crop
                 )
-            }else{
+            } else {
                 Image(
                     modifier = imageModifier,
                     painter = painterResource(id = R.drawable.user_image),
@@ -111,21 +113,25 @@ fun ProfileUpdateContent(
             Spacer(modifier = Modifier.weight(1f))
 
             Card(
-                modifier = Modifier
+                modifier =
+                Modifier
                     .fillMaxWidth()
                     .padding(vertical = Dimens.spacingMd),
-                shape = RoundedCornerShape(
+                shape =
+                RoundedCornerShape(
                     topEnd = Dimens.cornerXl,
                     topStart = Dimens.cornerXl
                 ),
-                colors = CardDefaults.cardColors(
+                colors =
+                CardDefaults.cardColors(
                     containerColor = Color.White.copy(alpha = 0.7f)
                 )
             ) {
                 Column(
-                    modifier = Modifier
+                    modifier =
+                    Modifier
                         .padding(Dimens.spacingLg)
-                        //.systemBarsPadding()
+                        // .systemBarsPadding()
                         .imePadding()
                         .verticalScroll(rememberScrollState())
                 ) {
@@ -139,7 +145,7 @@ fun ProfileUpdateContent(
                     DefaultTextField(
                         modifier = Modifier.fillMaxWidth(),
                         value = state.name,
-                        onValueChange = {onNameInput(it)},
+                        onValueChange = { onNameInput(it) },
                         label = stringResource(id = R.string.str_names),
                         icon = Icons.Outlined.Person,
                         imeAction = ImeAction.Next,
@@ -148,7 +154,7 @@ fun ProfileUpdateContent(
                     DefaultTextField(
                         modifier = Modifier.fillMaxWidth(),
                         value = state.lastname,
-                        onValueChange = {onLastnameInput(it)},
+                        onValueChange = { onLastnameInput(it) },
                         label = stringResource(id = R.string.str_last_names),
                         icon = Icons.Default.Person,
                         imeAction = ImeAction.Next,
@@ -157,7 +163,7 @@ fun ProfileUpdateContent(
                     DefaultTextField(
                         modifier = Modifier.fillMaxWidth(),
                         value = state.phone,
-                        onValueChange = {onPhoneInput(it)},
+                        onValueChange = { onPhoneInput(it) },
                         label = stringResource(id = R.string.str_phone),
                         icon = Icons.Default.Phone,
                         keyboardType = KeyboardType.Phone,
@@ -169,15 +175,13 @@ fun ProfileUpdateContent(
                     DefaultButton(
                         modifier = Modifier.fillMaxWidth(),
                         text = stringResource(id = R.string.str_confirm),
-                        onClick = {onUpdateClick()}
+                        onClick = { onUpdateClick() }
                     )
                 }
             }
         }
     }
-
 }
-
 
 //region Preview
 @Preview(showBackground = true, showSystemUi = true)

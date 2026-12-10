@@ -12,16 +12,15 @@ import com.gerardo.ecommerceappmvvm.presentation.screens.admin.home.components.A
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
 fun AdminHomeScreen(navController: NavHostController = rememberNavController()) {
-
-    val navBackStackEntry = navController.currentBackStackEntryAsState().value //devuelve el navBackStackEntry actual
-    val currentDestination = navBackStackEntry?.destination //devuelve el destino actual
+    val navBackStackEntry = navController.currentBackStackEntryAsState().value // devuelve el navBackStackEntry actual
+    val currentDestination = navBackStackEntry?.destination // devuelve el destino actual
 
     Scaffold(
         bottomBar = {
             AdminBottomBar(
                 onItemClick = { screen ->
-                    navController.navigate(screen.route){
-                        popUpTo(navController.graph.startDestinationId){
+                    navController.navigate(screen.route) {
+                        popUpTo(navController.graph.startDestinationId) {
                             saveState = true
                         }
                         launchSingleTop = true
@@ -31,7 +30,7 @@ fun AdminHomeScreen(navController: NavHostController = rememberNavController()) 
                 currentDestination = currentDestination
             )
         }
-    ){
+    ) {
         AdminNavGraph(navController = navController)
     }
 }

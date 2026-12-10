@@ -8,6 +8,7 @@ plugins {
     id("com.google.devtools.ksp")
     id("com.google.dagger.hilt.android")
     alias(libs.plugins.detekt)
+    alias(libs.plugins.ktlint)
 }
 
 android {
@@ -35,7 +36,7 @@ android {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "proguard-rules.pro",
             )
         }
     }
@@ -62,6 +63,12 @@ detekt {
     baseline = file("$rootDir/config/detekt/baseline.xml")
 }
 
+ktlint {
+    android.set(true)
+    ignoreFailures.set(false)
+    baseline.set(file("$rootDir/config/ktlint/baseline.xml"))
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -86,35 +93,35 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
-    //navgraph
+    // navgraph
     implementation(libs.navigation.compose)
-    //daggerHilt
+    // daggerHilt
     implementation(libs.hilt.android)
     implementation(libs.hilt.navigation.compose)
     ksp(libs.hilt.compiler)
 
-    //Gson
-    implementation( libs.gson)
-    //retrofit
+    // Gson
+    implementation(libs.gson)
+    // retrofit
     implementation(libs.converter.gson)
     implementation(libs.retrofit)
-    //Moshi
+    // Moshi
     implementation(libs.moshi)
-    //DataStore
+    // DataStore
     implementation(libs.datastorePreferences)
-    //AsyncImage Coil
+    // AsyncImage Coil
     implementation(libs.coil.async.image)
 
-    //Files Transformation
+    // Files Transformation
     implementation(libs.commons.io)
 
-    //Serialization
+    // Serialization
     implementation(libs.kotlinx.serialization.json)
 
-    //Room
+    // Room
     implementation(libs.androidx.room.runtime)
     ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.room.ktx)
-    //okhttp
+    // okhttp
     implementation(libs.logging.interceptor) // 👈 Agrega esta línea
 }

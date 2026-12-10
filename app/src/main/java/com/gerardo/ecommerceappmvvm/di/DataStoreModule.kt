@@ -16,16 +16,13 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object DataStoreModule {
-
     @Provides
     @Singleton
-     fun providePreferenceDataStore(@ApplicationContext context: Context): DataStore<Preferences> =
-         PreferenceDataStoreFactory.create(
-             produceFile = {
-                 context.preferencesDataStoreFile(AUTH_PREFERENCE)
-             }
-         )
-
+    fun providePreferenceDataStore(@ApplicationContext context: Context): DataStore<Preferences> = PreferenceDataStoreFactory.create(
+        produceFile = {
+            context.preferencesDataStoreFile(AUTH_PREFERENCE)
+        }
+    )
 
     /*@Provides
     @Singleton

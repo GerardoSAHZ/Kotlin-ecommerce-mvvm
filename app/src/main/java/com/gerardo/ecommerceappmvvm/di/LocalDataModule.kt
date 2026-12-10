@@ -12,18 +12,12 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-
 abstract class LocalDataModule {
+    @Binds
+    @Singleton
+    abstract fun bindAuthLocalDataSource(impl: AuthLocalDataSourceImpl): AuthLocalDataSource
 
     @Binds
     @Singleton
-    abstract fun bindAuthLocalDataSource(
-        impl: AuthLocalDataSourceImpl
-    ): AuthLocalDataSource
-
-    @Binds
-    @Singleton
-    abstract fun bindCategoriesLocalDataSource(
-        impl: CategoriesLocalDataSourceImpl
-    ): CategoriesLocalDataSource
+    abstract fun bindCategoriesLocalDataSource(impl: CategoriesLocalDataSourceImpl): CategoriesLocalDataSource
 }
