@@ -1,4 +1,4 @@
-package com.gerardo.ecommerceappmvvm.data.dataSource.remote.service
+﻿package com.gerardo.ecommerceappmvvm.data.dataSource.remote.service
 
 import com.gerardo.ecommerceappmvvm.data.dataSource.remote.model.RefreshTokenRequest
 import com.gerardo.ecommerceappmvvm.data.dataSource.remote.model.TokenResponse
@@ -11,7 +11,7 @@ import retrofit2.http.FormUrlEncoded
 import retrofit2.http.POST
 
 interface AuthService {
-    // Envía datos en formato application/x-www-form-urlencoded (campos sencillos)
+    // EnvÃ­a datos en formato application/x-www-form-urlencoded (campos sencillos)
     @FormUrlEncoded
     @POST("auth/login") // http:// 192.168.137.1:3000/auth/login  -> POST
     suspend fun login(
@@ -29,6 +29,6 @@ interface AuthService {
 }
 
 /*
-@Field se usa para enviar datos al servidor en un formato específico como application/x-www-form-urlencoded). Cuando vas a enviar datos sencillos y sueltos
-@Body Usalo cuando vas a enviar objetos complejos.
+// @Field: datos sencillos en formato application/x-www-form-urlencoded.
+// @Body: objetos complejos serializados (p. ej. JSON).
  */

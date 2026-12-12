@@ -1,4 +1,4 @@
-package com.gerardo.ecommerceappmvvm.di
+﻿package com.gerardo.ecommerceappmvvm.di
 
 import com.gerardo.ecommerceappmvvm.data.dataSource.remote.AuthRemoteDataSource
 import com.gerardo.ecommerceappmvvm.data.dataSource.remote.AuthRemoteDataSourceImpl
@@ -21,7 +21,7 @@ object RemoteDataModule {
     @Provides
     @Singleton
     fun provideAuthRemoteDataSource(authService: AuthService): AuthRemoteDataSource = AuthRemoteDataSourceImpl(authService)
-    // "Hilt, cuando cualquier otra clase de la app (como un Repositorio) te pida la interfaz AuthRemoteDataSource, tú dale un objeto de tipo AuthRemoteDataSourceImpl".
+    // Hilt: cuando se pida AuthRemoteDataSource, entrega AuthRemoteDataSourceImpl.
 
     @Provides
     @Singleton

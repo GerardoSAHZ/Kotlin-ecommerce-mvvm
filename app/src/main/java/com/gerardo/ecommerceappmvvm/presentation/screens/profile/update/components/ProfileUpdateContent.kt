@@ -1,4 +1,4 @@
-package com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.components
+﻿package com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -55,7 +55,6 @@ fun ProfileUpdateContent(
     state: ProfileUpdateState,
     onNameInput: (String) -> Unit,
     onLastnameInput: (String) -> Unit,
-    onImageInput: (String) -> Unit,
     onPhoneInput: (String) -> Unit,
     onOpenDialog: () -> Unit,
     onUpdateClick: () -> Unit
@@ -193,7 +192,6 @@ fun ProfileContentPreview() {
             state = ProfileUpdateState(),
             onNameInput = {},
             onLastnameInput = {},
-            onImageInput = {},
             onPhoneInput = {},
             onOpenDialog = {},
             onUpdateClick = {}

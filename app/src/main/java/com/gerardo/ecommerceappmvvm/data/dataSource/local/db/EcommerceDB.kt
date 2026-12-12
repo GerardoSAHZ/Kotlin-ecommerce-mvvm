@@ -1,4 +1,4 @@
-package com.gerardo.ecommerceappmvvm.data.dataSource.local.db
+﻿package com.gerardo.ecommerceappmvvm.data.dataSource.local.db
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
@@ -11,12 +11,14 @@ import com.gerardo.ecommerceappmvvm.data.dataSource.local.entity.CategoryEntity
     version = 1,
     exportSchema = false
 )
-// Clase abstracta que extiende de RoomDatabase; le indica a Room cómo proveer acceso al DAO.
+// Clase abstracta que extiende de RoomDatabase; le indica a Room cÃ³mo proveer acceso al DAO.
 abstract class EcommerceDB : RoomDatabase() {
 
-    // DAO para Category: interfaz con los métodos para acceder a la base de datos.
+    // DAO para Category: interfaz con los mÃ©todos para acceder a la base de datos.
     abstract fun categoriesDao(): CategoriesDao
 }
 
 // CategoriesDao Es  la interfaz donde definiste las consultas SQL
-// Se usa abstract porque tú solo defines la estructura (el contrato) y Room genera todoel código de implementación en tiempo de compilación.
+// Se usa abstract porque solo define la estructura (el contrato);
+// Room genera la implementacion en tiempo de compilacion.
+// Se usa abstract porque solo define la estructura (el contrato);

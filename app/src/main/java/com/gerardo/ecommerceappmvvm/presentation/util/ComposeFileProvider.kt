@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.graphics.Bitmap
 import android.net.Uri
+import android.util.Log
 import androidx.core.content.FileProvider
 import com.gerardo.ecommerceappmvvm.R
 import java.io.File
@@ -14,6 +15,9 @@ import org.apache.commons.io.FileUtils
 
 class ComposeFileProvider : FileProvider(R.xml.file_paths) {
     companion object {
+        private const val TAG = "ComposeFileProvider"
+
+        @Suppress("TooGenericExceptionCaught")
         fun createFileFromUri(context: Context, uri: Uri): File? {
             return try {
                 val stream = context.contentResolver.openInputStream(uri)
@@ -26,7 +30,7 @@ class ComposeFileProvider : FileProvider(R.xml.file_paths) {
                 FileUtils.copyInputStreamToFile(stream, file)
                 file
             } catch (e: Exception) {
-                e.printStackTrace()
+                Log.e(TAG, "Error creating file from uri", e)
                 null
             }
         }

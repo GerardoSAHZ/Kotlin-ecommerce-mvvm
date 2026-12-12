@@ -1,4 +1,4 @@
-package com.gerardo.ecommerceappmvvm.ui.theme
+﻿package com.gerardo.ecommerceappmvvm.ui.theme
 
 import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -61,12 +61,7 @@ private val LightColorScheme =
     )
 
 @Composable
-fun KotlinEcommerceMVVMTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
-) {
+fun KotlinEcommerceMVVMTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
 
     val view = LocalView.current
