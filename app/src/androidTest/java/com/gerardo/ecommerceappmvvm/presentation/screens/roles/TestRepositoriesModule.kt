@@ -12,13 +12,13 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.components.SingletonComponent
 import dagger.hilt.testing.TestInstallIn
+import java.io.File
+import javax.inject.Singleton
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
-import java.io.File
-import javax.inject.Singleton
 
 /**
  * Sustituye a RepositoryModule en tests. Evita DataStore/red: la sesiÃ³n se
@@ -30,7 +30,7 @@ import javax.inject.Singleton
 @Module
 @TestInstallIn(
     components = [SingletonComponent::class],
-    replaces = [RepositoryModule::class],
+    replaces = [RepositoryModule::class]
 )
 object TestRepositoriesModule {
     @Provides
@@ -66,11 +66,10 @@ class FakeAuthRepository : AuthRepository {
         sessionReadGate = CompletableDeferred<Unit>()
     }
 
-    override fun getSessionData(): Flow<AuthResponse> =
-        flow {
-            sessionReadGate.await() //
-            emit(session.value)
-        }
+    override fun getSessionData(): Flow<AuthResponse> = flow {
+        sessionReadGate.await() //
+        emit(session.value)
+    }
 
     override suspend fun saveSession(authResponse: AuthResponse) {
         session.value = authResponse
@@ -84,45 +83,25 @@ class FakeAuthRepository : AuthRepository {
         session.value = session.value.copy(user = user)
     }
 
-    override suspend fun login(
-        email: String,
-        password: String,
-    ): Resource<AuthResponse> = Resource.Success(session.value)
+    override suspend fun login(email: String, password: String): Resource<AuthResponse> = Resource.Success(session.value)
 
     override suspend fun register(user: User): Resource<AuthResponse> = Resource.Success(AuthResponse(user = user))
 }
 
 private class FakeUsersRepository : UsersRepository {
-    override suspend fun update(
-        id: String,
-        user: User,
-    ): Resource<User> = Resource.Success(user)
+    override suspend fun update(id: String, user: User): Resource<User> = Resource.Success(user)
 
-    override suspend fun updatewithImage(
-        id: String,
-        user: User,
-        file: File,
-    ): Resource<User> = Resource.Success(user)
+    override suspend fun updatewithImage(id: String, user: User, file: File): Resource<User> = Resource.Success(user)
 }
 
 private class FakeCategoriesRepository : CategoriesRepository {
-    override suspend fun create(
-        category: Category,
-        file: File?,
-    ): Resource<Category> = Resource.Success(category)
+    override suspend fun create(category: Category, file: File?): Resource<Category> = Resource.Success(category)
 
     override fun getCategories(): Flow<Resource<List<Category>>> = flowOf(Resource.Success(emptyList()))
 
-    override suspend fun update(
-        id: String,
-        category: Category,
-    ): Resource<Category> = Resource.Success(category)
+    override suspend fun update(id: String, category: Category): Resource<Category> = Resource.Success(category)
 
-    override suspend fun updateWithImage(
-        id: String,
-        category: Category,
-        file: File?,
-    ): Resource<Category> = Resource.Success(category)
+    override suspend fun updateWithImage(id: String, category: Category, file: File?): Resource<Category> = Resource.Success(category)
 
     override suspend fun delete(id: String): Resource<Unit> = Resource.Success(Unit)
 }
