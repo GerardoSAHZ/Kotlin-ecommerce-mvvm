@@ -3,10 +3,6 @@
   <ManuallySuppressedIssues/>
   <CurrentIssues>
     <ID>CyclomaticComplexMethod:RegisterViewModel.kt$RegisterViewModel$private fun validateForm(): Boolean</ID>
-    <ID>FunctionNaming:DefaultTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DefaultTopBar(title: String, upAvailable: Boolean = false, onBackClick: (() -&gt; Unit)? = null)</ID>
-    <ID>FunctionNaming:ProfileUpdateContent.kt$@Composable fun ProfileUpdateContent( paddingValues: PaddingValues, state: ProfileUpdateState, onNameInput: (String) -&gt; Unit, onLastnameInput: (String) -&gt; Unit, onPhoneInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit, onUpdateClick: () -&gt; Unit )</ID>
-    <ID>FunctionNaming:ProfileUpdateContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun ProfileContentPreview()</ID>
-    <ID>FunctionNaming:Theme.kt$@Composable fun KotlinEcommerceMVVMTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -&gt; Unit)</ID>
     <ID>LongMethod:AdminCategoryCreateContent.kt$@Composable fun AdminCategoryCreateContent( paddingValues: PaddingValues, state: AdminCategoryCreateState, onCreateClick: () -&gt; Unit, onNameInput: (String) -&gt; Unit, onDescriptionInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit )</ID>
     <ID>LongMethod:AdminCategoryListItem.kt$@Composable fun AdminCategoryListItem( category: Category, onEditClick: (String) -&gt; Unit = {}, onDeleteClick: (String) -&gt; Unit = {}, isDeleting: Boolean = false, gson: Gson = Gson() )</ID>
     <ID>LongMethod:AdminCategoryListScreen.kt$@Composable fun AdminCategoryListScreen( vm: AdminCategoryListViewModel = hiltViewModel(), onAddCategoryClick: () -&gt; Unit, onEditClick: (String) -&gt; Unit )</ID>
