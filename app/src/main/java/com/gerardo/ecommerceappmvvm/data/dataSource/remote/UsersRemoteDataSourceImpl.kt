@@ -9,7 +9,8 @@ import okhttp3.RequestBody.Companion.asRequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import retrofit2.Response
 
-class UsersRemoteDataSourceImpl(private val usersService: UsersService) : UsersRemoteDataSource { // Al declarar private val usersService, estás "inyectando" una dependencia y implementando la interfaz UsersRemoteDataSource.
+// Al declarar private val usersService, se inyecta la dependencia e implementa UsersRemoteDataSource.
+class UsersRemoteDataSourceImpl(private val usersService: UsersService) : UsersRemoteDataSource {
 
     override suspend fun update(id: String, user: User): Response<User> {
         return usersService.update(id, user)

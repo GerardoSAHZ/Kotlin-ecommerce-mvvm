@@ -122,7 +122,8 @@ constructor(private val authUseCase: AuthUseCase) : ViewModel() {
                 }
             )
         }
-        return nameValid && lastnameValid && emailNotEmpty && emailFormatValid && phoneValid && passwordValid && confirmNotEmpty && passwordsMatch
+        return nameValid && lastnameValid && emailNotEmpty && emailFormatValid &&
+            phoneValid && passwordValid && confirmNotEmpty && passwordsMatch
     }
 
     //endregion

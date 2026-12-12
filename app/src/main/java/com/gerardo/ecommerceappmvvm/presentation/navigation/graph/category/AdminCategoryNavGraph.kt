@@ -9,7 +9,7 @@ import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.category.Admi
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.AdminCategoryCreateScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update.AdminCategoryUpdateScreen
 
-fun NavGraphBuilder.AdminCategoryNavGraph(navController: NavHostController) {
+fun NavGraphBuilder.adminCategoryNavGraph(navController: NavHostController) {
     navigation<AppGraph.AdminCategory>(
         startDestination = AdminCategoryRoute.CategoryCreate
     ) {

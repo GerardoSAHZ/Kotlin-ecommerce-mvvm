@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.profile.ProfileNavGraph
+import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.profile.profileNavGraph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.client.ClientRoute
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.profile.ProfileRoute
 import com.gerardo.ecommerceappmvvm.presentation.screens.client.categoriy.list.ClientCategoryListScreen
@@ -13,7 +13,8 @@ import com.gerardo.ecommerceappmvvm.presentation.screens.profile.info.ProfileScr
 
 @Composable
 fun ClientNavGraph(navController: NavHostController) {
-    NavHost( // agrupa pantallas Crea un subgrafo de navegación. Funciona como una "carpeta" o un contenedor dentro de tu mapa general de pantallas.
+    // Subgrafo de navegación: contenedor de pantallas client dentro del mapa general.
+    NavHost(
         navController = navController,
         startDestination = ClientRoute.ProductList
     ) {
@@ -30,6 +31,6 @@ fun ClientNavGraph(navController: NavHostController) {
                 navController.navigate(route = ProfileRoute.ProfileUpdate(user = userJson))
             })
         }
-        ProfileNavGraph(navController = navController)
+        profileNavGraph(navController = navController)
     }
 }

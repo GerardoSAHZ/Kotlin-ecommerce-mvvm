@@ -8,8 +8,9 @@ import com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.profile.ProfileRoute
 import com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.ProfileUpdateScreen
 
-fun NavGraphBuilder.ProfileNavGraph(navController: NavHostController) {
-    navigation<AppGraph.Profile>( // agrupa pantallas es como un contenedor de pantallas
+fun NavGraphBuilder.profileNavGraph(navController: NavHostController) {
+    // agrupa pantallas: contenedor de pantallas de perfil
+    navigation<AppGraph.Profile>(
         startDestination = ProfileRoute.ProfileUpdate(user = "")
     ) {
         composable<ProfileRoute.ProfileUpdate> { backStackEntry ->

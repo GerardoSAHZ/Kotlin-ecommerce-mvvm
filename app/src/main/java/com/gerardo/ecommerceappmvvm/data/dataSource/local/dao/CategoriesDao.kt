@@ -20,8 +20,9 @@ interface CategoriesDao { // contendra los metodos para acceder a la base de dat
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(categories: List<CategoryEntity>)
 
+    // Flow permite obtener datos en tiempo real de forma asíncrona y reactiva
     @Query("SELECT * FROM categories")
-    fun getCategories(): Flow<List<CategoryEntity>> // con flow se puede obtener los datos en tiempo real de forma asincrona y reactiva, por lo tanto se puede actualizar la vista automaticamente.
+    fun getCategories(): Flow<List<CategoryEntity>>
 
     @Query("UPDATE categories SET name = :name, description = :description, image = :image WHERE id = :id")
     suspend fun update(id: String, name: String, description: String, image: String)

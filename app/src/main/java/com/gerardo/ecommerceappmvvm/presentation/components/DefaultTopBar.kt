@@ -18,7 +18,8 @@ import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 fun DefaultTopBar(
     title: String,
     upAvailable: Boolean = false,
-    navcontroller: NavHostController? = null, // es opcional
+    // es opcional
+    navcontroller: NavHostController? = null,
     onBackClick: (() -> Unit)? = null
 ) {
     TopAppBar(

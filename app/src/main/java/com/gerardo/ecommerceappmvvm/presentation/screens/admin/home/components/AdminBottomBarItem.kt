@@ -10,12 +10,9 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.admin.AdminNavItem
 
+// No permitir uso fuera de un RowScope (p. ej. Column).
 @Composable
-fun RowScope.AdminBottomBarItem( // No permitas que se use en una columna (Column) o suelta por ahí". (RowScope)
-    screen: AdminNavItem,
-    currentDestination: NavDestination?,
-    onBarItemClick: () -> Unit
-) {
+fun RowScope.AdminBottomBarItem(screen: AdminNavItem, currentDestination: NavDestination?, onBarItemClick: () -> Unit) {
     NavigationBarItem(
         label = {
             Text(text = screen.title)

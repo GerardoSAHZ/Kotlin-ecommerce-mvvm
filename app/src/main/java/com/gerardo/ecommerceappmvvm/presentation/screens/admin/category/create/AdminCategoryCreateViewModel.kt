@@ -34,8 +34,9 @@ constructor(
 
     var file: File? = null
 
+    // Lanza un Activity externo (cámara/galería) y espera el resultado.
     val resultingActivityHandler =
-        ResultingActivityHandler() // Lanza un Activity externo (como la app de la cámara o la galería) y queda a la espera del resultado que este devuelva.
+        ResultingActivityHandler()
 
     //endregion
 
