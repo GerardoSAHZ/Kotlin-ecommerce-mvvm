@@ -3,67 +3,8 @@
   <ManuallySuppressedIssues/>
   <CurrentIssues>
     <ID>CyclomaticComplexMethod:RegisterViewModel.kt$RegisterViewModel$private fun validateForm(): Boolean</ID>
-    <ID>FunctionNaming:AdminBottomBar.kt$@Composable fun AdminBottomBar(currentDestination: NavDestination?, onItemClick: (AdminNavItem) -&gt; Unit)</ID>
-    <ID>FunctionNaming:AdminBottomBarItem.kt$@Composable fun RowScope.AdminBottomBarItem( // No permitas que se use en una columna (Column) o suelta por ahí". (RowScope) screen: AdminNavItem, currentDestination: NavDestination?, onBarItemClick: () -&gt; Unit )</ID>
-    <ID>FunctionNaming:AdminCategoryCreateContent.kt$@Composable fun AdminCategoryCreateContent( paddingValues: PaddingValues, state: AdminCategoryCreateState, onCreateClick: () -&gt; Unit, onNameInput: (String) -&gt; Unit, onDescriptionInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit )</ID>
-    <ID>FunctionNaming:AdminCategoryCreateContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun AdminCategoryCreateContentPreview()</ID>
-    <ID>FunctionNaming:AdminCategoryCreateScreen.kt$@Composable fun AdminCategoryCreateScreen(onBackClick: () -&gt; Unit, vm: AdminCategoryCreateViewModel = hiltViewModel())</ID>
-    <ID>FunctionNaming:AdminCategoryListContent.kt$@Composable fun AdminCategoryListContent( categories: List&lt;Category&gt;, paddingValues: PaddingValues, onEditClick: (String) -&gt; Unit, isDeleting: Boolean, onDeleteClick: (String) -&gt; Unit )</ID>
-    <ID>FunctionNaming:AdminCategoryListItem.kt$@Composable fun AdminCategoryListItem( category: Category, onEditClick: (String) -&gt; Unit = {}, onDeleteClick: (String) -&gt; Unit = {}, isDeleting: Boolean = false, gson: Gson = Gson() )</ID>
-    <ID>FunctionNaming:AdminCategoryListItem.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun AdminCategoryListItemPreview()</ID>
-    <ID>FunctionNaming:AdminCategoryListScreen.kt$@Composable fun AdminCategoryListScreen( vm: AdminCategoryListViewModel = hiltViewModel(), onAddCategoryClick: () -&gt; Unit, onEditClick: (String) -&gt; Unit )</ID>
     <ID>FunctionNaming:AdminCategoryNavGraph.kt$fun NavGraphBuilder.AdminCategoryNavGraph(navController: NavHostController)</ID>
-    <ID>FunctionNaming:AdminCategoryUpdateContent.kt$@Composable fun AdminCategoryUpdateContent( paddingValues: PaddingValues, state: AdminCategoryUpdateState, onUpdateClick: () -&gt; Unit, onNameInput: (String) -&gt; Unit, onDescriptionInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit )</ID>
-    <ID>FunctionNaming:AdminCategoryUpdateContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun AdminCategoryUpdateContentPreview()</ID>
-    <ID>FunctionNaming:AdminCategoryUpdateScreen.kt$@Composable fun AdminCategoryUpdateScreen(onBackClick: () -&gt; Unit, vm: AdminCategoryUpdateViewModel = hiltViewModel())</ID>
-    <ID>FunctionNaming:AdminCategoryUpdateScreen.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun AdminCategoryUpdateScreenPreview()</ID>
-    <ID>FunctionNaming:AdminHomeScreen.kt$@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter") @Composable fun AdminHomeScreen(navController: NavHostController = rememberNavController())</ID>
-    <ID>FunctionNaming:AdminNavGraph.kt$@Composable fun AdminNavGraph(navController: NavHostController)</ID>
-    <ID>FunctionNaming:AdminProductListContent.kt$@Composable fun AdminProductListContent(paddingValues: PaddingValues)</ID>
-    <ID>FunctionNaming:AdminProductListScreen.kt$@Composable fun AdminProductListScreen()</ID>
-    <ID>FunctionNaming:ClientBottomBar.kt$@Composable fun ClientBottomBar(currentDestination: NavDestination?, onItemClick: (ClientNavItem) -&gt; Unit)</ID>
-    <ID>FunctionNaming:ClientBottomBarItem.kt$@Composable fun RowScope.ClientBottomBarItem( // No permitas que se use en una columna (Column) o suelta por ahí". (RowScope) screen: ClientNavItem, currentDestination: NavDestination?, onBarItemClick: () -&gt; Unit )</ID>
-    <ID>FunctionNaming:ClientCategoryListContent.kt$@Composable fun ClientCategoryListContent(paddingValues: PaddingValues)</ID>
-    <ID>FunctionNaming:ClientCategoryListScreen.kt$@Composable fun ClientCategoryListScreen()</ID>
-    <ID>FunctionNaming:ClientHomeScreen.kt$@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter") @Composable fun ClientHomeScreen(navController: NavHostController = rememberNavController())</ID>
-    <ID>FunctionNaming:ClientNavGraph.kt$@Composable fun ClientNavGraph(navController: NavHostController)</ID>
-    <ID>FunctionNaming:ClientProductListContent.kt$@Composable fun ClientProductListContent(paddingValues: PaddingValues)</ID>
-    <ID>FunctionNaming:ClientProductListScreen.kt$@Composable fun ClientProductListScreen()</ID>
-    <ID>FunctionNaming:CreateCategory.kt$@Composable fun CreateCategory(categoryResponse: Resource&lt;Category&gt;?, onCreateSuccess: () -&gt; Unit)</ID>
-    <ID>FunctionNaming:DefauldTextField.kt$@Composable fun DefaultTextField( value: String, onValueChange: (value: String) -&gt; Unit, modifier: Modifier, label: String, icon: ImageVector, keyboardType: KeyboardType = KeyboardType.Text, hideText: Boolean = false, imeAction: ImeAction = ImeAction.Default, keyboardActions: KeyboardActions = KeyboardActions.Default, errorText: String? = null )</ID>
-    <ID>FunctionNaming:DefaultButton.kt$@Composable fun DefaultButton( onClick: () -&gt; Unit, modifier: Modifier, text: String, color: Color = MaterialTheme.colorScheme.primary, icon: ImageVector = Icons.Default.ArrowForward, isEnable: Boolean = true )</ID>
-    <ID>FunctionNaming:DefaultText.kt$@Composable fun DefaultText( text: String, modifier: Modifier = Modifier, color: Color = Color.White, fontSize: TextUnit = TextUnit.Unspecified, fontWeight: FontWeight? = null, textAlign: TextAlign? = null, maxLines: Int = Int.MAX_VALUE, overflow: TextOverflow = TextOverflow.Ellipsis, style: TextStyle = MaterialTheme.typography.bodyMedium )</ID>
-    <ID>FunctionNaming:DefaultTopBar.kt$@OptIn(ExperimentalMaterial3Api::class) @Composable fun DefaultTopBar( title: String, upAvailable: Boolean = false, navcontroller: NavHostController? = null, // es opcional onBackClick: (() -&gt; Unit)? = null )</ID>
-    <ID>FunctionNaming:DialogCapturePicture.kt$@Composable fun DialogCapturePicture(showDialog: Boolean, onDismiss: () -&gt; Unit, takePhoto: () -&gt; Unit, pickImage: () -&gt; Unit)</ID>
-    <ID>FunctionNaming:DialogCapturePicture.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun DialogCapturePicturePreview()</ID>
-    <ID>FunctionNaming:LoginContent.kt$@Composable fun LoginContent( paddingValues: PaddingValues, state: LoginUiState, // Recibe el estado puro onEmailChange: (String) -&gt; Unit, // Evento: cambio de email onPasswordChange: (String) -&gt; Unit, // Evento: cambio de password onLoginClick: () -&gt; Unit, // Evento: clic en login // Evento: clic en registrarse onNavigateToRegister: () -&gt; Unit )</ID>
-    <ID>FunctionNaming:LoginContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun LoginContentPreview()</ID>
-    <ID>FunctionNaming:LoginScreen.kt$@Composable fun LoginScreen( onNavigateToRegister: () -&gt; Unit, onNavigateToRolesSelection: () -&gt; Unit, onNavigateToSingleRole: () -&gt; Unit, vm: LoginViewModel = hiltViewModel() )</ID>
-    <ID>FunctionNaming:ObserveAsEvents.kt$@Composable fun &lt;T&gt; ObserveAsEvents(flow: Flow&lt;T&gt;, key1: Any? = true, onEvent: (T) -&gt; Unit)</ID>
-    <ID>FunctionNaming:ProfileContent.kt$@Composable fun ProfileContent(paddingValues: PaddingValues, onLogoutClick: () -&gt; Unit, onUpdateProfileClick: () -&gt; Unit, user: User?)</ID>
-    <ID>FunctionNaming:ProfileContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun ProfileContentPreview()</ID>
     <ID>FunctionNaming:ProfileNavGraph.kt$fun NavGraphBuilder.ProfileNavGraph(navController: NavHostController)</ID>
-    <ID>FunctionNaming:ProfileScreen.kt$@SuppressLint("ContextCastToActivity") @Composable fun ProfileScreen(onUpdateProfileClick: (String) -&gt; Unit, vm: ProfileViewModel = hiltViewModel(), gson: Gson = Gson())</ID>
-    <ID>FunctionNaming:ProfileUpdateContent.kt$@Composable fun ProfileUpdateContent( paddingValues: PaddingValues, state: ProfileUpdateState, onNameInput: (String) -&gt; Unit, onLastnameInput: (String) -&gt; Unit, onImageInput: (String) -&gt; Unit, onPhoneInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit, onUpdateClick: () -&gt; Unit )</ID>
-    <ID>FunctionNaming:ProfileUpdateContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun ProfileContentPreview()</ID>
-    <ID>FunctionNaming:ProfileUpdateScreen.kt$@SuppressLint("ContextCastToActivity") @Composable fun ProfileUpdateScreen(onBackClick: () -&gt; Unit, vm: ProfileUpdateViewModel = hiltViewModel())</ID>
-    <ID>FunctionNaming:ProgressBar.kt$@Composable fun ProgressBar( modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.primary, // Color de la barra giratoria trackColor: Color = MaterialTheme.colorScheme.surfaceVariant, // Color del riel/fondo strokeWidth: Dp = 4.dp )</ID>
-    <ID>FunctionNaming:RegisterContent.kt$@Composable fun RegisterContent( paddingValues: PaddingValues, state: RegisterUiState, onNameInput: (String) -&gt; Unit, onLastnameInput: (String) -&gt; Unit, onEmailInput: (String) -&gt; Unit, onPhoneInput: (String) -&gt; Unit, onPasswordInput: (String) -&gt; Unit, onConfirmPasswordInput: (String) -&gt; Unit, onRegisterClick: () -&gt; Unit )</ID>
-    <ID>FunctionNaming:RegisterContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun RegisterContentPreview()</ID>
-    <ID>FunctionNaming:RegisterScreen.kt$@Composable fun RegisterScreen(onBackClick: () -&gt; Unit, onRegisterSuccess: () -&gt; Unit, vm: RegisterViewModel = hiltViewModel())</ID>
-    <ID>FunctionNaming:ResourceHandler.kt$@Composable fun &lt;T&gt; ResourceHandler( resource: Resource&lt;T&gt;?, onSuccess: (() -&gt; Unit)? = null, successMessage: Int? = null, loadingComponent: @Composable () -&gt; Unit = { ProgressBar() }, errorComponent: @Composable (String) -&gt; Unit = { message -&gt; ShowToast(message) }, // Valor por defecto: lambda vacía que ignora el parámetro (_). Si no pasas // un componente, por defecto no dibuja nada. successComponent: @Composable (T) -&gt; Unit = { _ -&gt; } )</ID>
-    <ID>FunctionNaming:RolesContent.kt$@Composable fun RolesContent(paddingValues: PaddingValues, state: RolesUiState, onRoleClick: (Rol) -&gt; Unit)</ID>
-    <ID>FunctionNaming:RolesContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun RolesContentEmptyPreview()</ID>
-    <ID>FunctionNaming:RolesContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun RolesContentLoadingPreview()</ID>
-    <ID>FunctionNaming:RolesContent.kt$@Preview(showBackground = true, showSystemUi = true) @Composable fun RolesContentPreview()</ID>
-    <ID>FunctionNaming:RolesItem.kt$@Composable fun RolesItem(rol: Rol, onClick: () -&gt; Unit)</ID>
-    <ID>FunctionNaming:RolesScreen.kt$@Composable fun RolesScreen(onNavigateToRole: (AppGraph) -&gt; Unit, onNavigateToAuth: () -&gt; Unit, vm: RolesViewModel = hiltViewModel())</ID>
-    <ID>FunctionNaming:RootNavGraph.kt$@Composable fun RootNavGraph(navController: NavHostController)</ID>
-    <ID>FunctionNaming:ShowToast.kt$@Composable fun ShowToast(@StringRes messageRes: Int)</ID>
-    <ID>FunctionNaming:ShowToast.kt$@Composable fun ShowToast(message: String)</ID>
-    <ID>FunctionNaming:Theme.kt$@Composable fun KotlinEcommerceMVVMTheme( darkTheme: Boolean = isSystemInDarkTheme(), // Dynamic color is available on Android 12+ dynamicColor: Boolean = true, content: @Composable () -&gt; Unit )</ID>
-    <ID>FunctionNaming:UpdateCategory.kt$@Composable fun UpdateCategory(categoryResponse: Resource&lt;Category&gt;?, onUpdateSuccess: () -&gt; Unit)</ID>
-    <ID>FunctionNaming:UpdateUser.kt$@Composable fun UpdateUser(updateResponse: Resource&lt;User&gt;?, onUpdateSuccess: (User) -&gt; Unit)</ID>
     <ID>LongMethod:AdminCategoryCreateContent.kt$@Composable fun AdminCategoryCreateContent( paddingValues: PaddingValues, state: AdminCategoryCreateState, onCreateClick: () -&gt; Unit, onNameInput: (String) -&gt; Unit, onDescriptionInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit )</ID>
     <ID>LongMethod:AdminCategoryListItem.kt$@Composable fun AdminCategoryListItem( category: Category, onEditClick: (String) -&gt; Unit = {}, onDeleteClick: (String) -&gt; Unit = {}, isDeleting: Boolean = false, gson: Gson = Gson() )</ID>
     <ID>LongMethod:AdminCategoryListScreen.kt$@Composable fun AdminCategoryListScreen( vm: AdminCategoryListViewModel = hiltViewModel(), onAddCategoryClick: () -&gt; Unit, onEditClick: (String) -&gt; Unit )</ID>
@@ -133,50 +74,34 @@
     <ID>MaxLineLength:AdminCategoryUpdateViewModel.kt$AdminCategoryUpdateViewModel$)</ID>
     <ID>MaxLineLength:AdminCategoryUpdateViewModel.kt$AdminCategoryUpdateViewModel$val resultingActivityHandler = ResultingActivityHandler() // Lanza un Activity externo (como la app de la cámara o la galería) y queda a la espera del resultado que este devuelva.</ID>
     <ID>MaxLineLength:AdminNavGraph.kt$NavHost</ID>
-    <ID>MaxLineLength:AuthDataStore.kt$AuthDataStore$pref[dataStoreKey] = gson.toJson(authResponse) // lo convierte a json en un string y lo guarda en la preferencia</ID>
-    <ID>MaxLineLength:AuthDataStore.kt$AuthDataStore$pref[dataStoreKey] = gson.toJson(updatedAuthResponse) // lo convierte a json en un string y lo guarda en la preferencia</ID>
     <ID>MaxLineLength:AuthRemoteDataSourceImpl.kt$AuthRemoteDataSourceImpl$class</ID>
-    <ID>MaxLineLength:AuthRepositoryImpl.kt$AuthRepositoryImpl$override suspend fun register(user: User): Resource&lt;AuthResponse&gt;</ID>
     <ID>MaxLineLength:AuthResponse.kt$AuthResponse$/*fun toJson(): String = Gson().toJson(this) //cadena de texto con formato json companion object{ fun fromJson(data: String): AuthResponse = Gson().fromJson(data, AuthResponse::class.java) // conviertea de json a objeto AuthResponse }*/</ID>
     <ID>MaxLineLength:AuthService.kt$/* @Field se usa para enviar datos al servidor en un formato específico como application/x-www-form-urlencoded). Cuando vas a enviar datos sencillos y sueltos @Body Usalo cuando vas a enviar objetos complejos. */</ID>
     <ID>MaxLineLength:AuthService.kt$AuthService$@FormUrlEncoded</ID>
     <ID>MaxLineLength:CategoriesDao.kt$CategoriesDao$fun</ID>
-    <ID>MaxLineLength:CategoriesRemoteDataSourceImpl.kt$CategoriesRemoteDataSourceImpl$override suspend fun update(id: String, category: Category): Response&lt;Category&gt;</ID>
-    <ID>MaxLineLength:CategoriesRemoteDataSourceImpl.kt$CategoriesRemoteDataSourceImpl$return categoriesService.updateWithImage(file = fileFormData, id = id, name = nameData, description = descriptionData)</ID>
     <ID>MaxLineLength:CategoriesRepositoryImpl.kt$CategoriesRepositoryImpl$/* localDataSource.getCategories().collect{ categories -&gt; //Inicia la recolección activa del flujo local. Cada vez que Room sufra un cambio o emita los datos existentes, este bloque recibirá la nueva lista de CategoryEntity. categories.run { if (isNotEmpty()){ Log.d("CategoriesRepositoryImpl", "getCategories Data Local: $this") emit(Resource.Success(map { categoryEntity -&gt; categoryEntity.toCategory() })) //emite el valor de la lista de categorias. hacia quien este observando. }else{ ResponseToRequest.send(remoteDataSource.getCategories()).run { when(this){ is Resource.Success -&gt; { Log.d("CategoriesRepositoryImpl", "getCategories Data Remote: $this") localDataSource.insertAll(data.map{ category -&gt; category.toCategoryEntity()}) emit(Resource.Success(data)) } else -&gt; {} } } } } } }.flowOn(Dispatchers.IO)// garantiza que el flujo se ejecute en un subproceso de E/S y evita que se bloquee el hilo principal. override fun getCategories(): Flow&lt;Resource&lt;List&lt;Category&gt;&gt;&gt; = callbackFlow { trySend(ResponseToRequest.send(remoteDataSource.getCategories())) awaitClose { cancel() } }*/</ID>
     <ID>MaxLineLength:ClientHomeScreen.kt$fun</ID>
     <ID>MaxLineLength:ClientNavGraph.kt$NavHost</ID>
-    <ID>MaxLineLength:ConvertErrorBody.kt$ConvertErrorBody$)</ID>
     <ID>MaxLineLength:ConvertErrorBody.kt$ConvertErrorBody$errorBody?.source()</ID>
-    <ID>MaxLineLength:DataStoreModule.kt$DataStoreModule$fun</ID>
-    <ID>MaxLineLength:DefaultButton.kt$// onClick = onClick, este es el quivalente pero para cuando solo es una linea y no se tiene que hacer validacion o algo extra</ID>
     <ID>MaxLineLength:EcommerceDB.kt$// Se usa abstract porque tú solo defines la estructura (el contrato) y Room genera todoel código de implementación en tiempo de compilación.</ID>
     <ID>MaxLineLength:EcommerceDB.kt$EcommerceDB$abstract</ID>
     <ID>MaxLineLength:EcommerceDB.kt$EcommerceDB$abstract fun categoriesDao(): CategoriesDao</ID>
     <ID>MaxLineLength:NetworkModule.kt$/* Al usar SingletonComponent::class, le estás diciendo a Hilt: "Todos los objetos que se creen dentro de este módulo van a vivir durante toda la vida de la aplicación (desde que el usuario abre la app hasta que la cierra por completo)." */</ID>
     <ID>MaxLineLength:NetworkModule.kt$NetworkModule$)</ID>
     <ID>MaxLineLength:NetworkModule.kt$NetworkModule$@Module</ID>
-    <ID>MaxLineLength:ProfileContent.kt$fun</ID>
     <ID>MaxLineLength:ProfileUpdateViewModel.kt$ProfileUpdateViewModel$)</ID>
     <ID>MaxLineLength:ProfileUpdateViewModel.kt$ProfileUpdateViewModel$val resultingActivityHandler = ResultingActivityHandler() // Lanza un Activity externo (como la app de la cámara o la galería) y queda a la espera del resultado que este devuelva.</ID>
     <ID>MaxLineLength:RegisterViewModel.kt$RegisterViewModel$return nameValid &amp;&amp; lastnameValid &amp;&amp; emailNotEmpty &amp;&amp; emailFormatValid &amp;&amp; phoneValid &amp;&amp; passwordValid &amp;&amp; confirmNotEmpty &amp;&amp; passwordsMatch</ID>
     <ID>MaxLineLength:RemoteDataModule.kt$RemoteDataModule$// "Hilt, cuando cualquier otra clase de la app (como un Repositorio) te pida la interfaz AuthRemoteDataSource, tú dale un objeto de tipo AuthRemoteDataSourceImpl".</ID>
-    <ID>MaxLineLength:RemoteDataModule.kt$RemoteDataModule$fun</ID>
     <ID>MaxLineLength:Resource.kt$/* &lt;out T&gt;: Como vimos antes, este es el genérico "de salida".El out garantiza que este dato solo se va a leer (va a salir de la clase) y permite la flexibilidad de tipos (covarianza). */</ID>
     <ID>MaxLineLength:Resource.kt$Resource$Failure&lt;out T&gt; : Resource</ID>
     <ID>MaxLineLength:Resource.kt$Resource$Loading : Resource</ID>
     <ID>MaxLineLength:Resource.kt$Resource$Success&lt;out T&gt; : Resource</ID>
-    <ID>MaxLineLength:ResponseToRequest.kt$ResponseToRequest$fun</ID>
     <ID>MaxLineLength:Rol.kt$Rol$/*fun toJson(): String = Gson().toJson(Rol( id, name, //if (!image.isNullOrBlank()) URLEncoder.encode(image, StandardCharsets.UTF_8.toString()) else "", image, route )) companion object { //fun static Significa que puedes llamar a las funciones dentro de este objeto sin tener que crear una instancia de la clase. Tienes que instanciar Gson() en cada lugar donde lo uses si no se usa el companion. fun fromJson(data: String): Rol = Gson().fromJson(data, Rol::class.java) }*/</ID>
-    <ID>MaxLineLength:RolesScreen.kt$fun</ID>
     <ID>MaxLineLength:RolesViewModelTest.kt$RolesViewModelTest$)</ID>
-    <ID>MaxLineLength:RolesViewModelTest.kt$RolesViewModelTest$every { authUseCase.getSessionData } returns getSessionDataUseCase</ID>
     <ID>MaxLineLength:RolesViewModelTest.kt$RolesViewModelTest$expectNoEvents()</ID>
-    <ID>MaxLineLength:RolesViewModelTest.kt$RolesViewModelTest$val sessionReady = CompletableDeferred&lt;Unit&gt;() // sessionReady actÃºa como una "pausa manual" para el flujo simulado</ID>
-    <ID>MaxLineLength:UpdateCategoryUseCase.kt$UpdateCategoryUseCase$suspend operator fun invoke(id: String, category: Category)</ID>
     <ID>MaxLineLength:User.kt$User$/*fun toJson(): String = Gson().toJson(User( id, name, lastname, email, phone, password, //if (!image.isNullOrBlank()) URLEncoder.encode(image, StandardCharsets.UTF_8.toString()) else "", image, notificationToken, roles?.map { rol -&gt; Rol.fromJson(rol.toJson()) } )) // regresara un string de la clase User en formato json companion object { //fun static Significa que puedes llamar a las funciones dentro de este objeto sin tener que crear una instancia de la clase. Tienes que instanciar Gson() en cada lugar donde lo uses si no se usa el companion. fun fromJson(data: String): User = Gson().fromJson(data, User::class.java) }*/</ID>
     <ID>MaxLineLength:UsersRemoteDataSourceImpl.kt$UsersRemoteDataSourceImpl$class</ID>
-    <ID>MaxLineLength:UsersRepositoryImpl.kt$UsersRepositoryImpl$override suspend</ID>
     <ID>MemberNameEqualsClassName:ConvertErrorBody.kt$ConvertErrorBody$fun convertErrorBody(errorBody: ResponseBody?): ErrorResponse?</ID>
     <ID>PrintStackTrace:ComposeFileProvider.kt$ComposeFileProvider.Companion$e</ID>
     <ID>PrintStackTrace:ResponseToRequest.kt$ResponseToRequest$e</ID>
