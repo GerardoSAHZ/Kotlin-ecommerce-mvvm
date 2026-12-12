@@ -15,11 +15,11 @@ constructor(
     private val tokenManager: TokenManager
 ) : AuthLocalDataSource {
     override suspend fun saveSession(authResponse: AuthResponse) {
-        val accessToken = authResponse.accessToken?. replace("Bearer ", "")
+        val accessToken = authResponse.accessToken?.replace("Bearer ", "")
         val refreshToken = authResponse.refreshToken
 
-        if (accessToken.isNullOrBlank() || refreshToken.isNullOrBlank()) {
-            throw IllegalArgumentException("La respuesta del servidor no contiene tokens válidos")
+        require(!accessToken.isNullOrBlank() && !refreshToken.isNullOrBlank()) {
+            "La respuesta del servidor no contiene tokens válidos"
         }
         tokenManager.saveTokens(accessToken, refreshToken)
         authResponse.user?.let { user -> authDataStore.saveUser(user) }

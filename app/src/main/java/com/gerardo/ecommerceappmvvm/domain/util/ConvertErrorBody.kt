@@ -8,7 +8,7 @@ import okhttp3.ResponseBody
 
 object ConvertErrorBody {
     @Suppress("TooGenericExceptionCaught")
-    fun convertErrorBody(errorBody: ResponseBody?): ErrorResponse? {
+    fun convert(errorBody: ResponseBody?): ErrorResponse? {
         return try {
             // source() obtiene el origen de los datos (Okio, usado por Retrofit).
             errorBody?.source()?.let {

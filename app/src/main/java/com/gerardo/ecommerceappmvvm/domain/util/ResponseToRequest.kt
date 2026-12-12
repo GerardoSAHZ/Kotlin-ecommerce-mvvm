@@ -16,7 +16,7 @@ object ResponseToRequest {
             if (result.isSuccessful && body != null) { // 201
                 Resource.Success(body)
             } else {
-                val errorResponse: ErrorResponse? = ConvertErrorBody.convertErrorBody(result.errorBody())
+                val errorResponse: ErrorResponse? = ConvertErrorBody.convert(result.errorBody())
                 Resource.Failure(errorResponse?.message ?: "Error desconocido")
             }
         } catch (e: HttpException) {
