@@ -67,12 +67,5 @@
     <ID>MagicNumber:TokenAuthenticator.kt$TokenAuthenticator$3</ID>
     <ID>MagicNumber:TokenAuthenticator.kt$TokenAuthenticator$400</ID>
     <ID>MagicNumber:TokenAuthenticator.kt$TokenAuthenticator$403</ID>
-    <ID>MatchingDeclarationName:AdminCategoryScreen.kt$AdminCategoryRoute</ID>
-    <ID>MatchingDeclarationName:AuthScreen.kt$AuthRoute</ID>
-    <ID>MatchingDeclarationName:ProfileScreen.kt$ProfileRoute</ID>
-    <ID>MatchingDeclarationName:RolesScreen.kt$RolesRoute</ID>
-    <ID>MemberNameEqualsClassName:ConvertErrorBody.kt$ConvertErrorBody$@Suppress("TooGenericExceptionCaught") fun convertErrorBody(errorBody: ResponseBody?): ErrorResponse?</ID>
-    <ID>ReturnCount:TokenAuthenticator.kt$TokenAuthenticator$@Suppress("TooGenericExceptionCaught") override fun authenticate(route: Route?, response: Response): Request?</ID>
-    <ID>UseRequire:AuthLocalDataSourceImpl.kt$AuthLocalDataSourceImpl$throw IllegalArgumentException("La respuesta del servidor no contiene tokens válidos")</ID>
   </CurrentIssues>
 </SmellBaseline>
