@@ -73,12 +73,12 @@ class RolesViewModelTest {
                 flow {
                     sessionReady.await()
                 }
-            ) // emulamos el flujo que devuelve getSessionDataUseCase//sessionReady.await() (como si el repositorio aÃºn no hubiera terminado de responder).queda pausado indefinidamente hasta que tu test desbloquee sessionReady
+            ) // Emula getSessionData: queda pausado hasta completar sessionReady.
         vm.eventFlow.test { // inicia una sesion de prueba para el flujo de eventos
             sessionReady.complete(Unit) // continua la ejecuciÃ³n del flujo simulado
             // Then
             assertEquals(RolesEvent.SessionUnavailable, awaitItem())
-            expectNoEvents() // Verifica que, tras emitir SessionUnavailable, no se emita ningÃºn otro evento adicional dentro de la prueba.
+            expectNoEvents() // Verifica que no se emita ningun otro evento.
         }
         assertTrue(vm.uiState.first().isLoading)
     }

@@ -1,4 +1,4 @@
-package com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create
+﻿package com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create
 
 import android.content.Context
 import androidx.compose.runtime.getValue
@@ -34,7 +34,7 @@ constructor(
 
     var file: File? = null
 
-    // Lanza un Activity externo (cámara/galería) y espera el resultado.
+    // Lanza un Activity externo (cÃ¡mara/galerÃ­a) y espera el resultado.
     val resultingActivityHandler =
         ResultingActivityHandler()
 
@@ -75,11 +75,12 @@ constructor(
 
     fun pickImage() = viewModelScope.launch {
         val result =
+            // Abre el selector de imagenes y espera el Uri seleccionado.
             resultingActivityHandler.getContent(
                 "image/*"
-            ) // abre el selector de archivos del sistema filtrando solo por imágenes, Espera hasta que el usuario elija una foto y devuelve un Uri
+            )
         if (result != null) {
-            // Crea un archivo a partir del Uri, almacenamiento local/temporal del teléfono
+            // Crea un archivo a partir del Uri, almacenamiento local/temporal del telÃ©fono
             file =
                 ComposeFileProvider.createFileFromUri(
                     context = context,
@@ -90,13 +91,13 @@ constructor(
     }
 
     fun takePhoto() = viewModelScope.launch {
-        // Abre la app de la cámara del teléfono y espera hasta que el usuario tome la foto
+        // Abre la app de la cÃ¡mara del telÃ©fono y espera hasta que el usuario tome la foto
         val result =
             resultingActivityHandler.takePicturePreview()
         if (result != null) {
             state =
                 state.copy(
-                    // Guarda el Bitmap (en RAM) como archivo en el teléfono y retorna su ruta física
+                    // Guarda el Bitmap (en RAM) como archivo en el telÃ©fono y retorna su ruta fÃ­sica
                     image =
                     ComposeFileProvider.getPathFromBitmap(
                         context = context,

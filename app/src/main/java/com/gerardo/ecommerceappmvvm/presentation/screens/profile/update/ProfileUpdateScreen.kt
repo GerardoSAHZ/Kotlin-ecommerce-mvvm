@@ -35,7 +35,6 @@ fun ProfileUpdateScreen(onBackClick: () -> Unit, vm: ProfileUpdateViewModel = hi
             state = vm.state,
             onNameInput = { vm.onNameInput(it) },
             onLastnameInput = { vm.onLastnameInput(it) },
-            onImageInput = { vm.onImageInput(it) },
             onPhoneInput = { vm.onPhoneInput(it) },
             onOpenDialog = { stateDialog.value = true },
             onUpdateClick = { vm.onUpdate() }

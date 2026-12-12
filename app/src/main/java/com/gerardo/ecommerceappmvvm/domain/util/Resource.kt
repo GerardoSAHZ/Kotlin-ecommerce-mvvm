@@ -1,4 +1,4 @@
-package com.gerardo.ecommerceappmvvm.domain.util
+﻿package com.gerardo.ecommerceappmvvm.domain.util
 
 // Clase sellada que representa el estado de una operación (cargando, éxito o fallo).
 sealed class Resource<out T> {
@@ -12,7 +12,3 @@ sealed class Resource<out T> {
     // Fallo: transporta el mensaje de error.
     data class Failure<out T>(val message: String) : Resource<T>()
 }
-
-/*
- <out T>: Como vimos antes, este es el genérico "de salida".El out garantiza que este dato solo se va a leer (va a salir de la clase) y permite la flexibilidad de tipos (covarianza).
- */

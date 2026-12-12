@@ -33,7 +33,8 @@ annotation class MainOkHttpClient
 @Module
 @InstallIn(
     SingletonComponent::class
-) // garantiza que esas dependencias estÃ©n disponibles globalmente en cualquier parte de tu app y que no se destruyan hasta que la app se cierre.
+// Garantiza dependencias globales durante toda la vida de la app.
+)
 object NetworkModule {
     // 0. Interceptor global para ver requests y responses en Logcat
     @Provides
@@ -100,7 +101,7 @@ object NetworkModule {
             .client(okHttpClient)
             .addConverterFactory(
                 GsonConverterFactory.create()
-            ) // cuando recibes informaciÃ³n, transforma el JSON > Objeto Kotlin, y cuando envÃ­as informaciÃ³n (como un formulario de registro), transforma el Objeto Kotlin >ï¸ JSON.
+            ) // Convierte JSON <-> objetos Kotlin.
             .build()
     }
 
@@ -138,5 +139,5 @@ object NetworkModule {
 
 /*
 Al usar SingletonComponent::class, le estÃ¡s diciendo a Hilt:
-"Todos los objetos que se creen dentro de este mÃ³dulo van a vivir durante toda la vida de la aplicaciÃ³n (desde que el usuario abre la app hasta que la cierra por completo)."
+"Todos los objetos creados en este modulo viven durante toda la vida de la app."
  */

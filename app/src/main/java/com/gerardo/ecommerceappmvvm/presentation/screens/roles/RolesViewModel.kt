@@ -41,6 +41,7 @@ constructor(private val authUseCase: AuthUseCase) : ViewModel() {
         getSessionData()
     }
 
+    @Suppress("TooGenericExceptionCaught")
     private fun getSessionData() = viewModelScope.launch {
         val sessionData =
             try {

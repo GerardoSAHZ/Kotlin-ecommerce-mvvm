@@ -21,6 +21,7 @@ constructor(
 ) : Authenticator {
     private val tag = "TokenAuthenticator"
 
+    @Suppress("TooGenericExceptionCaught")
     override fun authenticate(route: Route?, response: Response): Request? {
         // 1. Protección contra Bucles Infinitos en el endpoint de refresh
         if (response.request.url.encodedPath.contains("auth/refresh-token")) {
