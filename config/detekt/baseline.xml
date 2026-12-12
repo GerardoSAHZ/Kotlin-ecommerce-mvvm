@@ -3,13 +3,11 @@
   <ManuallySuppressedIssues/>
   <CurrentIssues>
     <ID>CyclomaticComplexMethod:RegisterViewModel.kt$RegisterViewModel$private fun validateForm(): Boolean</ID>
-    <ID>FunctionNaming:AdminCategoryNavGraph.kt$fun NavGraphBuilder.AdminCategoryNavGraph(navController: NavHostController)</ID>
-    <ID>FunctionNaming:ProfileNavGraph.kt$fun NavGraphBuilder.ProfileNavGraph(navController: NavHostController)</ID>
     <ID>LongMethod:AdminCategoryCreateContent.kt$@Composable fun AdminCategoryCreateContent( paddingValues: PaddingValues, state: AdminCategoryCreateState, onCreateClick: () -&gt; Unit, onNameInput: (String) -&gt; Unit, onDescriptionInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit )</ID>
     <ID>LongMethod:AdminCategoryListItem.kt$@Composable fun AdminCategoryListItem( category: Category, onEditClick: (String) -&gt; Unit = {}, onDeleteClick: (String) -&gt; Unit = {}, isDeleting: Boolean = false, gson: Gson = Gson() )</ID>
     <ID>LongMethod:AdminCategoryListScreen.kt$@Composable fun AdminCategoryListScreen( vm: AdminCategoryListViewModel = hiltViewModel(), onAddCategoryClick: () -&gt; Unit, onEditClick: (String) -&gt; Unit )</ID>
     <ID>LongMethod:AdminCategoryUpdateContent.kt$@Composable fun AdminCategoryUpdateContent( paddingValues: PaddingValues, state: AdminCategoryUpdateState, onUpdateClick: () -&gt; Unit, onNameInput: (String) -&gt; Unit, onDescriptionInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit )</ID>
-    <ID>LongMethod:LoginContent.kt$@Composable fun LoginContent( paddingValues: PaddingValues, state: LoginUiState, // Recibe el estado puro onEmailChange: (String) -&gt; Unit, // Evento: cambio de email onPasswordChange: (String) -&gt; Unit, // Evento: cambio de password onLoginClick: () -&gt; Unit, // Evento: clic en login // Evento: clic en registrarse onNavigateToRegister: () -&gt; Unit )</ID>
+    <ID>LongMethod:LoginContent.kt$@Composable fun LoginContent( paddingValues: PaddingValues, // Recibe el estado puro state: LoginUiState, // Evento: cambio de email onEmailChange: (String) -&gt; Unit, // Evento: cambio de password onPasswordChange: (String) -&gt; Unit, // Evento: clic en login onLoginClick: () -&gt; Unit, // Evento: clic en registrarse onNavigateToRegister: () -&gt; Unit )</ID>
     <ID>LongMethod:ProfileContent.kt$@Composable fun ProfileContent(paddingValues: PaddingValues, onLogoutClick: () -&gt; Unit, onUpdateProfileClick: () -&gt; Unit, user: User?)</ID>
     <ID>LongMethod:ProfileUpdateContent.kt$@Composable fun ProfileUpdateContent( paddingValues: PaddingValues, state: ProfileUpdateState, onNameInput: (String) -&gt; Unit, onLastnameInput: (String) -&gt; Unit, onImageInput: (String) -&gt; Unit, onPhoneInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit, onUpdateClick: () -&gt; Unit )</ID>
     <ID>LongMethod:RegisterContent.kt$@Composable fun RegisterContent( paddingValues: PaddingValues, state: RegisterUiState, onNameInput: (String) -&gt; Unit, onLastnameInput: (String) -&gt; Unit, onEmailInput: (String) -&gt; Unit, onPhoneInput: (String) -&gt; Unit, onPasswordInput: (String) -&gt; Unit, onConfirmPasswordInput: (String) -&gt; Unit, onRegisterClick: () -&gt; Unit )</ID>
@@ -18,7 +16,7 @@
     <ID>LongParameterList:DefauldTextField.kt$( value: String, onValueChange: (value: String) -&gt; Unit, modifier: Modifier, label: String, icon: ImageVector, keyboardType: KeyboardType = KeyboardType.Text, hideText: Boolean = false, imeAction: ImeAction = ImeAction.Default, keyboardActions: KeyboardActions = KeyboardActions.Default, errorText: String? = null )</ID>
     <ID>LongParameterList:DefaultButton.kt$( onClick: () -&gt; Unit, modifier: Modifier, text: String, color: Color = MaterialTheme.colorScheme.primary, icon: ImageVector = Icons.Default.ArrowForward, isEnable: Boolean = true )</ID>
     <ID>LongParameterList:DefaultText.kt$( text: String, modifier: Modifier = Modifier, color: Color = Color.White, fontSize: TextUnit = TextUnit.Unspecified, fontWeight: FontWeight? = null, textAlign: TextAlign? = null, maxLines: Int = Int.MAX_VALUE, overflow: TextOverflow = TextOverflow.Ellipsis, style: TextStyle = MaterialTheme.typography.bodyMedium )</ID>
-    <ID>LongParameterList:LoginContent.kt$( paddingValues: PaddingValues, state: LoginUiState, // Recibe el estado puro onEmailChange: (String) -&gt; Unit, // Evento: cambio de email onPasswordChange: (String) -&gt; Unit, // Evento: cambio de password onLoginClick: () -&gt; Unit, // Evento: clic en login // Evento: clic en registrarse onNavigateToRegister: () -&gt; Unit )</ID>
+    <ID>LongParameterList:LoginContent.kt$( paddingValues: PaddingValues, // Recibe el estado puro state: LoginUiState, // Evento: cambio de email onEmailChange: (String) -&gt; Unit, // Evento: cambio de password onPasswordChange: (String) -&gt; Unit, // Evento: clic en login onLoginClick: () -&gt; Unit, // Evento: clic en registrarse onNavigateToRegister: () -&gt; Unit )</ID>
     <ID>LongParameterList:ProfileUpdateContent.kt$( paddingValues: PaddingValues, state: ProfileUpdateState, onNameInput: (String) -&gt; Unit, onLastnameInput: (String) -&gt; Unit, onImageInput: (String) -&gt; Unit, onPhoneInput: (String) -&gt; Unit, onOpenDialog: () -&gt; Unit, onUpdateClick: () -&gt; Unit )</ID>
     <ID>LongParameterList:RegisterContent.kt$( paddingValues: PaddingValues, state: RegisterUiState, onNameInput: (String) -&gt; Unit, onLastnameInput: (String) -&gt; Unit, onEmailInput: (String) -&gt; Unit, onPhoneInput: (String) -&gt; Unit, onPasswordInput: (String) -&gt; Unit, onConfirmPasswordInput: (String) -&gt; Unit, onRegisterClick: () -&gt; Unit )</ID>
     <ID>LongParameterList:ResourceHandler.kt$( resource: Resource&lt;T&gt;?, onSuccess: (() -&gt; Unit)? = null, successMessage: Int? = null, loadingComponent: @Composable () -&gt; Unit = { ProgressBar() }, errorComponent: @Composable (String) -&gt; Unit = { message -&gt; ShowToast(message) }, // Valor por defecto: lambda vacía que ignora el parámetro (_). Si no pasas // un componente, por defecto no dibuja nada. successComponent: @Composable (T) -&gt; Unit = { _ -&gt; } )</ID>
@@ -70,38 +68,20 @@
     <ID>MatchingDeclarationName:ProfileScreen.kt$ProfileRoute</ID>
     <ID>MatchingDeclarationName:RolesScreen.kt$RolesRoute</ID>
     <ID>MaxLineLength:AdminCategoryCreateViewModel.kt$AdminCategoryCreateViewModel$)</ID>
-    <ID>MaxLineLength:AdminCategoryCreateViewModel.kt$AdminCategoryCreateViewModel$ResultingActivityHandler()</ID>
     <ID>MaxLineLength:AdminCategoryUpdateViewModel.kt$AdminCategoryUpdateViewModel$)</ID>
-    <ID>MaxLineLength:AdminCategoryUpdateViewModel.kt$AdminCategoryUpdateViewModel$val resultingActivityHandler = ResultingActivityHandler() // Lanza un Activity externo (como la app de la cámara o la galería) y queda a la espera del resultado que este devuelva.</ID>
-    <ID>MaxLineLength:AdminNavGraph.kt$NavHost</ID>
-    <ID>MaxLineLength:AuthRemoteDataSourceImpl.kt$AuthRemoteDataSourceImpl$class</ID>
     <ID>MaxLineLength:AuthResponse.kt$AuthResponse$/*fun toJson(): String = Gson().toJson(this) //cadena de texto con formato json companion object{ fun fromJson(data: String): AuthResponse = Gson().fromJson(data, AuthResponse::class.java) // conviertea de json a objeto AuthResponse }*/</ID>
     <ID>MaxLineLength:AuthService.kt$/* @Field se usa para enviar datos al servidor en un formato específico como application/x-www-form-urlencoded). Cuando vas a enviar datos sencillos y sueltos @Body Usalo cuando vas a enviar objetos complejos. */</ID>
-    <ID>MaxLineLength:AuthService.kt$AuthService$@FormUrlEncoded</ID>
-    <ID>MaxLineLength:CategoriesDao.kt$CategoriesDao$fun</ID>
     <ID>MaxLineLength:CategoriesRepositoryImpl.kt$CategoriesRepositoryImpl$/* localDataSource.getCategories().collect{ categories -&gt; //Inicia la recolección activa del flujo local. Cada vez que Room sufra un cambio o emita los datos existentes, este bloque recibirá la nueva lista de CategoryEntity. categories.run { if (isNotEmpty()){ Log.d("CategoriesRepositoryImpl", "getCategories Data Local: $this") emit(Resource.Success(map { categoryEntity -&gt; categoryEntity.toCategory() })) //emite el valor de la lista de categorias. hacia quien este observando. }else{ ResponseToRequest.send(remoteDataSource.getCategories()).run { when(this){ is Resource.Success -&gt; { Log.d("CategoriesRepositoryImpl", "getCategories Data Remote: $this") localDataSource.insertAll(data.map{ category -&gt; category.toCategoryEntity()}) emit(Resource.Success(data)) } else -&gt; {} } } } } } }.flowOn(Dispatchers.IO)// garantiza que el flujo se ejecute en un subproceso de E/S y evita que se bloquee el hilo principal. override fun getCategories(): Flow&lt;Resource&lt;List&lt;Category&gt;&gt;&gt; = callbackFlow { trySend(ResponseToRequest.send(remoteDataSource.getCategories())) awaitClose { cancel() } }*/</ID>
-    <ID>MaxLineLength:ClientHomeScreen.kt$fun</ID>
-    <ID>MaxLineLength:ClientNavGraph.kt$NavHost</ID>
     <ID>MaxLineLength:ConvertErrorBody.kt$ConvertErrorBody$errorBody?.source()</ID>
     <ID>MaxLineLength:EcommerceDB.kt$// Se usa abstract porque tú solo defines la estructura (el contrato) y Room genera todoel código de implementación en tiempo de compilación.</ID>
-    <ID>MaxLineLength:EcommerceDB.kt$EcommerceDB$abstract</ID>
-    <ID>MaxLineLength:EcommerceDB.kt$EcommerceDB$abstract fun categoriesDao(): CategoriesDao</ID>
-    <ID>MaxLineLength:NetworkModule.kt$/* Al usar SingletonComponent::class, le estás diciendo a Hilt: "Todos los objetos que se creen dentro de este módulo van a vivir durante toda la vida de la aplicación (desde que el usuario abre la app hasta que la cierra por completo)." */</ID>
+    <ID>MaxLineLength:NetworkModule.kt$/* Al usar SingletonComponent::class, le estÃ¡s diciendo a Hilt: "Todos los objetos que se creen dentro de este mÃ³dulo van a vivir durante toda la vida de la aplicaciÃ³n (desde que el usuario abre la app hasta que la cierra por completo)." */</ID>
     <ID>MaxLineLength:NetworkModule.kt$NetworkModule$)</ID>
-    <ID>MaxLineLength:NetworkModule.kt$NetworkModule$@Module</ID>
     <ID>MaxLineLength:ProfileUpdateViewModel.kt$ProfileUpdateViewModel$)</ID>
-    <ID>MaxLineLength:ProfileUpdateViewModel.kt$ProfileUpdateViewModel$val resultingActivityHandler = ResultingActivityHandler() // Lanza un Activity externo (como la app de la cámara o la galería) y queda a la espera del resultado que este devuelva.</ID>
-    <ID>MaxLineLength:RegisterViewModel.kt$RegisterViewModel$return nameValid &amp;&amp; lastnameValid &amp;&amp; emailNotEmpty &amp;&amp; emailFormatValid &amp;&amp; phoneValid &amp;&amp; passwordValid &amp;&amp; confirmNotEmpty &amp;&amp; passwordsMatch</ID>
     <ID>MaxLineLength:RemoteDataModule.kt$RemoteDataModule$// "Hilt, cuando cualquier otra clase de la app (como un Repositorio) te pida la interfaz AuthRemoteDataSource, tú dale un objeto de tipo AuthRemoteDataSourceImpl".</ID>
     <ID>MaxLineLength:Resource.kt$/* &lt;out T&gt;: Como vimos antes, este es el genérico "de salida".El out garantiza que este dato solo se va a leer (va a salir de la clase) y permite la flexibilidad de tipos (covarianza). */</ID>
-    <ID>MaxLineLength:Resource.kt$Resource$Failure&lt;out T&gt; : Resource</ID>
-    <ID>MaxLineLength:Resource.kt$Resource$Loading : Resource</ID>
-    <ID>MaxLineLength:Resource.kt$Resource$Success&lt;out T&gt; : Resource</ID>
     <ID>MaxLineLength:Rol.kt$Rol$/*fun toJson(): String = Gson().toJson(Rol( id, name, //if (!image.isNullOrBlank()) URLEncoder.encode(image, StandardCharsets.UTF_8.toString()) else "", image, route )) companion object { //fun static Significa que puedes llamar a las funciones dentro de este objeto sin tener que crear una instancia de la clase. Tienes que instanciar Gson() en cada lugar donde lo uses si no se usa el companion. fun fromJson(data: String): Rol = Gson().fromJson(data, Rol::class.java) }*/</ID>
     <ID>MaxLineLength:RolesViewModelTest.kt$RolesViewModelTest$)</ID>
-    <ID>MaxLineLength:RolesViewModelTest.kt$RolesViewModelTest$expectNoEvents()</ID>
     <ID>MaxLineLength:User.kt$User$/*fun toJson(): String = Gson().toJson(User( id, name, lastname, email, phone, password, //if (!image.isNullOrBlank()) URLEncoder.encode(image, StandardCharsets.UTF_8.toString()) else "", image, notificationToken, roles?.map { rol -&gt; Rol.fromJson(rol.toJson()) } )) // regresara un string de la clase User en formato json companion object { //fun static Significa que puedes llamar a las funciones dentro de este objeto sin tener que crear una instancia de la clase. Tienes que instanciar Gson() en cada lugar donde lo uses si no se usa el companion. fun fromJson(data: String): User = Gson().fromJson(data, User::class.java) }*/</ID>
-    <ID>MaxLineLength:UsersRemoteDataSourceImpl.kt$UsersRemoteDataSourceImpl$class</ID>
     <ID>MemberNameEqualsClassName:ConvertErrorBody.kt$ConvertErrorBody$fun convertErrorBody(errorBody: ResponseBody?): ErrorResponse?</ID>
     <ID>PrintStackTrace:ComposeFileProvider.kt$ComposeFileProvider.Companion$e</ID>
     <ID>PrintStackTrace:ResponseToRequest.kt$ResponseToRequest$e</ID>
@@ -116,6 +96,5 @@
     <ID>UnusedParameter:ProfileUpdateContent.kt$onImageInput: (String) -&gt; Unit</ID>
     <ID>UnusedParameter:Theme.kt$dynamicColor: Boolean = true</ID>
     <ID>UseRequire:AuthLocalDataSourceImpl.kt$AuthLocalDataSourceImpl$throw IllegalArgumentException("La respuesta del servidor no contiene tokens válidos")</ID>
-    <ID>WildcardImport:LoginViewModel.kt$import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginEvent.*</ID>
   </CurrentIssues>
 </SmellBaseline>
