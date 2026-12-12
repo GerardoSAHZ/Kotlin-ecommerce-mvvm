@@ -54,10 +54,14 @@ import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 @Composable
 fun LoginContent(
     paddingValues: PaddingValues,
-    state: LoginUiState, // Recibe el estado puro
-    onEmailChange: (String) -> Unit, // Evento: cambio de email
-    onPasswordChange: (String) -> Unit, // Evento: cambio de password
-    onLoginClick: () -> Unit, // Evento: clic en login
+    // Recibe el estado puro
+    state: LoginUiState,
+    // Evento: cambio de email
+    onEmailChange: (String) -> Unit,
+    // Evento: cambio de password
+    onPasswordChange: (String) -> Unit,
+    // Evento: clic en login
+    onLoginClick: () -> Unit,
     // Evento: clic en registrarse
     onNavigateToRegister: () -> Unit
 ) {

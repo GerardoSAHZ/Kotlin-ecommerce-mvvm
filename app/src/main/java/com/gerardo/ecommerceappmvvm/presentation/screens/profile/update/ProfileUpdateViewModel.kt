@@ -41,7 +41,9 @@ constructor(
 
     // Images
     var file: File? = null
-    val resultingActivityHandler = ResultingActivityHandler() // Lanza un Activity externo (como la app de la cámara o la galería) y queda a la espera del resultado que este devuelva.
+
+    // Lanza un Activity externo (cámara/galería) y espera el resultado.
+    val resultingActivityHandler = ResultingActivityHandler()
 
     var updateResponse by mutableStateOf<Resource<User>?>(null)
         private set

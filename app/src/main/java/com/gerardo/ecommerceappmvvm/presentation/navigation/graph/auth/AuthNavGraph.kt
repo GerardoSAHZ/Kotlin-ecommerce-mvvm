@@ -11,7 +11,8 @@ import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.RegisterS
 
 // definicion del subgrafo de navegacion(no dibuja ui solo registra rutas y destinos) permite agregar destinos al grafo
 fun NavGraphBuilder.authNavGraph(navController: NavHostController) {
-    navigation<AppGraph.Auth>( // agrupa pantallas
+    // agrupa pantallas
+    navigation<AppGraph.Auth>(
         startDestination = AuthRoute.Login
     ) {
         composable<AuthRoute.Login> { // registro de la view login

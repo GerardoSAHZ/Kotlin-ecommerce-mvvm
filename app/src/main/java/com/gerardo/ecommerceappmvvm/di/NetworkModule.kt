@@ -1,4 +1,4 @@
-package com.gerardo.ecommerceappmvvm.di
+﻿package com.gerardo.ecommerceappmvvm.di
 
 import com.gerardo.ecommerceappmvvm.core.Config
 import com.gerardo.ecommerceappmvvm.data.dataSource.remote.AuthInterceptor
@@ -29,10 +29,11 @@ annotation class AuthOkHttpClient
 @Retention(AnnotationRetention.BINARY)
 annotation class MainOkHttpClient
 
-@Module // esta anotacion le dice a hilt es el lugar donde defines cómo se crean los objetos (manul de instrucciones) que Hilt no puede instanciar por sí solo (interfaces o librerías externas).
+// Modulo de Hilt: define como crear dependencias que Hilt no puede instanciar solo.
+@Module
 @InstallIn(
     SingletonComponent::class
-) // garantiza que esas dependencias estén disponibles globalmente en cualquier parte de tu app y que no se destruyan hasta que la app se cierre.
+) // garantiza que esas dependencias estÃ©n disponibles globalmente en cualquier parte de tu app y que no se destruyan hasta que la app se cierre.
 object NetworkModule {
     // 0. Interceptor global para ver requests y responses en Logcat
     @Provides
@@ -43,7 +44,7 @@ object NetworkModule {
         }
     }
 
-    // 1. OkHttpClient limpio exclusivo para autenticación/refresco (sin interceptores)
+    // 1. OkHttpClient limpio exclusivo para autenticaciÃ³n/refresco (sin interceptores)
     @Provides
     @Singleton
     @AuthOkHttpClient
@@ -56,7 +57,7 @@ object NetworkModule {
             .build()
     }
 
-    // 2. Retrofit dedicado únicamente a AuthService usando el cliente limpio
+    // 2. Retrofit dedicado Ãºnicamente a AuthService usando el cliente limpio
     @Provides
     @Singleton
     fun provideAuthService(@AuthOkHttpClient okHttpClient: OkHttpClient): AuthService {
@@ -88,8 +89,8 @@ object NetworkModule {
     }
 
     // 4. Retrofit principal consumido por los servicios de la app.
-    // Le dice a Hilt cómo crear un Retrofit: cuando alguien lo pida, ejecuta este código.
-    // @Singleton garantiza que la instancia sea única y global para toda la app.
+    // Le dice a Hilt cÃ³mo crear un Retrofit: cuando alguien lo pida, ejecuta este cÃ³digo.
+    // @Singleton garantiza que la instancia sea Ãºnica y global para toda la app.
     @Provides
     @Singleton
     fun provideRetrofit(@MainOkHttpClient okHttpClient: OkHttpClient): Retrofit {
@@ -99,7 +100,7 @@ object NetworkModule {
             .client(okHttpClient)
             .addConverterFactory(
                 GsonConverterFactory.create()
-            ) // cuando recibes información, transforma el JSON > Objeto Kotlin, y cuando envías información (como un formulario de registro), transforma el Objeto Kotlin >️ JSON.
+            ) // cuando recibes informaciÃ³n, transforma el JSON > Objeto Kotlin, y cuando envÃ­as informaciÃ³n (como un formulario de registro), transforma el Objeto Kotlin >ï¸ JSON.
             .build()
     }
 
@@ -128,14 +129,14 @@ object NetworkModule {
             .setLenient() // Permite JSONs ligeramente malformados o no estrictos
             .setFieldNamingPolicy(
                 FieldNamingPolicy.IDENTITY
-            ) // Mantiene los nombres tal cual están en la data class o respeta @SerializedName
-            .serializeNulls() // Opcional: incluye campos explícitamente nulos si tu API lo requiere
-            .setDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'") // Mapeo automático de timestamps ISO-8601
+            ) // Mantiene los nombres tal cual estÃ¡n en la data class o respeta @SerializedName
+            .serializeNulls() // Opcional: incluye campos explÃ­citamente nulos si tu API lo requiere
+            .setDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'") // Mapeo automÃ¡tico de timestamps ISO-8601
             .create()
     }
 }
 
 /*
-Al usar SingletonComponent::class, le estás diciendo a Hilt:
-"Todos los objetos que se creen dentro de este módulo van a vivir durante toda la vida de la aplicación (desde que el usuario abre la app hasta que la cierra por completo)."
+Al usar SingletonComponent::class, le estÃ¡s diciendo a Hilt:
+"Todos los objetos que se creen dentro de este mÃ³dulo van a vivir durante toda la vida de la aplicaciÃ³n (desde que el usuario abre la app hasta que la cierra por completo)."
  */

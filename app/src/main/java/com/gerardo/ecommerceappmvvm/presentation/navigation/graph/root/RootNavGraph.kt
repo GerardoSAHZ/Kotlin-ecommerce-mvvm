@@ -10,7 +10,8 @@ import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.roles.rolesNav
 // definicion del grafo principal RootNavGraph
 @Composable
 fun RootNavGraph(navController: NavHostController) {
-    NavHost( // es el contenedor
+    // es el contenedor
+    NavHost(
         navController = navController,
         startDestination = AppGraph.Auth
     ) {

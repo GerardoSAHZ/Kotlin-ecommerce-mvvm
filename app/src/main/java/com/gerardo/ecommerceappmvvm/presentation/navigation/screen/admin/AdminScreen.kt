@@ -19,7 +19,8 @@ sealed interface AdminRoute {
     data object Profile : AdminRoute
 }
 
-sealed class AdminNavItem( // 2. Los items de navegación
+// 2. Los items de navegación
+sealed class AdminNavItem(
     val route: AdminRoute,
     val title: String,
     val icon: ImageVector

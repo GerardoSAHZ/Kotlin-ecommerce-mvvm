@@ -14,8 +14,10 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun ProgressBar(
     modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.primary, // Color de la barra giratoria
-    trackColor: Color = MaterialTheme.colorScheme.surfaceVariant, // Color del riel/fondo
+    // Color de la barra giratoria
+    color: Color = MaterialTheme.colorScheme.primary,
+    // Color del riel/fondo
+    trackColor: Color = MaterialTheme.colorScheme.surfaceVariant,
     strokeWidth: Dp = 4.dp
 ) {
     Box(

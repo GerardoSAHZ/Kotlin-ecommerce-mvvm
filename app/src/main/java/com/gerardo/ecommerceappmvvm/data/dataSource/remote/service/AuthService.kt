@@ -11,7 +11,8 @@ import retrofit2.http.FormUrlEncoded
 import retrofit2.http.POST
 
 interface AuthService {
-    @FormUrlEncoded // sirve para enviar datos al servidor en un formato específico como application/x-www-form-urlencoded). Cuando vas a enviar datos sencillos y sueltos
+    // Envía datos en formato application/x-www-form-urlencoded (campos sencillos)
+    @FormUrlEncoded
     @POST("auth/login") // http:// 192.168.137.1:3000/auth/login  -> POST
     suspend fun login(
         @Field("email") email: String,
