@@ -11,6 +11,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.components.RegisterContent
+import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.components.RegisterContentActions
 import com.gerardo.ecommerceappmvvm.presentation.util.ObserveAsEvents
 
 @Composable
@@ -44,13 +45,16 @@ fun RegisterScreen(onBackClick: () -> Unit, onRegisterSuccess: () -> Unit, vm: R
         RegisterContent(
             paddingValues = paddingValues,
             state = state,
-            onNameInput = vm::onNameInput,
-            onLastnameInput = vm::onLastnameInput,
-            onEmailInput = vm::onEmailInput,
-            onPhoneInput = vm::onPhoneInput,
-            onPasswordInput = vm::onPasswordInput,
-            onConfirmPasswordInput = vm::onConfirmPasswordInput,
-            onRegisterClick = vm::register
+            actions =
+            RegisterContentActions(
+                onNameInput = vm::onNameInput,
+                onLastnameInput = vm::onLastnameInput,
+                onEmailInput = vm::onEmailInput,
+                onPhoneInput = vm::onPhoneInput,
+                onPasswordInput = vm::onPasswordInput,
+                onConfirmPasswordInput = vm::onConfirmPasswordInput,
+                onRegisterClick = vm::register
+            )
         )
     }
 }

@@ -11,6 +11,7 @@ import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
 import com.gerardo.ecommerceappmvvm.presentation.components.DialogCapturePicture
 import com.gerardo.ecommerceappmvvm.presentation.components.ResourceHandler
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.components.AdminCategoryCreateContent
+import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.components.AdminCategoryCreateContentActions
 import com.gerardo.ecommerceappmvvm.ui.theme.Gray200
 
 @Composable
@@ -33,10 +34,13 @@ fun AdminCategoryCreateScreen(onBackClick: () -> Unit, vm: AdminCategoryCreateVi
         AdminCategoryCreateContent(
             paddingValues = paddingValues,
             state = vm.state,
-            onCreateClick = { vm.createCategory() },
-            onNameInput = { vm.onNameInput(it) },
-            onDescriptionInput = { vm.onDescriptionInput(it) },
-            onOpenDialog = { stateDialog.value = true }
+            actions =
+            AdminCategoryCreateContentActions(
+                onCreateClick = vm::createCategory,
+                onNameInput = vm::onNameInput,
+                onDescriptionInput = vm::onDescriptionInput,
+                onOpenDialog = { stateDialog.value = true }
+            )
         )
 
         if (stateDialog.value) {

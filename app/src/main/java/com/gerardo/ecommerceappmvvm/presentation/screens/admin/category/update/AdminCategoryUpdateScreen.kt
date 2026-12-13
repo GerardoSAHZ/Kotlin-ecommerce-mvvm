@@ -12,6 +12,7 @@ import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
 import com.gerardo.ecommerceappmvvm.presentation.components.DialogCapturePicture
 import com.gerardo.ecommerceappmvvm.presentation.components.ResourceHandler
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update.components.AdminCategoryUpdateContent
+import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.update.components.AdminCategoryUpdateContentActions
 import com.gerardo.ecommerceappmvvm.ui.theme.Gray200
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
@@ -35,10 +36,13 @@ fun AdminCategoryUpdateScreen(onBackClick: () -> Unit, vm: AdminCategoryUpdateVi
         AdminCategoryUpdateContent(
             paddingValues = paddingValues,
             state = vm.state,
-            onUpdateClick = { vm.onUpdateCategory() },
-            onNameInput = { vm.onNameInput(it) },
-            onDescriptionInput = { vm.onDescriptionInput(it) },
-            onOpenDialog = { stateDialog.value = true }
+            actions =
+            AdminCategoryUpdateContentActions(
+                onUpdateClick = vm::onUpdateCategory,
+                onNameInput = vm::onNameInput,
+                onDescriptionInput = vm::onDescriptionInput,
+                onOpenDialog = { stateDialog.value = true }
+            )
         )
 
         if (stateDialog.value) {

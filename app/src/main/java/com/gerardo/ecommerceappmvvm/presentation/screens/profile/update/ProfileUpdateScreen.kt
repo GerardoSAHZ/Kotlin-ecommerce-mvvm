@@ -11,6 +11,7 @@ import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
 import com.gerardo.ecommerceappmvvm.presentation.components.DialogCapturePicture
 import com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.components.ProfileUpdateContent
+import com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.components.ProfileUpdateContentActions
 import com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.components.UpdateUser
 
 @SuppressLint("ContextCastToActivity")
@@ -33,11 +34,14 @@ fun ProfileUpdateScreen(onBackClick: () -> Unit, vm: ProfileUpdateViewModel = hi
         ProfileUpdateContent(
             paddingValues = paddingValues,
             state = vm.state,
-            onNameInput = { vm.onNameInput(it) },
-            onLastnameInput = { vm.onLastnameInput(it) },
-            onPhoneInput = { vm.onPhoneInput(it) },
-            onOpenDialog = { stateDialog.value = true },
-            onUpdateClick = { vm.onUpdate() }
+            actions =
+            ProfileUpdateContentActions(
+                onNameInput = vm::onNameInput,
+                onLastnameInput = vm::onLastnameInput,
+                onPhoneInput = vm::onPhoneInput,
+                onOpenDialog = { stateDialog.value = true },
+                onUpdateClick = vm::onUpdate
+            )
         )
 
         if (stateDialog.value) {
