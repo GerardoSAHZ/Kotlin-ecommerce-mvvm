@@ -8,6 +8,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.components.LoginContent
+import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.components.LoginContentActions
 import com.gerardo.ecommerceappmvvm.presentation.util.ObserveAsEvents
 
 @Composable
@@ -44,10 +45,13 @@ fun LoginScreen(
         LoginContent(
             paddingValues = paddingValues,
             state = state,
-            onEmailChange = vm::onEmailInput,
-            onPasswordChange = vm::onPasswordInput,
-            onLoginClick = vm::login,
-            onNavigateToRegister = onNavigateToRegister
+            actions =
+            LoginContentActions(
+                onEmailChange = vm::onEmailInput,
+                onPasswordChange = vm::onPasswordInput,
+                onLoginClick = vm::login,
+                onNavigateToRegister = onNavigateToRegister
+            )
         )
     }
 }

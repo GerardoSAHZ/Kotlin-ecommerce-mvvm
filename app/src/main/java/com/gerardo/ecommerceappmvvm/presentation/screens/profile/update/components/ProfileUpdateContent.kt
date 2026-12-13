@@ -50,15 +50,7 @@ import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
-fun ProfileUpdateContent(
-    paddingValues: PaddingValues,
-    state: ProfileUpdateState,
-    onNameInput: (String) -> Unit,
-    onLastnameInput: (String) -> Unit,
-    onPhoneInput: (String) -> Unit,
-    onOpenDialog: () -> Unit,
-    onUpdateClick: () -> Unit
-) {
+fun ProfileUpdateContent(paddingValues: PaddingValues, state: ProfileUpdateState, actions: ProfileUpdateContentActions) {
     val focusManager = LocalFocusManager.current
 
     Box(
@@ -92,7 +84,7 @@ fun ProfileUpdateContent(
                     .size(150.dp)
                     .clip(CircleShape)
                     .align(Alignment.CenterHorizontally)
-                    .clickable { onOpenDialog() }
+                    .clickable { actions.onOpenDialog() }
 
             if (!state.image.isNullOrEmpty()) {
                 AsyncImage(
@@ -144,7 +136,7 @@ fun ProfileUpdateContent(
                     DefaultTextField(
                         modifier = Modifier.fillMaxWidth(),
                         value = state.name,
-                        onValueChange = { onNameInput(it) },
+                        onValueChange = { actions.onNameInput(it) },
                         label = stringResource(id = R.string.str_names),
                         icon = Icons.Outlined.Person,
                         imeAction = ImeAction.Next,
@@ -153,7 +145,7 @@ fun ProfileUpdateContent(
                     DefaultTextField(
                         modifier = Modifier.fillMaxWidth(),
                         value = state.lastname,
-                        onValueChange = { onLastnameInput(it) },
+                        onValueChange = { actions.onLastnameInput(it) },
                         label = stringResource(id = R.string.str_last_names),
                         icon = Icons.Default.Person,
                         imeAction = ImeAction.Next,
@@ -162,7 +154,7 @@ fun ProfileUpdateContent(
                     DefaultTextField(
                         modifier = Modifier.fillMaxWidth(),
                         value = state.phone,
-                        onValueChange = { onPhoneInput(it) },
+                        onValueChange = { actions.onPhoneInput(it) },
                         label = stringResource(id = R.string.str_phone),
                         icon = Icons.Default.Phone,
                         keyboardType = KeyboardType.Phone,
@@ -174,7 +166,7 @@ fun ProfileUpdateContent(
                     DefaultButton(
                         modifier = Modifier.fillMaxWidth(),
                         text = stringResource(id = R.string.str_confirm),
-                        onClick = { onUpdateClick() }
+                        onClick = { actions.onUpdateClick() }
                     )
                 }
             }
@@ -190,11 +182,14 @@ fun ProfileContentPreview() {
         ProfileUpdateContent(
             paddingValues = PaddingValues(Dimens.spacingMd),
             state = ProfileUpdateState(),
-            onNameInput = {},
-            onLastnameInput = {},
-            onPhoneInput = {},
-            onOpenDialog = {},
-            onUpdateClick = {}
+            actions =
+            ProfileUpdateContentActions(
+                onNameInput = {},
+                onLastnameInput = {},
+                onPhoneInput = {},
+                onOpenDialog = {},
+                onUpdateClick = {}
+            )
         )
     }
 }

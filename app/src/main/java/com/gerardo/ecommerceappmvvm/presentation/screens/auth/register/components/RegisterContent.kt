@@ -53,17 +53,7 @@ import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
-fun RegisterContent(
-    paddingValues: PaddingValues,
-    state: RegisterUiState,
-    onNameInput: (String) -> Unit,
-    onLastnameInput: (String) -> Unit,
-    onEmailInput: (String) -> Unit,
-    onPhoneInput: (String) -> Unit,
-    onPasswordInput: (String) -> Unit,
-    onConfirmPasswordInput: (String) -> Unit,
-    onRegisterClick: () -> Unit
-) {
+fun RegisterContent(paddingValues: PaddingValues, state: RegisterUiState, actions: RegisterContentActions) {
     val focusManager = LocalFocusManager.current
 
     Box(
@@ -141,7 +131,7 @@ fun RegisterContent(
                     )
                     DefaultTextField(
                         value = state.name,
-                        onValueChange = onNameInput,
+                        onValueChange = actions.onNameInput,
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_names),
                         icon = Icons.Default.Person,
@@ -151,7 +141,7 @@ fun RegisterContent(
                     )
                     DefaultTextField(
                         value = state.lastname,
-                        onValueChange = onLastnameInput,
+                        onValueChange = actions.onLastnameInput,
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_last_names),
                         icon = Icons.Outlined.Person,
@@ -161,7 +151,7 @@ fun RegisterContent(
                     )
                     DefaultTextField(
                         value = state.email,
-                        onValueChange = onEmailInput,
+                        onValueChange = actions.onEmailInput,
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_email),
                         icon = Icons.Default.Email,
@@ -172,7 +162,7 @@ fun RegisterContent(
                     )
                     DefaultTextField(
                         value = state.phone,
-                        onValueChange = onPhoneInput,
+                        onValueChange = actions.onPhoneInput,
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_phone),
                         icon = Icons.Default.Phone,
@@ -183,7 +173,7 @@ fun RegisterContent(
                     )
                     DefaultTextField(
                         value = state.password,
-                        onValueChange = onPasswordInput,
+                        onValueChange = actions.onPasswordInput,
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_password),
                         icon = Icons.Default.Lock,
@@ -195,14 +185,14 @@ fun RegisterContent(
                     )
                     DefaultTextField(
                         value = state.confirmPassword,
-                        onValueChange = onConfirmPasswordInput,
+                        onValueChange = actions.onConfirmPasswordInput,
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_confirm_password),
                         icon = Icons.Outlined.Lock,
                         keyboardType = KeyboardType.Password,
                         hideText = true,
                         imeAction = ImeAction.Done,
-                        keyboardActions = doneFocusActions(focusManager) { onRegisterClick() },
+                        keyboardActions = doneFocusActions(focusManager) { actions.onRegisterClick() },
                         errorText = state.confirmPasswordErrorResId?.let { stringResource(id = it) }
                     )
                     Spacer(modifier = Modifier.height(Dimens.spacingMd))
@@ -211,7 +201,7 @@ fun RegisterContent(
                         ProgressBar()
                     } else {
                         DefaultButton(
-                            onClick = onRegisterClick,
+                            onClick = actions.onRegisterClick,
                             modifier =
                             Modifier
                                 .fillMaxWidth()
@@ -233,13 +223,16 @@ fun RegisterContentPreview() {
         RegisterContent(
             paddingValues = PaddingValues(Dimens.spacingMd),
             state = RegisterUiState(),
-            onNameInput = {},
-            onLastnameInput = {},
-            onEmailInput = {},
-            onPhoneInput = {},
-            onPasswordInput = {},
-            onConfirmPasswordInput = {},
-            onRegisterClick = {}
+            actions =
+            RegisterContentActions(
+                onNameInput = {},
+                onLastnameInput = {},
+                onEmailInput = {},
+                onPhoneInput = {},
+                onPasswordInput = {},
+                onConfirmPasswordInput = {},
+                onRegisterClick = {}
+            )
         )
     }
 }

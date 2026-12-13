@@ -56,14 +56,7 @@ fun LoginContent(
     paddingValues: PaddingValues,
     // Recibe el estado puro
     state: LoginUiState,
-    // Evento: cambio de email
-    onEmailChange: (String) -> Unit,
-    // Evento: cambio de password
-    onPasswordChange: (String) -> Unit,
-    // Evento: clic en login
-    onLoginClick: () -> Unit,
-    // Evento: clic en registrarse
-    onNavigateToRegister: () -> Unit
+    actions: LoginContentActions
 ) {
     val focusManager = LocalFocusManager.current
 
@@ -140,7 +133,7 @@ fun LoginContent(
                     )
                     DefaultTextField(
                         value = state.email,
-                        onValueChange = onEmailChange,
+                        onValueChange = actions.onEmailChange,
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_email),
                         icon = Icons.Default.Email,
@@ -151,14 +144,14 @@ fun LoginContent(
                     )
                     DefaultTextField(
                         value = state.password,
-                        onValueChange = onPasswordChange,
+                        onValueChange = actions.onPasswordChange,
                         modifier = Modifier.fillMaxWidth(),
                         label = stringResource(R.string.str_password),
                         icon = Icons.Default.Lock,
                         keyboardType = KeyboardType.Password,
                         hideText = true,
                         imeAction = ImeAction.Done,
-                        keyboardActions = doneFocusActions(focusManager) { onLoginClick() },
+                        keyboardActions = doneFocusActions(focusManager) { actions.onLoginClick() },
                         errorText = state.passwordErrorResId?.let { stringResource(id = it) }
                     )
                     Spacer(modifier = Modifier.height(Dimens.spacingMd))
@@ -171,7 +164,7 @@ fun LoginContent(
                     } else {
                         DefaultButton(
                             // Si no usas { }, el código se ejecuta al instante; debe ser un bloque
-                            onClick = onLoginClick,
+                            onClick = actions.onLoginClick,
                             modifier =
                             Modifier
                                 .fillMaxWidth()
@@ -192,7 +185,7 @@ fun LoginContent(
                         Spacer(modifier = Modifier.width(Dimens.spacingSm))
                         Text(
                             text = stringResource(R.string.str_register),
-                            modifier = Modifier.clickable { onNavigateToRegister() },
+                            modifier = Modifier.clickable { actions.onNavigateToRegister() },
                             color = MaterialTheme.colorScheme.secondary
                         )
                     }
@@ -213,10 +206,13 @@ fun LoginContentPreview() {
             LoginUiState(
                 emailErrorResId = R.string.str_email_error
             ),
-            onEmailChange = {},
-            onPasswordChange = {},
-            onLoginClick = {},
-            onNavigateToRegister = {}
+            actions =
+            LoginContentActions(
+                onEmailChange = {},
+                onPasswordChange = {},
+                onLoginClick = {},
+                onNavigateToRegister = {}
+            )
         )
     }
 }

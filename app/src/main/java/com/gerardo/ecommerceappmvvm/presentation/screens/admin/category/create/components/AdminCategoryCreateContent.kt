@@ -42,14 +42,7 @@ import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
-fun AdminCategoryCreateContent(
-    paddingValues: PaddingValues,
-    state: AdminCategoryCreateState,
-    onCreateClick: () -> Unit,
-    onNameInput: (String) -> Unit,
-    onDescriptionInput: (String) -> Unit,
-    onOpenDialog: () -> Unit
-) {
+fun AdminCategoryCreateContent(paddingValues: PaddingValues, state: AdminCategoryCreateState, actions: AdminCategoryCreateContentActions) {
     val focusManager = LocalFocusManager.current
 
     Column(
@@ -67,7 +60,7 @@ fun AdminCategoryCreateContent(
                 .size(150.dp)
                 .clip(CircleShape)
                 .align(Alignment.CenterHorizontally)
-                .clickable { onOpenDialog() }
+                .clickable { actions.onOpenDialog() }
 
         if (state.image.isNotEmpty()) {
             AsyncImage(
@@ -118,7 +111,7 @@ fun AdminCategoryCreateContent(
                 DefaultTextField(
                     modifier = Modifier.fillMaxWidth(),
                     value = state.name,
-                    onValueChange = { onNameInput(it) },
+                    onValueChange = { actions.onNameInput(it) },
                     label = stringResource(id = R.string.str_category_name),
                     icon = Icons.Default.List,
                     imeAction = ImeAction.Next,
@@ -127,7 +120,7 @@ fun AdminCategoryCreateContent(
                 DefaultTextField(
                     modifier = Modifier.fillMaxWidth(),
                     value = state.description,
-                    onValueChange = { onDescriptionInput(it) },
+                    onValueChange = { actions.onDescriptionInput(it) },
                     label = stringResource(id = R.string.str_description),
                     icon = Icons.Default.Info,
                     imeAction = ImeAction.Done,
@@ -141,7 +134,7 @@ fun AdminCategoryCreateContent(
                         .fillMaxWidth()
                         .padding(bottom = 16.dp),
                     text = stringResource(id = R.string.str_create_category),
-                    onClick = { onCreateClick() },
+                    onClick = { actions.onCreateClick() },
                     isEnable = state.isFormValid
                 )
             }
@@ -157,10 +150,13 @@ fun AdminCategoryCreateContentPreview() {
         AdminCategoryCreateContent(
             paddingValues = PaddingValues(Dimens.spacingMd),
             state = AdminCategoryCreateState(),
-            onCreateClick = {},
-            onNameInput = {},
-            onDescriptionInput = {},
-            onOpenDialog = {}
+            actions =
+            AdminCategoryCreateContentActions(
+                onCreateClick = {},
+                onNameInput = {},
+                onDescriptionInput = {},
+                onOpenDialog = {}
+            )
         )
     }
 }
