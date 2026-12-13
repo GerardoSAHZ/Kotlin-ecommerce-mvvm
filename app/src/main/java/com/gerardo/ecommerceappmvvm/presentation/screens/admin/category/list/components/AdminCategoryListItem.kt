@@ -85,41 +85,13 @@ fun AdminCategoryListItem(
 
             Spacer(modifier = Modifier.width(Dimens.spacingMd))
 
-            Column(
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                IconButton(
-                    onClick = { onEditClick(gson.toJson(category)) },
-                    enabled = !isDeleting
-                ) {
-                    Image(
-                        modifier = Modifier.size(Dimens.IconSizeMd),
-                        painter = painterResource(id = R.drawable.edit),
-                        contentDescription = "Edit"
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(Dimens.spacingXs))
-
-                if (isDeleting) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(24.dp),
-                        strokeWidth = 2.dp
-                    )
-                } else {
-                    IconButton(
-                        onClick = { category.id?.let { onDeleteClick(it) } },
-                        enabled = !isDeleting
-                    ) {
-                        Image(
-                            modifier = Modifier.size(Dimens.IconSizeMd),
-                            painter = painterResource(id = R.drawable.trash),
-                            contentDescription = "Delete"
-                        )
-                    }
-                }
-            }
+            CategoryItemActions(
+                category = category,
+                isDeleting = isDeleting,
+                onEditClick = onEditClick,
+                onDeleteClick = onDeleteClick,
+                gson = gson
+            )
         }
         Spacer(modifier = Modifier.height(Dimens.spacingSm))
         HorizontalDivider(
@@ -127,6 +99,51 @@ fun AdminCategoryListItem(
             thickness = 1.dp,
             color = Color.LightGray
         )
+    }
+}
+
+@Composable
+private fun CategoryItemActions(
+    category: Category,
+    isDeleting: Boolean,
+    onEditClick: (String) -> Unit,
+    onDeleteClick: (String) -> Unit,
+    gson: Gson
+) {
+    Column(
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        IconButton(
+            onClick = { onEditClick(gson.toJson(category)) },
+            enabled = !isDeleting
+        ) {
+            Image(
+                modifier = Modifier.size(Dimens.IconSizeMd),
+                painter = painterResource(id = R.drawable.edit),
+                contentDescription = "Edit"
+            )
+        }
+
+        Spacer(modifier = Modifier.height(Dimens.spacingXs))
+
+        if (isDeleting) {
+            CircularProgressIndicator(
+                modifier = Modifier.size(24.dp),
+                strokeWidth = 2.dp
+            )
+        } else {
+            IconButton(
+                onClick = { category.id?.let { onDeleteClick(it) } },
+                enabled = !isDeleting
+            ) {
+                Image(
+                    modifier = Modifier.size(Dimens.IconSizeMd),
+                    painter = painterResource(id = R.drawable.trash),
+                    contentDescription = "Delete"
+                )
+            }
+        }
     }
 }
 

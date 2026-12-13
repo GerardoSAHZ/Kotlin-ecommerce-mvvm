@@ -1,14 +1,5 @@
 <?xml version="1.0" ?>
 <SmellBaseline>
   <ManuallySuppressedIssues/>
-  <CurrentIssues>
-    <ID>LongMethod:AdminCategoryCreateContent.kt$@Composable fun AdminCategoryCreateContent(paddingValues: PaddingValues, state: AdminCategoryCreateState, actions: AdminCategoryCreateContentActions)</ID>
-    <ID>LongMethod:AdminCategoryListItem.kt$@Composable fun AdminCategoryListItem( category: Category, onEditClick: (String) -&gt; Unit = {}, onDeleteClick: (String) -&gt; Unit = {}, isDeleting: Boolean = false, gson: Gson = Gson() )</ID>
-    <ID>LongMethod:AdminCategoryListScreen.kt$@Composable fun AdminCategoryListScreen( vm: AdminCategoryListViewModel = hiltViewModel(), onAddCategoryClick: () -&gt; Unit, onEditClick: (String) -&gt; Unit )</ID>
-    <ID>LongMethod:AdminCategoryUpdateContent.kt$@Composable fun AdminCategoryUpdateContent(paddingValues: PaddingValues, state: AdminCategoryUpdateState, actions: AdminCategoryUpdateContentActions)</ID>
-    <ID>LongMethod:LoginContent.kt$@Composable fun LoginContent( paddingValues: PaddingValues, // Recibe el estado puro state: LoginUiState, actions: LoginContentActions )</ID>
-    <ID>LongMethod:ProfileContent.kt$@Composable fun ProfileContent(paddingValues: PaddingValues, onLogoutClick: () -&gt; Unit, onUpdateProfileClick: () -&gt; Unit, user: User?)</ID>
-    <ID>LongMethod:ProfileUpdateContent.kt$@Composable fun ProfileUpdateContent(paddingValues: PaddingValues, state: ProfileUpdateState, actions: ProfileUpdateContentActions)</ID>
-    <ID>LongMethod:RegisterContent.kt$@Composable fun RegisterContent(paddingValues: PaddingValues, state: RegisterUiState, actions: RegisterContentActions)</ID>
-  </CurrentIssues>
+  <CurrentIssues/>
 </SmellBaseline>

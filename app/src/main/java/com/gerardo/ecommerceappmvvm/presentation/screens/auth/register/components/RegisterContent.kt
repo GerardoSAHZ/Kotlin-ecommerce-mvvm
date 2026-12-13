@@ -56,169 +56,196 @@ private const val BACKGROUND_IMAGE_SCALE = 0.6f
 
 @Composable
 fun RegisterContent(paddingValues: PaddingValues, state: RegisterUiState, actions: RegisterContentActions) {
-    val focusManager = LocalFocusManager.current
-
     Box(
         modifier =
         Modifier
             .padding(paddingValues = paddingValues)
             .fillMaxSize()
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.banner_form),
-            contentDescription = "",
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop,
-            colorFilter =
-            ColorFilter.colorMatrix(
-                ColorMatrix().apply {
-                    setToScale(
-                        BACKGROUND_IMAGE_SCALE,
-                        BACKGROUND_IMAGE_SCALE,
-                        BACKGROUND_IMAGE_SCALE,
-                        1f
-                    )
-                }
-            )
-        )
-
+        RegisterBackgroundImage()
         Column(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Row(
-                Modifier.fillMaxWidth().padding(top = Dimens.spacingXl),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
-            ) {
-                Image(
-                    painter = painterResource(id = R.drawable.user_image),
-                    contentDescription = "",
-                    modifier =
-                    Modifier
-                        .height(80.dp)
-                        .width(80.dp)
-                )
-                Text(
-                    text = stringResource(R.string.str_enter_inf),
-                    modifier = Modifier.padding(top = Dimens.spacingSm, start = Dimens.spacingMd),
-                    color = Color.White,
-                    fontSize = Dimens.textLg,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-
+            RegisterHeader()
             Spacer(modifier = Modifier.weight(1f))
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape =
-                RoundedCornerShape(
-                    topStart = Dimens.cornerXl,
-                    topEnd = Dimens.cornerXl
-                ),
-                colors =
-                CardDefaults.cardColors(
-                    containerColor = Color.White.copy(alpha = 0.8f)
-                )
-            ) {
-                Column(
-                    modifier =
-                    Modifier
-                        .padding(Dimens.spacingXl)
-                        .systemBarsPadding()
-                        .imePadding()
-                        .verticalScroll(rememberScrollState())
-                ) {
-                    Text(
-                        text = stringResource(R.string.str_register),
-                        modifier = Modifier.padding(bottom = Dimens.spacingLg),
-                        fontWeight = FontWeight.Bold,
-                        fontSize = Dimens.textXl,
-                        color = Color.Black
-                    )
-                    DefaultTextField(
-                        value = state.name,
-                        onValueChange = actions.onNameInput,
-                        modifier = Modifier.fillMaxWidth(),
-                        label = stringResource(R.string.str_names),
-                        icon = Icons.Default.Person,
-                        imeAction = ImeAction.Next,
-                        keyboardActions = nextFocusActions(focusManager),
-                        errorText = state.nameErrorResId?.let { stringResource(id = it) }
-                    )
-                    DefaultTextField(
-                        value = state.lastname,
-                        onValueChange = actions.onLastnameInput,
-                        modifier = Modifier.fillMaxWidth(),
-                        label = stringResource(R.string.str_last_names),
-                        icon = Icons.Outlined.Person,
-                        imeAction = ImeAction.Next,
-                        keyboardActions = nextFocusActions(focusManager),
-                        errorText = state.lastnameErrorResId?.let { stringResource(id = it) }
-                    )
-                    DefaultTextField(
-                        value = state.email,
-                        onValueChange = actions.onEmailInput,
-                        modifier = Modifier.fillMaxWidth(),
-                        label = stringResource(R.string.str_email),
-                        icon = Icons.Default.Email,
-                        keyboardType = KeyboardType.Email,
-                        imeAction = ImeAction.Next,
-                        keyboardActions = nextFocusActions(focusManager),
-                        errorText = state.emailErrorResId?.let { stringResource(id = it) }
-                    )
-                    DefaultTextField(
-                        value = state.phone,
-                        onValueChange = actions.onPhoneInput,
-                        modifier = Modifier.fillMaxWidth(),
-                        label = stringResource(R.string.str_phone),
-                        icon = Icons.Default.Phone,
-                        keyboardType = KeyboardType.Phone,
-                        imeAction = ImeAction.Next,
-                        keyboardActions = nextFocusActions(focusManager),
-                        errorText = state.phoneErrorResId?.let { stringResource(id = it) }
-                    )
-                    DefaultTextField(
-                        value = state.password,
-                        onValueChange = actions.onPasswordInput,
-                        modifier = Modifier.fillMaxWidth(),
-                        label = stringResource(R.string.str_password),
-                        icon = Icons.Default.Lock,
-                        keyboardType = KeyboardType.Password,
-                        hideText = true,
-                        imeAction = ImeAction.Next,
-                        keyboardActions = nextFocusActions(focusManager),
-                        errorText = state.passwordErrorResId?.let { stringResource(id = it) }
-                    )
-                    DefaultTextField(
-                        value = state.confirmPassword,
-                        onValueChange = actions.onConfirmPasswordInput,
-                        modifier = Modifier.fillMaxWidth(),
-                        label = stringResource(R.string.str_confirm_password),
-                        icon = Icons.Outlined.Lock,
-                        keyboardType = KeyboardType.Password,
-                        hideText = true,
-                        imeAction = ImeAction.Done,
-                        keyboardActions = doneFocusActions(focusManager) { actions.onRegisterClick() },
-                        errorText = state.confirmPasswordErrorResId?.let { stringResource(id = it) }
-                    )
-                    Spacer(modifier = Modifier.height(Dimens.spacingMd))
-
-                    if (state.isLoading) {
-                        ProgressBar()
-                    } else {
-                        DefaultButton(
-                            onClick = actions.onRegisterClick,
-                            modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .height(Dimens.buttonHeight),
-                            text = stringResource(R.string.str_confirm)
-                        )
-                    }
-                }
-            }
+            RegisterFormCard(state = state, actions = actions)
         }
+    }
+}
+
+@Composable
+private fun RegisterBackgroundImage() {
+    Image(
+        painter = painterResource(id = R.drawable.banner_form),
+        contentDescription = "",
+        modifier = Modifier.fillMaxSize(),
+        contentScale = ContentScale.Crop,
+        colorFilter =
+        ColorFilter.colorMatrix(
+            ColorMatrix().apply {
+                setToScale(
+                    BACKGROUND_IMAGE_SCALE,
+                    BACKGROUND_IMAGE_SCALE,
+                    BACKGROUND_IMAGE_SCALE,
+                    1f
+                )
+            }
+        )
+    )
+}
+
+@Composable
+private fun RegisterHeader() {
+    Row(
+        Modifier.fillMaxWidth().padding(top = Dimens.spacingXl),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.user_image),
+            contentDescription = "",
+            modifier =
+            Modifier
+                .height(80.dp)
+                .width(80.dp)
+        )
+        Text(
+            text = stringResource(R.string.str_enter_inf),
+            modifier = Modifier.padding(top = Dimens.spacingSm, start = Dimens.spacingMd),
+            color = Color.White,
+            fontSize = Dimens.textLg,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
+@Composable
+private fun RegisterFormCard(state: RegisterUiState, actions: RegisterContentActions) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape =
+        RoundedCornerShape(
+            topStart = Dimens.cornerXl,
+            topEnd = Dimens.cornerXl
+        ),
+        colors =
+        CardDefaults.cardColors(
+            containerColor = Color.White.copy(alpha = 0.8f)
+        )
+    ) {
+        Column(
+            modifier =
+            Modifier
+                .padding(Dimens.spacingXl)
+                .systemBarsPadding()
+                .imePadding()
+                .verticalScroll(rememberScrollState())
+        ) {
+            Text(
+                text = stringResource(R.string.str_register),
+                modifier = Modifier.padding(bottom = Dimens.spacingLg),
+                fontWeight = FontWeight.Bold,
+                fontSize = Dimens.textXl,
+                color = Color.Black
+            )
+            RegisterPersonalFields(state = state, actions = actions)
+            RegisterSecurityFields(state = state, actions = actions)
+            Spacer(modifier = Modifier.height(Dimens.spacingMd))
+            RegisterSubmitSection(isLoading = state.isLoading, onRegisterClick = actions.onRegisterClick)
+        }
+    }
+}
+
+@Composable
+private fun RegisterPersonalFields(state: RegisterUiState, actions: RegisterContentActions) {
+    val focusManager = LocalFocusManager.current
+    DefaultTextField(
+        value = state.name,
+        onValueChange = actions.onNameInput,
+        modifier = Modifier.fillMaxWidth(),
+        label = stringResource(R.string.str_names),
+        icon = Icons.Default.Person,
+        imeAction = ImeAction.Next,
+        keyboardActions = nextFocusActions(focusManager),
+        errorText = state.nameErrorResId?.let { stringResource(id = it) }
+    )
+    DefaultTextField(
+        value = state.lastname,
+        onValueChange = actions.onLastnameInput,
+        modifier = Modifier.fillMaxWidth(),
+        label = stringResource(R.string.str_last_names),
+        icon = Icons.Outlined.Person,
+        imeAction = ImeAction.Next,
+        keyboardActions = nextFocusActions(focusManager),
+        errorText = state.lastnameErrorResId?.let { stringResource(id = it) }
+    )
+    DefaultTextField(
+        value = state.email,
+        onValueChange = actions.onEmailInput,
+        modifier = Modifier.fillMaxWidth(),
+        label = stringResource(R.string.str_email),
+        icon = Icons.Default.Email,
+        keyboardType = KeyboardType.Email,
+        imeAction = ImeAction.Next,
+        keyboardActions = nextFocusActions(focusManager),
+        errorText = state.emailErrorResId?.let { stringResource(id = it) }
+    )
+}
+
+@Composable
+private fun RegisterSecurityFields(state: RegisterUiState, actions: RegisterContentActions) {
+    val focusManager = LocalFocusManager.current
+    DefaultTextField(
+        value = state.phone,
+        onValueChange = actions.onPhoneInput,
+        modifier = Modifier.fillMaxWidth(),
+        label = stringResource(R.string.str_phone),
+        icon = Icons.Default.Phone,
+        keyboardType = KeyboardType.Phone,
+        imeAction = ImeAction.Next,
+        keyboardActions = nextFocusActions(focusManager),
+        errorText = state.phoneErrorResId?.let { stringResource(id = it) }
+    )
+    DefaultTextField(
+        value = state.password,
+        onValueChange = actions.onPasswordInput,
+        modifier = Modifier.fillMaxWidth(),
+        label = stringResource(R.string.str_password),
+        icon = Icons.Default.Lock,
+        keyboardType = KeyboardType.Password,
+        hideText = true,
+        imeAction = ImeAction.Next,
+        keyboardActions = nextFocusActions(focusManager),
+        errorText = state.passwordErrorResId?.let { stringResource(id = it) }
+    )
+    DefaultTextField(
+        value = state.confirmPassword,
+        onValueChange = actions.onConfirmPasswordInput,
+        modifier = Modifier.fillMaxWidth(),
+        label = stringResource(R.string.str_confirm_password),
+        icon = Icons.Outlined.Lock,
+        keyboardType = KeyboardType.Password,
+        hideText = true,
+        imeAction = ImeAction.Done,
+        keyboardActions = doneFocusActions(focusManager) { actions.onRegisterClick() },
+        errorText = state.confirmPasswordErrorResId?.let { stringResource(id = it) }
+    )
+}
+
+@Composable
+private fun RegisterSubmitSection(isLoading: Boolean, onRegisterClick: () -> Unit) {
+    if (isLoading) {
+        ProgressBar()
+    } else {
+        DefaultButton(
+            onClick = onRegisterClick,
+            modifier =
+            Modifier
+                .fillMaxWidth()
+                .height(Dimens.buttonHeight),
+            text = stringResource(R.string.str_confirm)
+        )
     }
 }
 
