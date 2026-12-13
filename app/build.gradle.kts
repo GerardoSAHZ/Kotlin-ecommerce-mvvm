@@ -60,13 +60,11 @@ detekt {
     buildUponDefaultConfig = true
     allRules = false
     config.setFrom("$rootDir/config/detekt/detekt.yml")
-    baseline = file("$rootDir/config/detekt/baseline.xml")
 }
 
 ktlint {
     android.set(true)
     ignoreFailures.set(false)
-    baseline.set(file("$rootDir/config/ktlint/baseline.xml"))
 }
 
 dependencies {
