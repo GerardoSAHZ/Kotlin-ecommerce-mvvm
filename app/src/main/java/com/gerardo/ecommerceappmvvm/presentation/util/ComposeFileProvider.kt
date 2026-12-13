@@ -16,6 +16,7 @@ import org.apache.commons.io.FileUtils
 class ComposeFileProvider : FileProvider(R.xml.file_paths) {
     companion object {
         private const val TAG = "ComposeFileProvider"
+        private const val JPEG_QUALITY = 100
 
         @Suppress("TooGenericExceptionCaught")
         fun createFileFromUri(context: Context, uri: Uri): File? {
@@ -57,7 +58,7 @@ class ComposeFileProvider : FileProvider(R.xml.file_paths) {
             var file = wrapper.getDir("Images", Context.MODE_PRIVATE)
             file = File(file, "${UUID.randomUUID()}.jpg")
             val stream: OutputStream = FileOutputStream(file)
-            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, stream)
+            bitmap.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, stream)
             stream.flush()
             stream.close()
             return file.path

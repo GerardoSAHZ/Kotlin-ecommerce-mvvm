@@ -5,6 +5,7 @@ import com.gerardo.ecommerceappmvvm.data.dataSource.local.datastore.TokenManager
 import com.gerardo.ecommerceappmvvm.data.dataSource.remote.model.RefreshTokenRequest
 import com.gerardo.ecommerceappmvvm.data.dataSource.remote.service.AuthService
 import java.io.IOException
+import java.net.HttpURLConnection
 import javax.inject.Inject
 import javax.inject.Provider
 import kotlinx.coroutines.runBlocking
@@ -12,6 +13,8 @@ import okhttp3.Authenticator
 import okhttp3.Request
 import okhttp3.Response
 import okhttp3.Route
+
+private const val MAX_AUTH_RETRIES = 3
 
 class TokenAuthenticator
 @Inject
@@ -31,7 +34,7 @@ constructor(
         }
 
         // 2. L├¡mite de reintentos para evitar bucles infinitos
-        if (responseCount(response) >= 3) {
+        if (responseCount(response) >= MAX_AUTH_RETRIES) {
             Log.e(tag, "L├¡mite de reintentos alcanzado. Cerrando sesi├│n.")
             runBlocking { tokenManager.clearTokens() }
             return null
@@ -81,7 +84,7 @@ constructor(
                     val code = refreshResponse.code()
                     Log.e(tag, "El servidor rechaz├│ el refresh token. C├│digo: $code")
                     // Solo borramos tokens si es un error de autenticaci├│n (400, 401, 403)
-                    if (code in 400..403) {
+                    if (code in HttpURLConnection.HTTP_BAD_REQUEST..HttpURLConnection.HTTP_FORBIDDEN) {
                         runBlocking { tokenManager.clearTokens() }
                     }
                     null

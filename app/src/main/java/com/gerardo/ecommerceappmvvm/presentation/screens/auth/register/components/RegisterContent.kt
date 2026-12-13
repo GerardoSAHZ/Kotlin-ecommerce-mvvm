@@ -52,6 +52,8 @@ import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.RegisterU
 import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
+private const val BACKGROUND_IMAGE_SCALE = 0.6f
+
 @Composable
 fun RegisterContent(paddingValues: PaddingValues, state: RegisterUiState, actions: RegisterContentActions) {
     val focusManager = LocalFocusManager.current
@@ -70,7 +72,12 @@ fun RegisterContent(paddingValues: PaddingValues, state: RegisterUiState, action
             colorFilter =
             ColorFilter.colorMatrix(
                 ColorMatrix().apply {
-                    setToScale(0.6f, 0.6f, 0.6f, 1f)
+                    setToScale(
+                        BACKGROUND_IMAGE_SCALE,
+                        BACKGROUND_IMAGE_SCALE,
+                        BACKGROUND_IMAGE_SCALE,
+                        1f
+                    )
                 }
             )
         )

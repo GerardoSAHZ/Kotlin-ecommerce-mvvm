@@ -20,6 +20,8 @@ import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+private const val MIN_PASSWORD_LENGTH = 6
+
 @HiltViewModel // habilita la inyeccion en el vm â€œHilt, este es un ViewModel, tÃº debes crearlo y gestionarlo.â€
 class LoginViewModel
 @Inject
@@ -109,7 +111,7 @@ constructor(
     private fun validateForm(): Boolean {
         val state = _uiState.value
         val isEmailValid = Patterns.EMAIL_ADDRESS.matcher(state.email).matches()
-        val isPasswordValid = state.password.length >= 6
+        val isPasswordValid = state.password.length >= MIN_PASSWORD_LENGTH
 
         _uiState.update { currentState ->
             currentState.copy(

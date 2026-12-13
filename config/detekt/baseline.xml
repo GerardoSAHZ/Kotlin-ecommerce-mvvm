@@ -11,48 +11,5 @@
     <ID>LongMethod:ProfileContent.kt$@Composable fun ProfileContent(paddingValues: PaddingValues, onLogoutClick: () -&gt; Unit, onUpdateProfileClick: () -&gt; Unit, user: User?)</ID>
     <ID>LongMethod:ProfileUpdateContent.kt$@Composable fun ProfileUpdateContent(paddingValues: PaddingValues, state: ProfileUpdateState, actions: ProfileUpdateContentActions)</ID>
     <ID>LongMethod:RegisterContent.kt$@Composable fun RegisterContent(paddingValues: PaddingValues, state: RegisterUiState, actions: RegisterContentActions)</ID>
-    <ID>MagicNumber:Color.kt$0xFF00344A</ID>
-    <ID>MagicNumber:Color.kt$0xFF003E54</ID>
-    <ID>MagicNumber:Color.kt$0xFF004C6D</ID>
-    <ID>MagicNumber:Color.kt$0xFF009688</ID>
-    <ID>MagicNumber:Color.kt$0xFF014361</ID>
-    <ID>MagicNumber:Color.kt$0xFF01579B</ID>
-    <ID>MagicNumber:Color.kt$0xFF0288D1</ID>
-    <ID>MagicNumber:Color.kt$0xFF03A9F4</ID>
-    <ID>MagicNumber:Color.kt$0xFF121212</ID>
-    <ID>MagicNumber:Color.kt$0xFF1A1C1E</ID>
-    <ID>MagicNumber:Color.kt$0xFF202124</ID>
-    <ID>MagicNumber:Color.kt$0xFF410E0B</ID>
-    <ID>MagicNumber:Color.kt$0xFF424242</ID>
-    <ID>MagicNumber:Color.kt$0xFF44474F</ID>
-    <ID>MagicNumber:Color.kt$0xFF601410</ID>
-    <ID>MagicNumber:Color.kt$0xFF625b71</ID>
-    <ID>MagicNumber:Color.kt$0xFF6650a4</ID>
-    <ID>MagicNumber:Color.kt$0xFF7D5260</ID>
-    <ID>MagicNumber:Color.kt$0xFF8C1D18</ID>
-    <ID>MagicNumber:Color.kt$0xFFB3261E</ID>
-    <ID>MagicNumber:Color.kt$0xFFB3E5FC</ID>
-    <ID>MagicNumber:Color.kt$0xFFC4C7C5</ID>
-    <ID>MagicNumber:Color.kt$0xFFCCC2DC</ID>
-    <ID>MagicNumber:Color.kt$0xFFD0BCFF</ID>
-    <ID>MagicNumber:Color.kt$0xFFD5D5D5</ID>
-    <ID>MagicNumber:Color.kt$0xFFDFE3EB</ID>
-    <ID>MagicNumber:Color.kt$0xFFE1F5FE</ID>
-    <ID>MagicNumber:Color.kt$0xFFE2E2E2</ID>
-    <ID>MagicNumber:Color.kt$0xFFEFB8C8</ID>
-    <ID>MagicNumber:Color.kt$0xFFF2B8B5</ID>
-    <ID>MagicNumber:Color.kt$0xFFF9DEDC</ID>
-    <ID>MagicNumber:Color.kt$0xFFFAFAFA</ID>
-    <ID>MagicNumber:ComposeFileProvider.kt$ComposeFileProvider.Companion$100</ID>
-    <ID>MagicNumber:LoginContent.kt$0.5f</ID>
-    <ID>MagicNumber:LoginViewModel.kt$LoginViewModel$6</ID>
-    <ID>MagicNumber:NetworkModule.kt$NetworkModule$30</ID>
-    <ID>MagicNumber:ProfileContent.kt$0.6f</ID>
-    <ID>MagicNumber:ProfileUpdateContent.kt$0.6f</ID>
-    <ID>MagicNumber:RegisterContent.kt$0.6f</ID>
-    <ID>MagicNumber:RegisterViewModel.kt$RegisterViewModel$6</ID>
-    <ID>MagicNumber:TokenAuthenticator.kt$TokenAuthenticator$3</ID>
-    <ID>MagicNumber:TokenAuthenticator.kt$TokenAuthenticator$400</ID>
-    <ID>MagicNumber:TokenAuthenticator.kt$TokenAuthenticator$403</ID>
   </CurrentIssues>
 </SmellBaseline>
