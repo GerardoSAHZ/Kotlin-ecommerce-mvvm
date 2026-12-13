@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -53,30 +54,12 @@ private const val BACKGROUND_IMAGE_SCALE = 0.6f
 
 @Composable
 fun ProfileUpdateContent(paddingValues: PaddingValues, state: ProfileUpdateState, actions: ProfileUpdateContentActions) {
-    val focusManager = LocalFocusManager.current
-
     Box(
         modifier =
         Modifier
             .fillMaxSize()
     ) {
-        Image(
-            modifier = Modifier.fillMaxSize(),
-            painter = painterResource(id = R.drawable.profile_background),
-            contentDescription = "Profile Background",
-            contentScale = ContentScale.Crop,
-            colorFilter =
-            ColorFilter.colorMatrix(
-                ColorMatrix().apply {
-                    setToScale(
-                        BACKGROUND_IMAGE_SCALE,
-                        BACKGROUND_IMAGE_SCALE,
-                        BACKGROUND_IMAGE_SCALE,
-                        1f
-                    )
-                }
-            )
-        )
+        ProfileUpdateBackgroundImage()
         Column(
             modifier =
             Modifier
@@ -85,100 +68,137 @@ fun ProfileUpdateContent(paddingValues: PaddingValues, state: ProfileUpdateState
         ) {
             Spacer(modifier = Modifier.height(Dimens.spacingXXl))
 
-            val imageModifier =
-                Modifier
-                    .padding(top = Dimens.spacingXXl)
-                    .size(150.dp)
-                    .clip(CircleShape)
-                    .align(Alignment.CenterHorizontally)
-                    .clickable { actions.onOpenDialog() }
-
-            if (!state.image.isNullOrEmpty()) {
-                AsyncImage(
-                    model = state.image,
-                    contentDescription = "Profile Image",
-                    modifier = imageModifier,
-                    contentScale = ContentScale.Crop
-                )
-            } else {
-                Image(
-                    modifier = imageModifier,
-                    painter = painterResource(id = R.drawable.user_image),
-                    contentDescription = "Profile"
-                )
-            }
+            ProfileUpdateAvatar(state = state, onOpenDialog = actions.onOpenDialog)
 
             Spacer(modifier = Modifier.weight(1f))
 
-            Card(
-                modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = Dimens.spacingMd),
-                shape =
-                RoundedCornerShape(
-                    topEnd = Dimens.cornerXl,
-                    topStart = Dimens.cornerXl
-                ),
-                colors =
-                CardDefaults.cardColors(
-                    containerColor = Color.White.copy(alpha = 0.7f)
-                )
-            ) {
-                Column(
-                    modifier =
-                    Modifier
-                        .padding(Dimens.spacingLg)
-                        // .systemBarsPadding()
-                        .imePadding()
-                        .verticalScroll(rememberScrollState())
-                ) {
-                    Text(
-                        text = stringResource(R.string.str_update),
-                        modifier = Modifier.padding(bottom = Dimens.spacingLg),
-                        fontWeight = FontWeight.Bold,
-                        fontSize = Dimens.textXl,
-                        color = Color.Black
-                    )
-                    DefaultTextField(
-                        modifier = Modifier.fillMaxWidth(),
-                        value = state.name,
-                        onValueChange = { actions.onNameInput(it) },
-                        label = stringResource(id = R.string.str_names),
-                        icon = Icons.Outlined.Person,
-                        imeAction = ImeAction.Next,
-                        keyboardActions = nextFocusActions(focusManager)
-                    )
-                    DefaultTextField(
-                        modifier = Modifier.fillMaxWidth(),
-                        value = state.lastname,
-                        onValueChange = { actions.onLastnameInput(it) },
-                        label = stringResource(id = R.string.str_last_names),
-                        icon = Icons.Default.Person,
-                        imeAction = ImeAction.Next,
-                        keyboardActions = nextFocusActions(focusManager)
-                    )
-                    DefaultTextField(
-                        modifier = Modifier.fillMaxWidth(),
-                        value = state.phone,
-                        onValueChange = { actions.onPhoneInput(it) },
-                        label = stringResource(id = R.string.str_phone),
-                        icon = Icons.Default.Phone,
-                        keyboardType = KeyboardType.Phone,
-                        imeAction = ImeAction.Done,
-                        keyboardActions = doneFocusActions(focusManager)
-                    )
-
-                    Spacer(modifier = Modifier.height(Dimens.spacingXXl))
-                    DefaultButton(
-                        modifier = Modifier.fillMaxWidth(),
-                        text = stringResource(id = R.string.str_confirm),
-                        onClick = { actions.onUpdateClick() }
-                    )
-                }
-            }
+            ProfileUpdateFormCard(state = state, actions = actions)
         }
     }
+}
+
+@Composable
+private fun ProfileUpdateBackgroundImage() {
+    Image(
+        modifier = Modifier.fillMaxSize(),
+        painter = painterResource(id = R.drawable.profile_background),
+        contentDescription = "Profile Background",
+        contentScale = ContentScale.Crop,
+        colorFilter =
+        ColorFilter.colorMatrix(
+            ColorMatrix().apply {
+                setToScale(
+                    BACKGROUND_IMAGE_SCALE,
+                    BACKGROUND_IMAGE_SCALE,
+                    BACKGROUND_IMAGE_SCALE,
+                    1f
+                )
+            }
+        )
+    )
+}
+
+@Composable
+private fun ColumnScope.ProfileUpdateAvatar(state: ProfileUpdateState, onOpenDialog: () -> Unit) {
+    val imageModifier =
+        Modifier
+            .padding(top = Dimens.spacingXXl)
+            .size(150.dp)
+            .clip(CircleShape)
+            .align(Alignment.CenterHorizontally)
+            .clickable { onOpenDialog() }
+
+    if (!state.image.isNullOrEmpty()) {
+        AsyncImage(
+            model = state.image,
+            contentDescription = "Profile Image",
+            modifier = imageModifier,
+            contentScale = ContentScale.Crop
+        )
+    } else {
+        Image(
+            modifier = imageModifier,
+            painter = painterResource(id = R.drawable.user_image),
+            contentDescription = "Profile"
+        )
+    }
+}
+
+@Composable
+private fun ProfileUpdateFormCard(state: ProfileUpdateState, actions: ProfileUpdateContentActions) {
+    Card(
+        modifier =
+        Modifier
+            .fillMaxWidth()
+            .padding(vertical = Dimens.spacingMd),
+        shape =
+        RoundedCornerShape(
+            topEnd = Dimens.cornerXl,
+            topStart = Dimens.cornerXl
+        ),
+        colors =
+        CardDefaults.cardColors(
+            containerColor = Color.White.copy(alpha = 0.7f)
+        )
+    ) {
+        Column(
+            modifier =
+            Modifier
+                .padding(Dimens.spacingLg)
+                // .systemBarsPadding()
+                .imePadding()
+                .verticalScroll(rememberScrollState())
+        ) {
+            Text(
+                text = stringResource(R.string.str_update),
+                modifier = Modifier.padding(bottom = Dimens.spacingLg),
+                fontWeight = FontWeight.Bold,
+                fontSize = Dimens.textXl,
+                color = Color.Black
+            )
+            ProfileUpdateFormFields(state = state, actions = actions)
+
+            Spacer(modifier = Modifier.height(Dimens.spacingXXl))
+            DefaultButton(
+                modifier = Modifier.fillMaxWidth(),
+                text = stringResource(id = R.string.str_confirm),
+                onClick = { actions.onUpdateClick() }
+            )
+        }
+    }
+}
+
+@Composable
+private fun ProfileUpdateFormFields(state: ProfileUpdateState, actions: ProfileUpdateContentActions) {
+    val focusManager = LocalFocusManager.current
+    DefaultTextField(
+        modifier = Modifier.fillMaxWidth(),
+        value = state.name,
+        onValueChange = { actions.onNameInput(it) },
+        label = stringResource(id = R.string.str_names),
+        icon = Icons.Outlined.Person,
+        imeAction = ImeAction.Next,
+        keyboardActions = nextFocusActions(focusManager)
+    )
+    DefaultTextField(
+        modifier = Modifier.fillMaxWidth(),
+        value = state.lastname,
+        onValueChange = { actions.onLastnameInput(it) },
+        label = stringResource(id = R.string.str_last_names),
+        icon = Icons.Default.Person,
+        imeAction = ImeAction.Next,
+        keyboardActions = nextFocusActions(focusManager)
+    )
+    DefaultTextField(
+        modifier = Modifier.fillMaxWidth(),
+        value = state.phone,
+        onValueChange = { actions.onPhoneInput(it) },
+        label = stringResource(id = R.string.str_phone),
+        icon = Icons.Default.Phone,
+        keyboardType = KeyboardType.Phone,
+        imeAction = ImeAction.Done,
+        keyboardActions = doneFocusActions(focusManager)
+    )
 }
 
 //region Preview

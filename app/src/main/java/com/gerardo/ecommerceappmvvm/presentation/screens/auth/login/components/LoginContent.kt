@@ -60,31 +60,13 @@ fun LoginContent(
     state: LoginUiState,
     actions: LoginContentActions
 ) {
-    val focusManager = LocalFocusManager.current
-
     Box(
         modifier =
         Modifier
             .padding(paddingValues = paddingValues)
             .fillMaxSize()
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.banner),
-            contentDescription = "Imagen de fondo",
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop,
-            colorFilter =
-            ColorFilter.colorMatrix(
-                ColorMatrix().apply {
-                    setToScale(
-                        BACKGROUND_IMAGE_SCALE,
-                        BACKGROUND_IMAGE_SCALE,
-                        BACKGROUND_IMAGE_SCALE,
-                        1f
-                    )
-                }
-            )
-        )
+        LoginBackgroundImage()
         Column(
             modifier =
             Modifier
@@ -92,113 +74,160 @@ fun LoginContent(
                 .padding(top = 50.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.shopping_cart),
-                contentDescription = "Logo",
-                modifier =
-                Modifier
-                    .height(100.dp)
-                    .width(100.dp)
-            )
-            Text(
-                text = stringResource(id = R.string.app_name),
-                modifier = Modifier.padding(top = Dimens.spacingSm),
-                color = Color.White,
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold
-            )
+            LoginHeader()
             Spacer(modifier = Modifier.weight(1f))
-            Card(
-                modifier =
-                Modifier
-                    // .height(330.dp) si  no usamos height, se adapta al contenido
-                    .fillMaxWidth(),
-                shape =
-                RoundedCornerShape(
-                    topEnd = Dimens.spacingXXl,
-                    topStart = Dimens.spacingXXl
-                ),
-                colors =
-                CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f)
-                )
-            ) {
-                Column(
-                    modifier =
-                    Modifier
-                        .systemBarsPadding()
-                        .imePadding()
-                        .padding(Dimens.spacingXl)
-                        .verticalScroll(rememberScrollState())
-                ) {
-                    Text(
-                        text = stringResource(R.string.str_login),
-                        modifier = Modifier.padding(bottom = Dimens.spacingLg),
-                        fontWeight = FontWeight.Bold,
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.background
-                    )
-                    DefaultTextField(
-                        value = state.email,
-                        onValueChange = actions.onEmailChange,
-                        modifier = Modifier.fillMaxWidth(),
-                        label = stringResource(R.string.str_email),
-                        icon = Icons.Default.Email,
-                        keyboardType = KeyboardType.Email,
-                        imeAction = ImeAction.Next,
-                        keyboardActions = nextFocusActions(focusManager),
-                        errorText = state.emailErrorResId?.let { stringResource(id = it) }
-                    )
-                    DefaultTextField(
-                        value = state.password,
-                        onValueChange = actions.onPasswordChange,
-                        modifier = Modifier.fillMaxWidth(),
-                        label = stringResource(R.string.str_password),
-                        icon = Icons.Default.Lock,
-                        keyboardType = KeyboardType.Password,
-                        hideText = true,
-                        imeAction = ImeAction.Done,
-                        keyboardActions = doneFocusActions(focusManager) { actions.onLoginClick() },
-                        errorText = state.passwordErrorResId?.let { stringResource(id = it) }
-                    )
-                    Spacer(modifier = Modifier.height(Dimens.spacingMd))
-
-                    if (state.isLoading) {
-                        ProgressBar(
-                            color = MaterialTheme.colorScheme.secondary,
-                            trackColor = MaterialTheme.colorScheme.secondaryContainer
-                        )
-                    } else {
-                        DefaultButton(
-                            // Si no usas { }, el código se ejecuta al instante; debe ser un bloque
-                            onClick = actions.onLoginClick,
-                            modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .height(Dimens.buttonHeight),
-                            text = stringResource(R.string.str_login),
-                            color = MaterialTheme.colorScheme.secondary
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(Dimens.spacingMd))
-                    Row(
-                        modifier =
-                        Modifier
-                            .fillMaxWidth(),
-                        horizontalArrangement = Arrangement.Center
-                    ) {
-                        Text(text = stringResource(R.string.str_without_account))
-                        Spacer(modifier = Modifier.width(Dimens.spacingSm))
-                        Text(
-                            text = stringResource(R.string.str_register),
-                            modifier = Modifier.clickable { actions.onNavigateToRegister() },
-                            color = MaterialTheme.colorScheme.secondary
-                        )
-                    }
-                }
-            }
+            LoginFormCard(state = state, actions = actions)
         }
+    }
+}
+
+@Composable
+private fun LoginBackgroundImage() {
+    Image(
+        painter = painterResource(id = R.drawable.banner),
+        contentDescription = "Imagen de fondo",
+        modifier = Modifier.fillMaxSize(),
+        contentScale = ContentScale.Crop,
+        colorFilter =
+        ColorFilter.colorMatrix(
+            ColorMatrix().apply {
+                setToScale(
+                    BACKGROUND_IMAGE_SCALE,
+                    BACKGROUND_IMAGE_SCALE,
+                    BACKGROUND_IMAGE_SCALE,
+                    1f
+                )
+            }
+        )
+    )
+}
+
+@Composable
+private fun LoginHeader() {
+    Image(
+        painter = painterResource(id = R.drawable.shopping_cart),
+        contentDescription = "Logo",
+        modifier =
+        Modifier
+            .height(100.dp)
+            .width(100.dp)
+    )
+    Text(
+        text = stringResource(id = R.string.app_name),
+        modifier = Modifier.padding(top = Dimens.spacingSm),
+        color = Color.White,
+        style = MaterialTheme.typography.headlineMedium,
+        fontWeight = FontWeight.Bold
+    )
+}
+
+@Composable
+private fun LoginFormCard(state: LoginUiState, actions: LoginContentActions) {
+    Card(
+        modifier =
+        Modifier
+            // .height(330.dp) si  no usamos height, se adapta al contenido
+            .fillMaxWidth(),
+        shape =
+        RoundedCornerShape(
+            topEnd = Dimens.spacingXXl,
+            topStart = Dimens.spacingXXl
+        ),
+        colors =
+        CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f)
+        )
+    ) {
+        Column(
+            modifier =
+            Modifier
+                .systemBarsPadding()
+                .imePadding()
+                .padding(Dimens.spacingXl)
+                .verticalScroll(rememberScrollState())
+        ) {
+            Text(
+                text = stringResource(R.string.str_login),
+                modifier = Modifier.padding(bottom = Dimens.spacingLg),
+                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.background
+            )
+            LoginCredentialsFields(state = state, actions = actions)
+            Spacer(modifier = Modifier.height(Dimens.spacingMd))
+
+            LoginSubmitSection(isLoading = state.isLoading, onLoginClick = actions.onLoginClick)
+
+            Spacer(modifier = Modifier.height(Dimens.spacingMd))
+            LoginFooter(onNavigateToRegister = actions.onNavigateToRegister)
+        }
+    }
+}
+
+@Composable
+private fun LoginCredentialsFields(state: LoginUiState, actions: LoginContentActions) {
+    val focusManager = LocalFocusManager.current
+    DefaultTextField(
+        value = state.email,
+        onValueChange = actions.onEmailChange,
+        modifier = Modifier.fillMaxWidth(),
+        label = stringResource(R.string.str_email),
+        icon = Icons.Default.Email,
+        keyboardType = KeyboardType.Email,
+        imeAction = ImeAction.Next,
+        keyboardActions = nextFocusActions(focusManager),
+        errorText = state.emailErrorResId?.let { stringResource(id = it) }
+    )
+    DefaultTextField(
+        value = state.password,
+        onValueChange = actions.onPasswordChange,
+        modifier = Modifier.fillMaxWidth(),
+        label = stringResource(R.string.str_password),
+        icon = Icons.Default.Lock,
+        keyboardType = KeyboardType.Password,
+        hideText = true,
+        imeAction = ImeAction.Done,
+        keyboardActions = doneFocusActions(focusManager) { actions.onLoginClick() },
+        errorText = state.passwordErrorResId?.let { stringResource(id = it) }
+    )
+}
+
+@Composable
+private fun LoginSubmitSection(isLoading: Boolean, onLoginClick: () -> Unit) {
+    if (isLoading) {
+        ProgressBar(
+            color = MaterialTheme.colorScheme.secondary,
+            trackColor = MaterialTheme.colorScheme.secondaryContainer
+        )
+    } else {
+        DefaultButton(
+            // Si no usas { }, el código se ejecuta al instante; debe ser un bloque
+            onClick = onLoginClick,
+            modifier =
+            Modifier
+                .fillMaxWidth()
+                .height(Dimens.buttonHeight),
+            text = stringResource(R.string.str_login),
+            color = MaterialTheme.colorScheme.secondary
+        )
+    }
+}
+
+@Composable
+private fun LoginFooter(onNavigateToRegister: () -> Unit) {
+    Row(
+        modifier =
+        Modifier
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.Center
+    ) {
+        Text(text = stringResource(R.string.str_without_account))
+        Spacer(modifier = Modifier.width(Dimens.spacingSm))
+        Text(
+            text = stringResource(R.string.str_register),
+            modifier = Modifier.clickable { onNavigateToRegister() },
+            color = MaterialTheme.colorScheme.secondary
+        )
     }
 }
 
