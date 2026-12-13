@@ -95,37 +95,30 @@ constructor(private val authUseCase: AuthUseCase) : ViewModel() {
     //endregion
     private fun validateForm(): Boolean {
         val state = _uiState.value
-        val nameValid = state.name.isNotBlank()
-        val lastnameValid = state.lastname.isNotBlank()
-        val emailNotEmpty = state.email.isNotBlank()
-        val emailFormatValid = Patterns.EMAIL_ADDRESS.matcher(state.email).matches()
-        val phoneValid = state.phone.isNotBlank()
-        val passwordValid = state.password.length >= MIN_PASSWORD_LENGTH
-        val confirmNotEmpty = state.confirmPassword.isNotBlank()
-        val passwordsMatch = state.password == state.confirmPassword
+        val nameError = if (state.name.isNotBlank()) null else R.string.str_name_required
+        val lastnameError = if (state.lastname.isNotBlank()) null else R.string.str_lastname_required
+        val phoneError = if (state.phone.isNotBlank()) null else R.string.str_phone_error
+        val credentialsErrors = validateCredentials(state)
 
         _uiState.update {
             it.copy(
-                nameErrorResId = if (nameValid) null else R.string.str_name_required,
-                lastnameErrorResId = if (lastnameValid) null else R.string.str_lastname_required,
-                emailErrorResId =
-                when {
-                    !emailNotEmpty -> R.string.str_email_required
-                    !emailFormatValid -> R.string.str_email_error
-                    else -> null
-                },
-                phoneErrorResId = if (phoneValid) null else R.string.str_phone_error,
-                passwordErrorResId = if (passwordValid) null else R.string.str_password_error,
-                confirmPasswordErrorResId =
-                when {
-                    !confirmNotEmpty -> R.string.str_confirm_password_error
-                    !passwordsMatch -> R.string.str_password_match_error
-                    else -> null
-                }
+                nameErrorResId = nameError,
+                lastnameErrorResId = lastnameError,
+                emailErrorResId = credentialsErrors.email,
+                phoneErrorResId = phoneError,
+                passwordErrorResId = credentialsErrors.password,
+                confirmPasswordErrorResId = credentialsErrors.confirmPassword
             )
         }
-        return nameValid && lastnameValid && emailNotEmpty && emailFormatValid &&
-            phoneValid && passwordValid && confirmNotEmpty && passwordsMatch
+
+        return listOf(
+            nameError,
+            lastnameError,
+            credentialsErrors.email,
+            phoneError,
+            credentialsErrors.password,
+            credentialsErrors.confirmPassword
+        ).all { it == null }
     }
 
     //endregion
@@ -139,3 +132,25 @@ constructor(private val authUseCase: AuthUseCase) : ViewModel() {
         _eventFlow.emit(RegisterEvent.RegisterSuccess)
     }
 }
+
+private fun validateCredentials(state: RegisterUiState): CredentialsErrors = CredentialsErrors(
+    email =
+    when {
+        state.email.isBlank() -> R.string.str_email_required
+        !Patterns.EMAIL_ADDRESS.matcher(state.email).matches() -> R.string.str_email_error
+        else -> null
+    },
+    password = if (state.password.length >= MIN_PASSWORD_LENGTH) null else R.string.str_password_error,
+    confirmPassword =
+    when {
+        state.confirmPassword.isBlank() -> R.string.str_confirm_password_error
+        state.password != state.confirmPassword -> R.string.str_password_match_error
+        else -> null
+    }
+)
+
+private data class CredentialsErrors(
+    val email: Int?,
+    val password: Int?,
+    val confirmPassword: Int?
+)

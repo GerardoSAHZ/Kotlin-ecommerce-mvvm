@@ -2,7 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>CyclomaticComplexMethod:RegisterViewModel.kt$RegisterViewModel$private fun validateForm(): Boolean</ID>
     <ID>LongMethod:AdminCategoryCreateContent.kt$@Composable fun AdminCategoryCreateContent(paddingValues: PaddingValues, state: AdminCategoryCreateState, actions: AdminCategoryCreateContentActions)</ID>
     <ID>LongMethod:AdminCategoryListItem.kt$@Composable fun AdminCategoryListItem( category: Category, onEditClick: (String) -&gt; Unit = {}, onDeleteClick: (String) -&gt; Unit = {}, isDeleting: Boolean = false, gson: Gson = Gson() )</ID>
     <ID>LongMethod:AdminCategoryListScreen.kt$@Composable fun AdminCategoryListScreen( vm: AdminCategoryListViewModel = hiltViewModel(), onAddCategoryClick: () -&gt; Unit, onEditClick: (String) -&gt; Unit )</ID>
