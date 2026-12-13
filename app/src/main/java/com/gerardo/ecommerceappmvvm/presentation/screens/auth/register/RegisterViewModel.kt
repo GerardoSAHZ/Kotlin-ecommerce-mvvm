@@ -19,6 +19,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+private const val MIN_PASSWORD_LENGTH = 6
+
 @HiltViewModel
 class RegisterViewModel
 @Inject
@@ -98,7 +100,7 @@ constructor(private val authUseCase: AuthUseCase) : ViewModel() {
         val emailNotEmpty = state.email.isNotBlank()
         val emailFormatValid = Patterns.EMAIL_ADDRESS.matcher(state.email).matches()
         val phoneValid = state.phone.isNotBlank()
-        val passwordValid = state.password.length >= 6
+        val passwordValid = state.password.length >= MIN_PASSWORD_LENGTH
         val confirmNotEmpty = state.confirmPassword.isNotBlank()
         val passwordsMatch = state.password == state.confirmPassword
 

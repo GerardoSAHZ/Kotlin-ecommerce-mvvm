@@ -50,6 +50,8 @@ import com.gerardo.ecommerceappmvvm.presentation.screens.auth.login.LoginUiState
 import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
+private const val BACKGROUND_IMAGE_SCALE = 0.5f
+
 // vm: LoginViewModel = hiltViewModel(), solicita un vm y hilt es el encargado de intancialo
 @Composable
 fun LoginContent(
@@ -74,7 +76,12 @@ fun LoginContent(
             colorFilter =
             ColorFilter.colorMatrix(
                 ColorMatrix().apply {
-                    setToScale(0.5f, 0.5f, 0.5f, 1f)
+                    setToScale(
+                        BACKGROUND_IMAGE_SCALE,
+                        BACKGROUND_IMAGE_SCALE,
+                        BACKGROUND_IMAGE_SCALE,
+                        1f
+                    )
                 }
             )
         )
