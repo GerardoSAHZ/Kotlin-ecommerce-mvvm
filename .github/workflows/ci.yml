@@ -70,6 +70,9 @@ jobs:
       - name: Run unit tests with coverage
         run: ./gradlew --no-daemon :app:testDebugUnitTest :app:createDebugUnitTestCoverageReport
 
+      - name: Verify roles coverage gate
+        run: ./gradlew --no-daemon :app:verifyRolesCoverage
+
       - name: Upload test + coverage reports
         if: always()
         uses: actions/upload-artifact@v4
