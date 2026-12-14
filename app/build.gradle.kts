@@ -67,6 +67,8 @@ ktlint {
     ignoreFailures.set(false)
 }
 
+apply(from = "$rootDir/gradle/coverage-gates.gradle.kts")
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
