@@ -68,6 +68,7 @@ ktlint {
 }
 
 apply(from = "$rootDir/gradle/coverage-gates.gradle.kts")
+apply(from = "$rootDir/gradle/signing.gradle")
 
 dependencies {
     implementation(libs.androidx.core.ktx)
