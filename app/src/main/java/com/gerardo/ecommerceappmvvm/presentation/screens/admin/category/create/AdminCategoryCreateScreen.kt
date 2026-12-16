@@ -1,7 +1,7 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create
 
-import androidx.compose.runtime.Composable
 import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
@@ -11,14 +11,11 @@ import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
 import com.gerardo.ecommerceappmvvm.presentation.components.DialogCapturePicture
 import com.gerardo.ecommerceappmvvm.presentation.components.ResourceHandler
 import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.components.AdminCategoryCreateContent
+import com.gerardo.ecommerceappmvvm.presentation.screens.admin.category.create.components.AdminCategoryCreateContentActions
 import com.gerardo.ecommerceappmvvm.ui.theme.Gray200
 
 @Composable
-fun AdminCategoryCreateScreen(
-    onBackClick: () -> Unit,
-    vm: AdminCategoryCreateViewModel = hiltViewModel()
-) {
-
+fun AdminCategoryCreateScreen(onBackClick: () -> Unit, vm: AdminCategoryCreateViewModel = hiltViewModel()) {
     //region properties
     val stateDialog = remember { mutableStateOf(false) }
     vm.resultingActivityHandler.handle()
@@ -27,7 +24,7 @@ fun AdminCategoryCreateScreen(
     Scaffold(
         topBar = {
             DefaultTopBar(
-                title = stringResource( id=R.string.str_new_category),
+                title = stringResource(id = R.string.str_new_category),
                 upAvailable = true,
                 onBackClick = onBackClick
             )
@@ -37,29 +34,33 @@ fun AdminCategoryCreateScreen(
         AdminCategoryCreateContent(
             paddingValues = paddingValues,
             state = vm.state,
-            onCreateClick = {vm.createCategory()},
-            onNameInput = {vm.onNameInput(it)},
-            onDescriptionInput = {vm.onDescriptionInput(it)},
-            onOpenDialog = {stateDialog.value = true}
-
+            actions =
+            AdminCategoryCreateContentActions(
+                onCreateClick = vm::createCategory,
+                onNameInput = vm::onNameInput,
+                onDescriptionInput = vm::onDescriptionInput,
+                onOpenDialog = { stateDialog.value = true }
+            )
         )
 
-        if (stateDialog.value){
+        if (stateDialog.value) {
             DialogCapturePicture(
                 showDialog = true,
-                onDismiss = {stateDialog.value = false },
+                onDismiss = { stateDialog.value = false },
                 takePhoto = {
                     stateDialog.value = false
                     vm.takePhoto()
                 },
                 pickImage = {
                     stateDialog.value = false
-                    vm.pickImage()}
+                    vm.pickImage()
+                }
             )
         }
         ResourceHandler(
             vm.categoryResponse,
-            onSuccess = {vm.clearForm()},
-            successMessage = R.string.str_update_user)
+            onSuccess = { vm.clearForm() },
+            successMessage = R.string.str_update_user
+        )
     }
 }

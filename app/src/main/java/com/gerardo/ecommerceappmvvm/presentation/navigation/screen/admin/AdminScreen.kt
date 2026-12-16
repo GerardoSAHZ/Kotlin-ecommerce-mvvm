@@ -9,7 +9,6 @@ import kotlinx.serialization.Serializable
 
 // 1. Las rutas puras para Navigation
 sealed interface AdminRoute {
-
     @Serializable
     data object CategoryList : AdminRoute
 
@@ -19,12 +18,13 @@ sealed interface AdminRoute {
     @Serializable
     data object Profile : AdminRoute
 }
-sealed class AdminNavItem( //2. Los items de navegación
+
+// 2. Los items de navegación
+sealed class AdminNavItem(
     val route: AdminRoute,
     val title: String,
     val icon: ImageVector
 ) {
-
     data object CategoryList : AdminNavItem(
         route = AdminRoute.CategoryList,
         title = "Categorias",
@@ -42,7 +42,6 @@ sealed class AdminNavItem( //2. Los items de navegación
         title = "Perfil",
         icon = Icons.Default.Person
     )
-
 
     /*object ShopingCart : AdminNavItem(
         route = AdminRoute.ShoppingCart,

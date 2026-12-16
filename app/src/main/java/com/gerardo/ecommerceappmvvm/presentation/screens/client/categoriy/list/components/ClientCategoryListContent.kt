@@ -8,9 +8,8 @@ import androidx.compose.ui.Modifier
 
 @Composable
 fun ClientCategoryListContent(paddingValues: PaddingValues) {
-
     Text(
         modifier = Modifier.padding(paddingValues = paddingValues),
-        text = "Category List Screen")
-
+        text = "Category List Screen"
+    )
 }

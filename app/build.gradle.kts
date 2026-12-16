@@ -7,6 +7,8 @@ plugins {
 
     id("com.google.devtools.ksp")
     id("com.google.dagger.hilt.android")
+    alias(libs.plugins.detekt)
+    alias(libs.plugins.ktlint)
 }
 
 android {
@@ -19,13 +21,17 @@ android {
         applicationId = "com.gerardo.ecommerceappmvvm"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.0.0-rc.1"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "com.gerardo.ecommerceappmvvm.HiltTestRunner"
     }
 
     buildTypes {
+        debug {
+            enableUnitTestCoverage = true
+            enableAndroidTestCoverage = true
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
@@ -40,11 +46,29 @@ android {
     }
     kotlinOptions {
         jvmTarget = "17"
+        freeCompilerArgs = listOf("-XXLanguage:+PropertyParamAnnotationDefaultTargetMode")
     }
     buildFeatures {
         compose = true
     }
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+    }
 }
+
+detekt {
+    buildUponDefaultConfig = true
+    allRules = false
+    config.setFrom("$rootDir/config/detekt/detekt.yml")
+}
+
+ktlint {
+    android.set(true)
+    ignoreFailures.set(false)
+}
+
+apply(from = "$rootDir/gradle/coverage-gates.gradle.kts")
+apply(from = "$rootDir/gradle/signing.gradle")
 
 dependencies {
     implementation(libs.androidx.core.ktx)
@@ -56,42 +80,49 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
+    testImplementation(libs.mockk)
+    testImplementation(libs.truth)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(libs.hilt.android)
+    androidTestImplementation(libs.hilt.android.testing)
+    kspAndroidTest(libs.hilt.compiler)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
-    //navgraph
+    // navgraph
     implementation(libs.navigation.compose)
-    //daggerHilt
+    // daggerHilt
     implementation(libs.hilt.android)
     implementation(libs.hilt.navigation.compose)
     ksp(libs.hilt.compiler)
 
-    //Gson
-    implementation( libs.gson)
-    //retrofit
+    // Gson
+    implementation(libs.gson)
+    // retrofit
     implementation(libs.converter.gson)
     implementation(libs.retrofit)
-    //Moshi
+    // Moshi
     implementation(libs.moshi)
-    //DataStore
+    // DataStore
     implementation(libs.datastorePreferences)
-    //AsyncImage Coil
+    // AsyncImage Coil
     implementation(libs.coil.async.image)
 
-    //Files Transformation
+    // Files Transformation
     implementation(libs.commons.io)
 
-    //Serialization
-    implementation(libs.androidx.navigation.compose.v280)
+    // Serialization
     implementation(libs.kotlinx.serialization.json)
 
-    //Room
+    // Room
     implementation(libs.androidx.room.runtime)
     ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.room.ktx)
-
+    // okhttp
+    implementation(libs.logging.interceptor) // 👈 Agrega esta línea
 }

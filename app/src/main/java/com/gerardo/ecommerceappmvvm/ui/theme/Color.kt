@@ -15,7 +15,6 @@ val Blue700 = Color(0xFF0288D1)
 val Teal500 = Color(0xFF009688)
 val Gray200 = Color(0xFFD5D5D5)
 
-
 // --- Variables para Modo Oscuro (Basado en tonos azules) ---
 val DarkPrimary = Blue500
 val DarkOnPrimary = Color(0xFF00344A)

@@ -14,11 +14,8 @@ import retrofit2.http.Part
 import retrofit2.http.Path
 
 interface CategoriesService {
-
-
     @GET("categories") // http:// 192.168.137.1:3000/categories  -> GET
     suspend fun getCategories(): Response<List<Category>>
-
 
     @Multipart
     @POST("categories") // http:// 192.168.137.1:3000/categories  -> POST
@@ -28,13 +25,11 @@ interface CategoriesService {
         @Part("description") description: RequestBody
     ): Response<Category>
 
-
-    @PUT("categories/{id}")  // http:// 192.168.137.1:3000/categories/id  -> PUT
-        suspend fun update(
+    @PUT("categories/{id}") // http:// 192.168.137.1:3000/categories/id  -> PUT
+    suspend fun update(
         @Path("id") id: String,
         @Body category: Category
-
-        ): Response<Category>
+    ): Response<Category>
 
     @Multipart
     @PUT("categories/upload/{id}") // http:// 192.168.137.1:3000/categories/upload/id  -> PUT
@@ -45,9 +40,8 @@ interface CategoriesService {
         @Part("description") description: RequestBody
     ): Response<Category>
 
-    @DELETE("categories/{id}")  // http:// 192.168.137.1:3000/categories/id  -> DELETE
+    @DELETE("categories/{id}") // http:// 192.168.137.1:3000/categories/id  -> DELETE
     suspend fun delete(
         @Path("id") id: String
     ): Response<Unit>
-
 }

@@ -13,9 +13,8 @@ import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.root.RootNavGr
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 import dagger.hilt.android.AndroidEntryPoint
 
-@AndroidEntryPoint //para poder hacer inyeccion de clases android
+@AndroidEntryPoint // para poder hacer inyeccion de clases android
 class MainActivity : ComponentActivity() {
-
     private lateinit var navController: NavHostController
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,8 +22,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             KotlinEcommerceMVVMTheme {
-                Scaffold( modifier = Modifier.fillMaxSize() ) { innerPadding ->
-                    navController = rememberNavController()//crear el controller
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    navController = rememberNavController() // crear el controller
                     RootNavGraph(navController = navController)
                 }
             }

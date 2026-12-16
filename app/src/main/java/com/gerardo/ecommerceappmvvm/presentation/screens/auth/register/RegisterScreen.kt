@@ -1,36 +1,36 @@
 package com.gerardo.ecommerceappmvvm.presentation.screens.auth.register
 
 import android.widget.Toast
-import com.gerardo.ecommerceappmvvm.R
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
-import com.gerardo.ecommerceappmvvm.presentation.components.ResourceHandler
 import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.components.RegisterContent
+import com.gerardo.ecommerceappmvvm.presentation.screens.auth.register.components.RegisterContentActions
+import com.gerardo.ecommerceappmvvm.presentation.util.ObserveAsEvents
 
 @Composable
-fun RegisterScreen(
-    onBackClick: () -> Unit,
-    onRegisterSuccess: () -> Unit,
-    vm: RegisterViewModel = hiltViewModel()
-){
-
+fun RegisterScreen(onBackClick: () -> Unit, onRegisterSuccess: () -> Unit, vm: RegisterViewModel = hiltViewModel()) {
     //region variables
-    val state = vm.state
+    val state by vm.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     //endregion
 
     //region efectos secundarios
-    LaunchedEffect(key1 = vm.errorMessage) {
-        if (vm.errorMessage != ""){
-            Toast.makeText(context, vm.errorMessage, Toast.LENGTH_LONG).show()
-            vm.errorMessage = ""
+    ObserveAsEvents(flow = vm.eventFlow) { event ->
+
+        when (event) {
+            RegisterEvent.RegisterSuccess -> onRegisterSuccess()
+            is RegisterEvent.ShowError -> Toast.makeText(context, event.message, Toast.LENGTH_LONG).show()
+            is RegisterEvent.ShowErrorRes -> Toast.makeText(context, event.messageResId, Toast.LENGTH_LONG).show()
         }
     }
+
     //endregion
     Scaffold(
         topBar = {
@@ -43,19 +43,18 @@ fun RegisterScreen(
     ) { paddingValues ->
 
         RegisterContent(
-            paddingValues  = paddingValues,
+            paddingValues = paddingValues,
             state = state,
-            onNameInput = { vm.onNameInput(it) },
-            onLastnameInput = { vm.onLastnameInput(it) },
-            onEmailInput = { vm.onEmailInput(it) },
-            onPhoneInput = { vm.onPhoneInput(it) },
-            onPasswordInput = { vm.onPasswordInput(it) },
-            onConfirmpasswordInput = { vm.onConfirmpasswordInput(it) },
-            isvalidateForm = { vm.isvalidateForm() },
-            onRegisterClick = { vm.register() }
+            actions =
+            RegisterContentActions(
+                onNameInput = vm::onNameInput,
+                onLastnameInput = vm::onLastnameInput,
+                onEmailInput = vm::onEmailInput,
+                onPhoneInput = vm::onPhoneInput,
+                onPasswordInput = vm::onPasswordInput,
+                onConfirmPasswordInput = vm::onConfirmPasswordInput,
+                onRegisterClick = vm::register
+            )
         )
     }
-
-    //Register(response = vm.registerResponse, onRegisterSuccess = onRegisterSuccess)
-    ResourceHandler(resource = vm.registerResponse, onSuccess = onRegisterSuccess)
 }

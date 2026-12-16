@@ -9,17 +9,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.gerardo.ecommerceappmvvm.presentation.MainActivity
 import com.gerardo.ecommerceappmvvm.presentation.screens.profile.info.components.ProfileContent
+import com.google.gson.Gson
+
 @SuppressLint("ContextCastToActivity")
 @Composable
-fun ProfileScreen(
-    onUpdateProfileClick: (String) -> Unit,
-    vm: ProfileViewModel = hiltViewModel()
-) {
-
-
+fun ProfileScreen(onUpdateProfileClick: (String) -> Unit, vm: ProfileViewModel = hiltViewModel(), gson: Gson = Gson()) {
     val activity = LocalContext.current as? Activity
 
-    Scaffold() { paddingValues ->
+    Scaffold { paddingValues ->
         ProfileContent(
             paddingValues = paddingValues,
             onLogoutClick = {
@@ -36,7 +33,7 @@ fun ProfileScreen(
             },
             onUpdateProfileClick = {
                 vm.user?.let { user ->
-                   onUpdateProfileClick(user.toJson())
+                    onUpdateProfileClick(gson.toJson(user))
                 }
             },
             vm.user

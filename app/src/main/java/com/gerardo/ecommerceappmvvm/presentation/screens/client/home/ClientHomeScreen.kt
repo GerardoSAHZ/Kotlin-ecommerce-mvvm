@@ -9,12 +9,12 @@ import androidx.navigation.compose.rememberNavController
 import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.client.ClientNavGraph
 import com.gerardo.ecommerceappmvvm.presentation.screens.client.home.components.ClientBottomBar
 
+// rememberNavController crea el controlador; remember lo conserva entre recomposiciones.
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
-fun ClientHomeScreen(navController: NavHostController = rememberNavController()) {  //rememberNavController crea el controlador. La palabra remember garantiza que este controlador sobreviva a las recomposiciones
-
-    val navBackStackEntry = navController.currentBackStackEntryAsState().value //devuelve el navBackStackEntry actual
-    val currentDestination = navBackStackEntry?.destination //devuelve el destino actual
+fun ClientHomeScreen(navController: NavHostController = rememberNavController()) {
+    val navBackStackEntry = navController.currentBackStackEntryAsState().value // devuelve el navBackStackEntry actual
+    val currentDestination = navBackStackEntry?.destination // devuelve el destino actual
 
     Scaffold(
         bottomBar = {
@@ -31,7 +31,7 @@ fun ClientHomeScreen(navController: NavHostController = rememberNavController())
                 currentDestination = currentDestination
             )
         }
-    ){
+    ) {
         ClientNavGraph(navController = navController)
     }
 }

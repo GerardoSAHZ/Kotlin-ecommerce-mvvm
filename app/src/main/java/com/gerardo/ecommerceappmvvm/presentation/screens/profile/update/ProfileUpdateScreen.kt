@@ -11,19 +11,16 @@ import com.gerardo.ecommerceappmvvm.R
 import com.gerardo.ecommerceappmvvm.presentation.components.DefaultTopBar
 import com.gerardo.ecommerceappmvvm.presentation.components.DialogCapturePicture
 import com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.components.ProfileUpdateContent
+import com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.components.ProfileUpdateContentActions
 import com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.components.UpdateUser
 
 @SuppressLint("ContextCastToActivity")
 @Composable
-fun ProfileUpdateScreen(
-    onBackClick: () -> Unit,
-    vm: ProfileUpdateViewModel = hiltViewModel()
-) {
+fun ProfileUpdateScreen(onBackClick: () -> Unit, vm: ProfileUpdateViewModel = hiltViewModel()) {
     //region vars
     val stateDialog = remember { mutableStateOf(false) }
     vm.resultingActivityHandler.handle()
     //endregion
-
 
     Scaffold(
         topBar = {
@@ -33,30 +30,32 @@ fun ProfileUpdateScreen(
                 onBackClick = onBackClick
             )
         }
-
     ) { paddingValues ->
         ProfileUpdateContent(
             paddingValues = paddingValues,
             state = vm.state,
-            onNameInput = { vm.onNameInput(it) },
-            onLastnameInput = { vm.onLastnameInput(it) },
-            onImageInput = { vm.onImageInput(it) },
-            onPhoneInput = { vm.onPhoneInput(it) },
-            onOpenDialog = { stateDialog.value = true },
-            onUpdateClick = { vm.onUpdate()}
+            actions =
+            ProfileUpdateContentActions(
+                onNameInput = vm::onNameInput,
+                onLastnameInput = vm::onLastnameInput,
+                onPhoneInput = vm::onPhoneInput,
+                onOpenDialog = { stateDialog.value = true },
+                onUpdateClick = vm::onUpdate
+            )
         )
 
-        if (stateDialog.value){
+        if (stateDialog.value) {
             DialogCapturePicture(
                 showDialog = true,
-                onDismiss = {stateDialog.value = false },
+                onDismiss = { stateDialog.value = false },
                 takePhoto = {
                     stateDialog.value = false
                     vm.takePhoto()
-                            },
+                },
                 pickImage = {
                     stateDialog.value = false
-                    vm.pickImage()}
+                    vm.pickImage()
+                }
             )
         }
         UpdateUser(vm.updateResponse, onUpdateSuccess = { updateUser ->

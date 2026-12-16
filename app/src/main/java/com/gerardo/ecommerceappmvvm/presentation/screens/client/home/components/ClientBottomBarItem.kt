@@ -10,24 +10,21 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.client.ClientNavItem
 
+// No permitir uso fuera de un RowScope (p. ej. Column).
 @Composable
-fun RowScope.ClientBottomBarItem( //No permitas que se use en una columna (Column) o suelta por ahí". (RowScope)
-    screen: ClientNavItem,
-    currentDestination: NavDestination?,
-    onBarItemClick: () -> Unit,
-) {
-
+fun RowScope.ClientBottomBarItem(screen: ClientNavItem, currentDestination: NavDestination?, onBarItemClick: () -> Unit) {
     NavigationBarItem(
-       label = {
-           Text(text = screen.title)
-       },
+        label = {
+            Text(text = screen.title)
+        },
         icon = {
             Icon(
                 imageVector = screen.icon,
                 contentDescription = "Navigation Icon"
             )
         },
-        selected = currentDestination?.hierarchy?.any {
+        selected =
+        currentDestination?.hierarchy?.any {
             it.hasRoute(screen.route::class)
         } == true,
         onClick = {

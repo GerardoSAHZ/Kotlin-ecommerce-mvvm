@@ -8,15 +8,15 @@ import com.gerardo.ecommerceappmvvm.presentation.navigation.AppGraph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.profile.ProfileRoute
 import com.gerardo.ecommerceappmvvm.presentation.screens.profile.update.ProfileUpdateScreen
 
-fun NavGraphBuilder.ProfileNavGraph(navController: NavHostController) {
-
-    navigation<AppGraph.Profile>( //agrupa pantallas es como un contenedor de pantallas
+fun NavGraphBuilder.profileNavGraph(navController: NavHostController) {
+    // agrupa pantallas: contenedor de pantallas de perfil
+    navigation<AppGraph.Profile>(
         startDestination = ProfileRoute.ProfileUpdate(user = "")
     ) {
         composable<ProfileRoute.ProfileUpdate> { backStackEntry ->
             // Extrae automáticamente el objeto 'user' de forma tipada
-            //val route: ProfileRoute.ProfileUpdate = backStackEntry.toRoute()
-            //val userJsonString = route.user
+            // val route: ProfileRoute.ProfileUpdate = backStackEntry.toRoute()
+            // val userJsonString = route.user
             ProfileUpdateScreen(
                 onBackClick = { navController.popBackStack() }
             )
@@ -24,4 +24,4 @@ fun NavGraphBuilder.ProfileNavGraph(navController: NavHostController) {
     }
 }
 
-//Si una función opera principalmente sobre un objeto y se usa dentro de su scope → debe ser una extension function.
+// Si una función opera principalmente sobre un objeto y se usa dentro de su scope → debe ser una extension function.

@@ -17,19 +17,15 @@ import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 import com.gerardo.ecommerceappmvvm.ui.theme.KotlinEcommerceMVVMTheme
 
 @Composable
-fun DialogCapturePicture(
-    showDialog: Boolean,
-    onDismiss: () -> Unit,
-    takePhoto: () -> Unit,
-    pickImage: () -> Unit
-) {
-    if (showDialog){
-
+fun DialogCapturePicture(showDialog: Boolean, onDismiss: () -> Unit, takePhoto: () -> Unit, pickImage: () -> Unit) {
+    if (showDialog) {
         AlertDialog(
-            modifier = Modifier
+            modifier =
+            Modifier
                 .fillMaxWidth()
                 .height(150.dp),
-            onDismissRequest = onDismiss, //si se da click fuera del dialogo se cerrara
+            // si se da click fuera del dialogo se cerrara
+            onDismissRequest = onDismiss,
             containerColor = Color.White,
             title = {
                 Text(

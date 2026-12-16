@@ -23,10 +23,11 @@ fun DefaultButton(
     color: Color = MaterialTheme.colorScheme.primary,
     icon: ImageVector = Icons.Default.ArrowForward,
     isEnable: Boolean = true
-){
+) {
     Button(
-        onClick = { onClick()}, //llama a la lambda recibida
-        /*onClick = onClick,  este es el quivalente pero para cuando solo es una linea y no se tiene que hacer validacion o algo extra*/
+        // llama a la lambda recibida
+        onClick = { onClick() },
+        // onClick = onClick,  este es el quivalente pero para cuando solo es una linea y no se tiene que hacer validacion o algo extra
         modifier = modifier,
         enabled = isEnable,
         colors = ButtonDefaults.buttonColors(containerColor = color)
@@ -38,6 +39,7 @@ fun DefaultButton(
         Spacer(modifier = Modifier.width(Dimens.spacingSm))
         Text(
             maxLines = 1,
-            text = text)
+            text = text
+        )
     }
 }

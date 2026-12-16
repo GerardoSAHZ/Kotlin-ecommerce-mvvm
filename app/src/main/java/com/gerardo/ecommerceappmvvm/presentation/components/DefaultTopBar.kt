@@ -1,4 +1,4 @@
-package com.gerardo.ecommerceappmvvm.presentation.components
+﻿package com.gerardo.ecommerceappmvvm.presentation.components
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -10,17 +10,11 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults.topAppBarColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import androidx.navigation.NavHostController
 import com.gerardo.ecommerceappmvvm.ui.theme.Dimens
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DefaultTopBar(
-    title: String,
-    upAvailable: Boolean = false,
-    navcontroller: NavHostController? = null, //es opcional
-    onBackClick: (() -> Unit)? = null
-) {
+fun DefaultTopBar(title: String, upAvailable: Boolean = false, onBackClick: (() -> Unit)? = null) {
     TopAppBar(
         title = {
             Text(
@@ -28,12 +22,13 @@ fun DefaultTopBar(
                 fontSize = Dimens.textLg
             )
         },
-        colors = topAppBarColors(
+        colors =
+        topAppBarColors(
             containerColor = Color.White
         ),
         navigationIcon = {
             if (upAvailable && onBackClick != null) {
-                IconButton(onClick = onBackClick ) {
+                IconButton(onClick = onBackClick) {
                     Icon(
                         imageVector = Icons.Default.ArrowBack,
                         contentDescription = "",
@@ -41,7 +36,6 @@ fun DefaultTopBar(
                     )
                 }
             }
-
         }
     )
 }

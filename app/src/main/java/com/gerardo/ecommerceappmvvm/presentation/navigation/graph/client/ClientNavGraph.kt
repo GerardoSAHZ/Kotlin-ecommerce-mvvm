@@ -4,32 +4,33 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.profile.ProfileNavGraph
+import com.gerardo.ecommerceappmvvm.presentation.navigation.graph.profile.profileNavGraph
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.client.ClientRoute
 import com.gerardo.ecommerceappmvvm.presentation.navigation.screen.profile.ProfileRoute
 import com.gerardo.ecommerceappmvvm.presentation.screens.client.categoriy.list.ClientCategoryListScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.client.product.list.ClientProductListScreen
 import com.gerardo.ecommerceappmvvm.presentation.screens.profile.info.ProfileScreen
-@Composable
-fun ClientNavGraph(navController: NavHostController){
 
-    NavHost( //agrupa pantallas Crea un subgrafo de navegación. Funciona como una "carpeta" o un contenedor dentro de tu mapa general de pantallas.
+@Composable
+fun ClientNavGraph(navController: NavHostController) {
+    // Subgrafo de navegación: contenedor de pantallas client dentro del mapa general.
+    NavHost(
         navController = navController,
         startDestination = ClientRoute.ProductList
     ) {
-
-        composable<ClientRoute.ProductList>{
+        composable<ClientRoute.ProductList> {
             ClientProductListScreen()
         }
 
-        composable<ClientRoute.CategoryList>{
+        composable<ClientRoute.CategoryList> {
             ClientCategoryListScreen()
         }
 
-        composable<ClientRoute.Profile>{
-            ProfileScreen( onUpdateProfileClick = { userJson ->
-                navController.navigate(route = ProfileRoute.ProfileUpdate(user = userJson))})
+        composable<ClientRoute.Profile> {
+            ProfileScreen(onUpdateProfileClick = { userJson ->
+                navController.navigate(route = ProfileRoute.ProfileUpdate(user = userJson))
+            })
         }
-        ProfileNavGraph(navController = navController)
+        profileNavGraph(navController = navController)
     }
 }

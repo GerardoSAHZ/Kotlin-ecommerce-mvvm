@@ -14,26 +14,16 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-
 abstract class RepositoryModule {
+    @Binds
+    @Singleton
+    abstract fun bindAuthRepository(impl: AuthRepositoryImpl): AuthRepository
 
     @Binds
     @Singleton
-    abstract fun bindAuthRepository(
-      impl: AuthRepositoryImpl
-    ): AuthRepository
-
+    abstract fun bindUsersRepository(impl: UsersRepositoryImpl): UsersRepository
 
     @Binds
     @Singleton
-    abstract fun bindUsersRepository(
-        impl: UsersRepositoryImpl
-    ): UsersRepository
-
-    @Binds
-    @Singleton
-    abstract fun bindCategoriesRepository(
-        impl: CategoriesRepositoryImpl
-    ): CategoriesRepository
-
+    abstract fun bindCategoriesRepository(impl: CategoriesRepositoryImpl): CategoriesRepository
 }

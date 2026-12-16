@@ -16,7 +16,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 
-
 @Composable
 fun DefaultTextField(
     value: String,
@@ -27,8 +26,17 @@ fun DefaultTextField(
     keyboardType: KeyboardType = KeyboardType.Text,
     hideText: Boolean = false,
     imeAction: ImeAction = ImeAction.Default,
-    keyboardActions: KeyboardActions = KeyboardActions.Default
-){
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    errorText: String? = null
+) {
+    val isError = !errorText.isNullOrBlank()
+
+    val iconTint =
+        if (isError) {
+            MaterialTheme.colorScheme.error
+        } else {
+            MaterialTheme.colorScheme.primary
+        }
 
     OutlinedTextField(
         value = value,
@@ -43,31 +51,42 @@ fun DefaultTextField(
             Icon(
                 imageVector = icon,
                 contentDescription = "",
-                tint = MaterialTheme.colorScheme.primary
+                tint = iconTint
             )
         },
-        keyboardOptions = KeyboardOptions(
+        keyboardOptions =
+        KeyboardOptions(
             keyboardType = keyboardType,
             imeAction = imeAction
         ),
         keyboardActions = keyboardActions,
-        visualTransformation = if(hideText) PasswordVisualTransformation() else VisualTransformation.None,
-        singleLine = true
+        visualTransformation = if (hideText) PasswordVisualTransformation() else VisualTransformation.None,
+        singleLine = true,
+        isError = errorText != null,
+        supportingText = {
+            errorText?.let {
+                Text(
+                    text = it,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
+        }
     )
 }
 
 @Composable
 fun nextFocusActions(focusManager: FocusManager): KeyboardActions {
-    return KeyboardActions (
-        onNext = {focusManager.moveFocus(FocusDirection.Down)}
+    return KeyboardActions(
+        onNext = { focusManager.moveFocus(FocusDirection.Down) }
     )
 }
 
 @Composable
 fun doneFocusActions(focusManager: FocusManager, onDoneAction: () -> Unit = {}): KeyboardActions {
-    return  KeyboardActions(
-        onDone = { focusManager.clearFocus()
-        onDoneAction()
+    return KeyboardActions(
+        onDone = {
+            focusManager.clearFocus()
+            onDoneAction()
         }
     )
 }

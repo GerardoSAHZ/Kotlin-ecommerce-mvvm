@@ -5,54 +5,59 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.gerardo.ecommerceappmvvm.core.Config.AUTH_KEY
-import com.gerardo.ecommerceappmvvm.domain.model.AuthResponse
 import com.gerardo.ecommerceappmvvm.domain.model.User
+import com.google.gson.Gson
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
-class AuthDataStore constructor(private  val dataStore: DataStore<Preferences>) {
-
-    companion object{
+class AuthDataStore
+@Inject
+constructor(
+    private val dataStore: DataStore<Preferences>,
+    private val gson: Gson
+) {
+    companion object {
         val dataStoreKey = stringPreferencesKey(AUTH_KEY) // es el nombre con el que se va a guardar la preferencia
     }
-    suspend fun saveUser(authResponse: AuthResponse){
+
+    suspend fun saveUser(authResponse: User) {
         dataStore.edit { pref ->
-            pref[dataStoreKey] = authResponse.toJson() // lo convierte a json en un string y lo guarda en la preferencia
+            pref[dataStoreKey] = gson.toJson(authResponse) // lo convierte a json en un string y lo guarda en la preferencia
         }
     }
 
-    suspend fun updateUser(user: User){
-
+    suspend fun updateUser(user: User) {
         val authResponse = getData().first()
-        val updatedAuthResponse = authResponse.copy(
-            user = authResponse.user?.let { currentUser ->
-                currentUser.copy(
-                    name = user.name,
-                    lastname = user.lastname,
-                    phone = user.phone,
-                    image = if (!currentUser.image.isNullOrEmpty()) user.image else currentUser.image
-                )
-            }
-
-        )
+        val updatedAuthResponse =
+            authResponse.copy(
+                // user = authResponse.user?.let { currentUser ->
+                // currentUser.copy(
+                name = user.name,
+                lastname = user.lastname,
+                phone = user.phone,
+                image = if (!authResponse.image.isNullOrEmpty()) user.image else authResponse.image
+                // )
+                // }
+            )
         dataStore.edit { pref ->
-            pref[dataStoreKey] = updatedAuthResponse.toJson() // lo convierte a json en un string y lo guarda en la preferencia
+            pref[dataStoreKey] = gson.toJson(updatedAuthResponse) // lo convierte a json en un string y lo guarda en la preferencia
         }
     }
 
-    suspend fun delete(){
+    suspend fun delete() {
         dataStore.edit { pref ->
-            pref.remove(dataStoreKey)
+            pref.clear()
         }
     }
 
-    fun getData(): Flow<AuthResponse> {
+    fun getData(): Flow<User> {
         return dataStore.data.map { pref ->
-            if(pref[dataStoreKey] != null) {
-                AuthResponse.fromJson(pref[dataStoreKey]!!) // lo convierte a objeto AuthResponse
-            }else{
-                AuthResponse()
+            if (pref[dataStoreKey] != null) {
+                gson.fromJson(pref[dataStoreKey], User::class.java) // lo convierte a objeto a User
+            } else {
+                User()
             }
         }
     }
