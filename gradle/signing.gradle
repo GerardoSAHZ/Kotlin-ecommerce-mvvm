@@ -1,0 +1,37 @@
+import java.util.Properties
+
+android {
+    signingConfigs {
+        release {
+            def keystorePropertiesFile = rootProject.file("keystore.properties")
+            if (keystorePropertiesFile.exists()) {
+                def props = new Properties()
+                keystorePropertiesFile.withInputStream { props.load(it) }
+                def storeFilePath = props.getProperty("RELEASE_STORE_FILE", "")
+                if (storeFilePath != "") {
+                    storeFile rootProject.file(storeFilePath)
+                    storePassword props.getProperty("RELEASE_STORE_PASSWORD")
+                    keyAlias props.getProperty("RELEASE_KEY_ALIAS")
+                    keyPassword props.getProperty("RELEASE_KEY_PASSWORD")
+                }
+            } else {
+                def storeFilePath = System.getenv("RELEASE_KEYSTORE_PATH")
+                if (storeFilePath != null && storeFilePath != "") {
+                    storeFile file(storeFilePath)
+                    storePassword System.getenv("RELEASE_STORE_PASSWORD")
+                    keyAlias System.getenv("RELEASE_KEY_ALIAS")
+                    keyPassword System.getenv("RELEASE_KEY_PASSWORD")
+                }
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            def releaseSigning = signingConfigs.release
+            if (releaseSigning.storeFile != null) {
+                signingConfig releaseSigning
+            }
+        }
+    }
+}
