@@ -21,8 +21,8 @@ android {
         applicationId = "com.gerardo.ecommerceappmvvm"
         minSdk = 24
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0.0-rc.1"
+        versionCode = 3
+        versionName = "1.0.0-rc.2"
 
         testInstrumentationRunner = "com.gerardo.ecommerceappmvvm.HiltTestRunner"
     }
