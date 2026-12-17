@@ -76,16 +76,6 @@ jobs:
           groups: QA
           releaseNotes: Release ${{ github.ref_name }} (APK)
 
-      - name: Upload AAB to Firebase App Distribution
-        if: ${{ env.FIREBASE_APP_ID != '' && env.FIREBASE_SERVICE_ACCOUNT_BASE64 != '' }}
-        uses: wzieba/Firebase-Distribution-Github-Action@v1
-        with:
-          appId: ${{ secrets.FIREBASE_APP_ID }}
-          serviceCredentialsFile: firebase-service-account.json
-          file: app/build/outputs/bundle/release/app-release.aab
-          groups: QA
-          releaseNotes: Release ${{ github.ref_name }} (AAB)
-
       - name: Upload build artifacts
         if: always()
         uses: actions/upload-artifact@v4
