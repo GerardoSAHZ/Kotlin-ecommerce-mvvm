@@ -11,3 +11,11 @@ plugins {
     id("com.google.devtools.ksp") version "2.3.2" apply false
     id("com.google.dagger.hilt.android") version "2.56.1" apply false
 }
+
+// Fast local feedback: static analysis only (detekt + ktlint).
+// Used by the pre-commit hook (.githooks/pre-commit) and runnable manually via ./gradlew fastChecks
+tasks.register("fastChecks") {
+    group = "verification"
+    description = "Runs fast static analysis: detekt + ktlint."
+    dependsOn(":app:detekt", ":app:ktlintCheck")
+}
