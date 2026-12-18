@@ -123,7 +123,8 @@ jobs:
               '_Comentario automático: se actualiza en cada ejecución del job **Unit tests**._'
             ].join('\n');
 
-            const { data: comments } = await github.paginate(github.rest.issues.listComments, {
+            // github.paginate() resolves to the array of comments directly (not { data }).
+            const comments = await github.paginate(github.rest.issues.listComments, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.issue.number,
