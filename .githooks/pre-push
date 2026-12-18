@@ -2,6 +2,8 @@
 # pre-push: local mirror of the GitHub branch protection rules.
 # - Blocks direct pushes to develop and main (PR-only, Git Flow).
 # - Blocks pushes when the local branch is behind the remote (require up-to-date).
+# - Runs the heavy verification once per push: fastChecks + Android Lint + unit tests
+#   (UI tests stay in CI only: they need an emulator/KVM).
 # Installed by scripts/install-hooks.ps1 (sets core.hooksPath=.githooks).
 
 while read local_ref local_sha remote_ref remote_sha; do
@@ -33,4 +35,16 @@ while read local_ref local_sha remote_ref remote_sha; do
     fi
 done
 
+# All ref checks passed: run the heavy gate once per push (cheap on warm caches).
+echo "[pre-push] Running verification: fastChecks + lint + unit tests..."
+chmod +x ./gradlew 2>/dev/null || true
+
+if ! ./gradlew fastChecks :app:lintDebug :app:testDebugUnitTest --console=plain; then
+    echo ""
+    echo "[pre-push] FAILED: fix the reported issues before pushing."
+    echo "[pre-push] To skip in an emergency: git push --no-verify (CI will re-check anyway)."
+    exit 1
+fi
+
+echo "[pre-push] OK"
 exit 0
