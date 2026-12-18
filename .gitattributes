@@ -1,0 +1,4 @@
+# Shell scripts must stay LF or bash (Git Bash / CI) breaks on CRLF.
+.githooks/* text eol=lf
+*.sh text eol=lf
+gradlew text eol=lf

@@ -1,0 +1,19 @@
+#!/bin/sh
+# pre-commit: fast local feedback before creating a commit.
+# Runs static analysis only (detekt + ktlint) via ./gradlew fastChecks.
+# Installed by scripts/install-hooks.ps1 (sets core.hooksPath=.githooks).
+# Skip in emergencies with: git commit --no-verify (not recommended).
+
+echo "[pre-commit] Running fastChecks (detekt + ktlint)..."
+
+chmod +x ./gradlew 2>/dev/null || true
+
+if ! ./gradlew fastChecks --console=plain; then
+    echo ""
+    echo "[pre-commit] FAILED: fix the reported detekt/ktlint issues and commit again."
+    echo "[pre-commit] To skip (only if justified): git commit --no-verify"
+    exit 1
+fi
+
+echo "[pre-commit] OK"
+exit 0

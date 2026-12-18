@@ -1,0 +1,50 @@
+#!/bin/sh
+# pre-push: local mirror of the GitHub branch protection rules.
+# - Blocks direct pushes to develop and main (PR-only, Git Flow).
+# - Blocks pushes when the local branch is behind the remote (require up-to-date).
+# - Runs the heavy verification once per push: fastChecks + Android Lint + unit tests
+#   (UI tests stay in CI only: they need an emulator/KVM).
+# Installed by scripts/install-hooks.ps1 (sets core.hooksPath=.githooks).
+
+while read local_ref local_sha remote_ref remote_sha; do
+    # Only protect branches; tags and other refs pass through.
+    case "$remote_ref" in
+        refs/heads/*) ;;
+        *) continue ;;
+    esac
+
+    remote_branch="${remote_ref#refs/heads/}"
+
+    # 1) No direct push to integration/production branches.
+    if [ "$remote_branch" = "develop" ] || [ "$remote_branch" = "main" ]; then
+        echo "[pre-push] Direct push to '$remote_branch' is not allowed (branch protection + Git Flow)."
+        echo "[pre-push] Push your branch and open a PR instead:"
+        echo "[pre-push]   git push origin HEAD"
+        echo "[pre-push]   gh pr create --base $remote_branch --auto --merge"
+        exit 1
+    fi
+
+    # 2) Require the branch to be up to date before pushing.
+    if [ -n "$remote_sha" ] && [ "$remote_sha" != "0000000000000000000000000000000000000000" ]; then
+        behind=$(git rev-list --count "$local_sha".."$remote_sha" 2>/dev/null || echo 0)
+        if [ "${behind:-0}" -gt 0 ]; then
+            echo "[pre-push] Local branch '$remote_branch' is behind origin/$remote_branch by $behind commit(s)."
+            echo "[pre-push] Update it first: git pull --rebase origin $remote_branch"
+            exit 1
+        fi
+    fi
+done
+
+# All ref checks passed: run the heavy gate once per push (cheap on warm caches).
+echo "[pre-push] Running verification: fastChecks + lint + unit tests..."
+chmod +x ./gradlew 2>/dev/null || true
+
+if ! ./gradlew fastChecks :app:lintDebug :app:testDebugUnitTest --console=plain; then
+    echo ""
+    echo "[pre-push] FAILED: fix the reported issues before pushing."
+    echo "[pre-push] To skip in an emergency: git push --no-verify (CI will re-check anyway)."
+    exit 1
+fi
+
+echo "[pre-push] OK"
+exit 0
