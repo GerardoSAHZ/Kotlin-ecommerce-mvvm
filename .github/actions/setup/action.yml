@@ -1,0 +1,24 @@
+name: "Setup build environment"
+description: "Sets up JDK, Gradle (with caching) and gradlew permissions. Shared by all CI/CD jobs."
+
+inputs:
+  java-version:
+    description: "JDK version to install"
+    required: false
+    default: "17"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up JDK ${{ inputs.java-version }}
+      uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: ${{ inputs.java-version }}
+
+    - name: Set up Gradle
+      uses: gradle/actions/setup-gradle@v4
+
+    - name: Make gradlew executable
+      shell: bash
+      run: chmod +x ./gradlew
