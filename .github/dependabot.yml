@@ -1,0 +1,44 @@
+# Dependabot version updates for Gradle and GitHub Actions.
+# Docs: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates
+#
+# - Weekly schedule, grouped minor+patch updates into a single PR per ecosystem.
+#   Major updates arrive as individual PRs for manual review.
+# - target-branch: develop (Git Flow integration branch; the default branch is main).
+# - Auto-merge of patch-only PRs is handled by .github/workflows/dependabot-auto-merge.yml.
+version: 2
+updates:
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    target-branch: "develop"
+    labels:
+      - "dependencies"
+      - "gradle"
+    commit-message:
+      prefix: "chore"
+    groups:
+      gradle-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    target-branch: "develop"
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "ci"
+    groups:
+      actions-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"

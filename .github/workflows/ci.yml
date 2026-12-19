@@ -63,6 +63,9 @@ jobs:
 
       - name: Comment coverage and test summary on PR
         if: always() && github.event_name == 'pull_request'
+        # Dependabot PRs run with a read-only token: commenting may fail there and
+        # must never break the job (the comment is a nice-to-have).
+        continue-on-error: true
         uses: actions/github-script@v7
         with:
           script: |

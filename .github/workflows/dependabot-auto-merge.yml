@@ -1,0 +1,36 @@
+# Enables auto-merge for Dependabot PRs that only contain patch updates.
+# Minor/major updates are left for manual review.
+#
+# pull_request_target is used on purpose: workflows triggered by Dependabot on the
+# plain pull_request event run with a read-only GITHUB_TOKEN, which cannot enable
+# auto-merge. This workflow only reads PR metadata and calls the API - it never
+# checks out or executes code from the PR, so the elevated token is safe here.
+name: Dependabot auto-merge
+
+on: pull_request_target
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    name: Enable auto-merge for patch updates
+    runs-on: ubuntu-latest
+    # Restrict to Dependabot PRs of this repository.
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'GerardoSAHZ/Kotlin-ecommerce-mvvm'
+    steps:
+      - name: Fetch Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      # update-type is the highest semver change in the PR, so a grouped PR that
+      # contains any minor/major bump is NOT auto-merged (only pure patch groups).
+      - name: Enable auto-merge (patch updates only)
+        if: steps.metadata.outputs.update-type == 'version-update:semver-patch'
+        run: gh pr merge --auto --merge "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
