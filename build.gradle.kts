@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.kotlin.kapt) apply false
     alias(libs.plugins.detekt) apply false
     alias(libs.plugins.ktlint) apply false
+    alias(libs.plugins.sonarqube)
 
     id("com.google.devtools.ksp") version "2.3.2" apply false
     id("com.google.dagger.hilt.android") version "2.56.1" apply false
@@ -18,4 +19,19 @@ tasks.register("fastChecks") {
     group = "verification"
     description = "Runs fast static analysis: detekt + ktlint."
     dependsOn(":app:detekt", ":app:ktlintCheck")
+}
+
+// SonarCloud analysis: quality gate, code smells, vulnerabilities and coverage history.
+// In CI the scan runs in the "Unit tests" job after the coverage gate (SONAR_TOKEN secret).
+// Locally: $env:SONAR_TOKEN="<token>"; .\gradlew.bat sonar
+sonar {
+    properties {
+        property("sonar.projectKey", "GerardoSAHZ_Kotlin-ecommerce-mvvm")
+        property("sonar.organization", "gerardosahz")
+        property("sonar.host.url", "https://sonarcloud.io")
+        property(
+            "sonar.coverage.jacocoXmlReportPaths",
+            "app/build/reports/coverage/test/debug/report.xml"
+        )
+    }
 }

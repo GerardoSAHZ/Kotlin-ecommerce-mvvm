@@ -54,6 +54,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Full history: SonarCloud needs it for blame data and PR decoration.
+          fetch-depth: 0
 
       - name: Setup build environment
         uses: ./.github/actions/setup
@@ -152,6 +155,13 @@ jobs:
 
       - name: Verify roles logic coverage gate
         run: ./gradlew --no-daemon :app:verifyRolesCoverage
+
+      - name: SonarCloud scan
+        # Fork PRs and Dependabot PRs do not receive repository secrets: skip there.
+        if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
+        run: ./gradlew --no-daemon sonar
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
       - name: Upload test + coverage reports
         if: always()
