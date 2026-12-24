@@ -41,7 +41,9 @@ android {
             enableAndroidTestCoverage = true
         }
         release {
-            isMinifyEnabled = false
+            // Sonar kotlin:S7204: la release debe ir ofuscada. Las reglas que
+            // conservan los modelos de reflexión están en proguard-rules.pro.
+            isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
