@@ -24,14 +24,13 @@ tasks.register("fastChecks") {
 // SonarCloud analysis: quality gate, code smells, vulnerabilities and coverage history.
 // In CI the scan runs in the "Unit tests" job after the coverage gate (SONAR_TOKEN secret).
 // Locally: $env:SONAR_TOKEN="<token>"; .\gradlew.bat sonar
+//
+// Only analysis-wide properties belong here (project key, organization, host). Module-scoped
+// ones are NOT propagated to subprojects, so the JaCoCo path is set in app/build.gradle.kts.
 sonar {
     properties {
         property("sonar.projectKey", "GerardoSAHZ_Kotlin-ecommerce-mvvm")
         property("sonar.organization", "gerardosahz")
         property("sonar.host.url", "https://sonarcloud.io")
-        property(
-            "sonar.coverage.jacocoXmlReportPaths",
-            "app/build/reports/coverage/test/debug/report.xml"
-        )
     }
 }
