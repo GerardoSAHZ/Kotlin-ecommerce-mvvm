@@ -24,6 +24,14 @@ android {
         versionCode = 3
         versionName = "1.0.0-rc.2"
 
+        // URL del backend desde gradle.properties (APP_BASE_URL) para no tenerla
+        // hardcodeada en el código fuente. Ver core/Config.kt.
+        buildConfigField(
+            "String",
+            "BASE_URL",
+            "\"${project.property("APP_BASE_URL")}\""
+        )
+
         testInstrumentationRunner = "com.gerardo.ecommerceappmvvm.HiltTestRunner"
     }
 
@@ -50,6 +58,8 @@ android {
     }
     buildFeatures {
         compose = true
+        // Requerido para generar BuildConfig.BASE_URL.
+        buildConfig = true
     }
     testOptions {
         unitTests.isReturnDefaultValues = true
