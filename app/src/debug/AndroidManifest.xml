@@ -4,12 +4,15 @@
 
     <!--
       allowBackup=false: el debug nunca debe respaldarse (Sonar xml:S6358).
-      networkSecurityConfig explícito: el cleartext se gobierna por dominio y no
-      queda habilitado de forma implícita en API < 28 (Sonar xml:S5332).
+      usesCleartextTraffic=false explícito: Sonar xml:S5332 exige el atributo
+      aunque exista networkSecurityConfig; en API >= 24 el atributo se ignora
+      porque manda el NSC, así el cleartext sigue gobernado por dominio
+      (solo 192.168.1.94) en network_security_config.xml.
     -->
     <application
         android:allowBackup="false"
         android:networkSecurityConfig="@xml/network_security_config"
+        android:usesCleartextTraffic="false"
         tools:replace="android:allowBackup">
         <activity
             android:name="com.gerardo.ecommerceappmvvm.HiltTestActivity"
