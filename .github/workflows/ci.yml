@@ -20,8 +20,6 @@ concurrency:
 
 permissions:
   contents: read
-  issues: write
-  pull-requests: write
 
 jobs:
   lint:
@@ -51,6 +49,12 @@ jobs:
     name: Unit tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # Este es el único job que escribe en el repo (comentario de cobertura en el PR):
+    # los permisos de escritura se declaran aquí y no a nivel de workflow.
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -252,7 +256,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Run roles instrumented tests and coverage report
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
           api-level: 29
           target: default
