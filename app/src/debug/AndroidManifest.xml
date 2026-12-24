@@ -2,7 +2,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <application>
+    <!--
+      allowBackup=false: el debug nunca debe respaldarse (Sonar xml:S6358).
+      networkSecurityConfig explícito: el cleartext se gobierna por dominio y no
+      queda habilitado de forma implícita en API < 28 (Sonar xml:S5332).
+    -->
+    <application
+        android:allowBackup="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        tools:replace="android:allowBackup">
         <activity
             android:name="com.gerardo.ecommerceappmvvm.HiltTestActivity"
             android:exported="false"

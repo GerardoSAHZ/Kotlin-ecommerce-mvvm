@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cleartext solo hacia el backend de desarrollo en LAN; todo lo demás exige TLS.
+  Sustituye al flag global android:usesCleartextTraffic="true" del manifiesto
+  (Sonar xml:S5332), manteniendo el acceso al servidor local de pruebas.
+-->
 <network-security-config>
 
-    <base-config cleartextTrafficPermitted="true">
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">192.168.1.94</domain>
+    </domain-config>
+
+    <base-config cleartextTrafficPermitted="false">
         <trust-anchors>
             <certificates
                 src="system" />
